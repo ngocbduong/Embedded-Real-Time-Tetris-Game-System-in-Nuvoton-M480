@@ -1,0 +1,24 @@
+--cpu=Cortex-M4.fp.sp
+".\objects\system_m480.o"
+".\objects\startup_m480.o"
+".\objects\ebi_lcd_module.o"
+".\objects\image.o"
+".\objects\image_16x32.o"
+".\objects\main.o"
+".\objects\tetris_display.o"
+".\objects\tetris_game.o"
+".\objects\tetris_images.o"
+".\objects\tetris_input.o"
+".\objects\tetris_states.o"
+".\objects\clk.o"
+".\objects\eadc.o"
+".\objects\ebi.o"
+".\objects\gpio.o"
+".\objects\retarget.o"
+".\objects\sys.o"
+".\objects\timer.o"
+".\objects\uart.o"
+--strict --scatter ".\Objects\A3.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list ".\Listings\A3.map" -o .\Objects\A3.axf

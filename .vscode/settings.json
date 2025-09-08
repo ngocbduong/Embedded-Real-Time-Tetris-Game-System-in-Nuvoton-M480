@@ -1,0 +1,7 @@
+{
+    "C_Cpp.errorSquiggles": "disabled",
+    "files.associations": {
+        "common.h": "c",
+        "game_state.h": "c"
+    }
+}

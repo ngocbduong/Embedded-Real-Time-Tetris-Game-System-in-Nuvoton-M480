@@ -1,0 +1,133 @@
+<html>
+<body>
+<pre>
+<h1>µVision Build Log</h1>
+<h2>Tool Versions:</h2>
+IDE-Version: µVision V5.41.0.0
+Copyright (C) 2024 ARM Ltd and ARM Germany GmbH. All rights reserved.
+License Information: lam dao
+RMIT University
+User-based license: Keil MDK Nuvoton Edition - Full Cortex-M
+Valid until: Sep 27 2034. Cached until: Sep 14 2025
+ 
+Tool Versions:
+Toolchain:       Keil MDK Nuvoton Edition - Full Cortex-M  Version: 5.41.0.0
+Toolchain Path:  C:\Users\itsld\AppData\Local\Keil_v5\ARM\ARMCLANG\Bin
+C Compiler:      ArmClang.exe V6.22
+Assembler:       Armasm.exe V6.22
+Linker/Locator:  ArmLink.exe V6.22
+Library Manager: ArmAr.exe V6.22
+Hex Converter:   FromElf.exe V6.22
+CPU DLL:         SARMCM3.DLL V5.41.0.0
+Dialog DLL:      DARMCM1.DLL V1.19.6.0
+Target DLL:      Nu_Link.dll V3.18
+Dialog DLL:      TARMCM1.DLL V1.14.6.0
+ 
+<h2>Project:</h2>
+C:\Users\itsld\Desktop\A3\A3.uvproj
+Project File Date:  09/08/2025
+
+<h2>Output:</h2>
+*** Using Compiler 'V6.22', folder: 'C:\Users\itsld\AppData\Local\Keil_v5\ARM\ARMCLANG\Bin'
+Build target 'A3'
+tetris_states.c(1): warning: In file included from...
+.\tetris_states.h(6): warning: In file included from...
+.\tetris_game.h(5): warning: In file included from...
+.\tetris_display.h(13): warning: 'C_WHITE' macro redefined [-Wmacro-redefined]
+   13 | #define C_WHITE     0xcebe  // Text - Primary text, soft white with lavender tint
+      |         ^
+.\EBI_LCD_Module.h(18): note: previous definition is here
+   18 | #define C_WHITE     0xFFFF
+      |         ^
+tetris_states.c(1): warning: In file included from...
+.\tetris_states.h(6): warning: In file included from...
+.\tetris_game.h(5): warning: In file included from...
+.\tetris_display.h(14): warning: 'C_BLACK' macro redefined [-Wmacro-redefined]
+   14 | #define C_BLACK     0x1083  // Crust - Darkest shade, almost black  
+      |         ^
+.\EBI_LCD_Module.h(19): note: previous definition is here
+   19 | #define C_BLACK     0x0000
+      |         ^
+tetris_states.c(1): warning: In file included from...
+.\tetris_states.h(6): warning: In file included from...
+.\tetris_game.h(5): warning: In file included from...
+.\tetris_display.h(15): warning: 'C_BLUE' macro redefined [-Wmacro-redefined]
+   15 | #define C_BLUE      0x8dbf  // Blue - Primary blue accent
+      |         ^
+.\EBI_LCD_Module.h(20): note: previous definition is here
+   20 | #define C_BLUE      0x001F
+      |         ^
+tetris_states.c(1): warning: In file included from...
+.\tetris_states.h(6): warning: In file included from...
+.\tetris_game.h(5): warning: In file included from...
+.\tetris_display.h(16): warning: 'C_BLUE2' macro redefined [-Wmacro-redefined]
+   16 | #define C_BLUE2     0x8dbf  // Blue - Primary blue accent
+      |         ^
+.\EBI_LCD_Module.h(21): note: previous definition is here
+   21 | #define C_BLUE2     0x051F
+      |         ^
+tetris_states.c(1): warning: In file included from...
+.\tetris_states.h(6): warning: In file included from...
+.\tetris_game.h(5): warning: In file included from...
+.\tetris_display.h(17): warning: 'C_RED' macro redefined [-Wmacro-redefined]
+   17 | #define C_RED       0xf455  // Red - For errors, warnings, strong highlights
+      |         ^
+.\EBI_LCD_Module.h(22): note: previous definition is here
+   22 | #define C_RED       0xF800
+      |         ^
+tetris_states.c(1): warning: In file included from...
+.\tetris_states.h(6): warning: In file included from...
+.\tetris_game.h(5): warning: In file included from...
+.\tetris_display.h(18): warning: 'C_MAGENTA' macro redefined [-Wmacro-redefined]
+   18 | #define C_MAGENTA   0xf61c  // Pink - Sweet pink, standout accents
+      |         ^
+.\EBI_LCD_Module.h(23): note: previous definition is here
+   23 | #define C_MAGENTA   0xF81F
+      |         ^
+tetris_states.c(1): warning: In file included from...
+.\tetris_states.h(6): warning: In file included from...
+.\tetris_game.h(5): warning: In file included from...
+.\tetris_display.h(19): warning: 'C_GREEN' macro redefined [-Wmacro-redefined]
+   19 | #define C_GREEN     0xa714  // Green - Calming green, success indicators
+      |         ^
+.\EBI_LCD_Module.h(24): note: previous definition is here
+   24 | #define C_GREEN     0x07E0
+      |         ^
+tetris_states.c(1): warning: In file included from...
+.\tetris_states.h(6): warning: In file included from...
+.\tetris_game.h(5): warning: In file included from...
+.\tetris_display.h(20): warning: 'C_CYAN' macro redefined [-Wmacro-redefined]
+   20 | #define C_CYAN      0x8efd  // Sky - Bright cyan, airy feel
+      |         ^
+.\EBI_LCD_Module.h(25): note: previous definition is here
+   25 | #define C_CYAN      0x7FFF
+      |         ^
+tetris_states.c(1): warning: In file included from...
+.\tetris_states.h(6): warning: In file included from...
+.\tetris_game.h(5): warning: In file included from...
+.\tetris_display.h(21): warning: 'C_YELLOW' macro redefined [-Wmacro-redefined]
+   21 | #define C_YELLOW    0xff15  // Yellow - Gentle yellow, warnings/annotations
+      |         ^
+.\EBI_LCD_Module.h(26): note: previous definition is here
+   26 | #define C_YELLOW    0xFFE0
+      |         ^
+tetris_states.c(1): warning: In file included from...
+.\tetris_states.h(8): warning: In file included from...
+.\tetris_input.h(5): warning: In file included from...
+./Library/Device/Nuvoton/M480/Include\NuMicro.h(12): warning: In file included from...
+./Library/Device/Nuvoton/M480/Include\M480.h(691): warning: In file included from...
+./Library/StdDriver/inc\opa.h(153): warning: unused parameter 'u32ClockSel' [-Wunused-parameter]
+  153 |                                         uint32_t u32ClockSel,
+      |                                                  ^
+tetris_states.c(29): warning: unused variable 'last_auto_drop_time' [-Wunused-variable]
+   29 | static uint32_t last_auto_drop_time = 0;   // For tetromino auto-drop timing
+      |                 ^~~~~~~~~~~~~~~~~~~
+11 warnings generated.
+compiling tetris_states.c...
+linking...
+Program Size: Code=9340 RO-data=310016 RW-data=64 ZI-data=4664  
+".\Objects\A3.axf" - 0 Error(s), 11 Warning(s).
+Build Time Elapsed:  00:00:00
+</pre>
+</body>
+</html>
