@@ -194,21 +194,19 @@ void tetris_display_game_status(uint8_t is_playing)
 void tetris_display_border(void)
 {
     tetris_display_picture(0, 0, 240, 320, backgroundScreenPlay);
-    tetris_display_square_border(0, 0, 32, 24, COLOR_SURFACE0, COLOR_OVERLAY0);  // Catppuccin themed border
+    tetris_display_square_border(0, 0, 32, 24, COLOR_PURPLE, COLOR_SURFACE0);  // Mauve fill, dark gray outline
     
     // Draw vertical grey column (20 height between play area and side panel)
-    tetris_display_square_column(15 * SQUARE_SIZE, 0, 31, COLOR_SURFACE0, COLOR_OVERLAY0);  // x=15 since play area is 14 + 1 spacing
+    tetris_display_square_column(15 * SQUARE_SIZE, 0, 31, COLOR_PURPLE, COLOR_SURFACE0);  // x=15 since play area is 14 + 1 spacing - mauve fill, dark gray outline
 
     // Draw top horizontal grey row (under NEXT)
-    tetris_display_square_row(15 * SQUARE_SIZE, 7 * SQUARE_SIZE, 8, COLOR_SURFACE0, COLOR_OVERLAY0);  // 7 squares wide
+    tetris_display_square_row(15 * SQUARE_SIZE, 7 * SQUARE_SIZE, 8, COLOR_PURPLE, COLOR_SURFACE0);  // 7 squares wide - mauve fill, dark gray outline
 
     // Draw bottom horizontal grey row (above RESTART)
-    tetris_display_square_row(15 * SQUARE_SIZE, 24 * SQUARE_SIZE, 8, COLOR_SURFACE0, COLOR_OVERLAY0);  // 7 squares wide
+    tetris_display_square_row(15 * SQUARE_SIZE, 24 * SQUARE_SIZE, 8, COLOR_PURPLE, COLOR_SURFACE0);  // 7 squares wide - mauve fill, dark gray outline
     
     tetris_display_sidebar_ui();
-}
-
-// Display time - REUSED from Sample/KEIL/gameLoop.c
+}// Display time - REUSED from Sample/KEIL/gameLoop.c
 void tetris_display_time(uint8_t min, uint8_t sec)
 {
     uint16_t sidebarX = 175;  

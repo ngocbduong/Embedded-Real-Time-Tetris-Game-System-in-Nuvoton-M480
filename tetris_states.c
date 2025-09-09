@@ -97,8 +97,8 @@ void tetris_states_game_loop(void)
             tetris_game_draw_board();
             
             // Redraw border elements that may have been erased by board drawing
-            tetris_display_square_border(0, 0, 32, 24, COLOR_SURFACE0, COLOR_ERASE);  // Main border
-            tetris_display_square_column(15 * SQUARE_SIZE, 0, 31, COLOR_SURFACE0, COLOR_ERASE);  // Vertical separator
+            tetris_display_square_border(0, 0, 32, 24, COLOR_PURPLE, COLOR_SURFACE0);  // Main border - mauve fill, dark gray outline
+            tetris_display_square_column(15 * SQUARE_SIZE, 0, 31, COLOR_PURPLE, COLOR_SURFACE0);  // Vertical separator - mauve fill, dark gray outline
             
             tetris_display_score_level(score, level);
             tetris_game_draw_tetromino(currentTetromino, COLOR_ERASE);

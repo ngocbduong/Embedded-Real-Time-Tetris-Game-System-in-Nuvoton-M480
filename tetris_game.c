@@ -393,7 +393,7 @@ int tetris_game_check_and_clear_lines()
             for (col = 1; col < BOARD_WIDTH_2D + 1; col++) {
                 uint16_t x = col * SQUARE_SIZE;
                 uint16_t y = row * SQUARE_SIZE;
-                tetris_display_filled_square(x, y, C_WHITE, COLOR_BORDER);
+                tetris_display_filled_square(x, y, C_WHITE, COLOR_SURFACE0); // White flash with dark background-themed outline
             }
             // Brief delay for visual effect
             for (int i = 0; i < 100000; i++);
@@ -431,7 +431,7 @@ void tetris_game_draw_board()
             if (board[row][col] != 0) {
                 uint16_t x = col * SQUARE_SIZE;
                 uint16_t y = row * SQUARE_SIZE;
-                tetris_display_filled_square(x, y, board[row][col], COLOR_BORDER);
+                tetris_display_filled_square(x, y, board[row][col], COLOR_SURFACE0); // Piece color with dark background-themed outline
             }
         }
     }
