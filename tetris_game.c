@@ -274,12 +274,14 @@ void tetris_game_move_down()
             TIMER1->CTL &= ~(1 << 30);
         } else {
             // Normal shape promotion
-            tetris_game_erase_next_shape(175, 45, COLOR_ERASE, &nextTetromino);
+            tetris_game_erase_next_shape(175, 45, COLOR_BACKGROUND, &nextTetromino);
             tetris_game_promote_next_shape();
+            tetris_game_draw_next_shape(175, 45, COLOR_BACKGROUND, &nextTetromino); // Immediately draw new next shape with unified border
             currentX = SPAWN_X;
             currentY = SPAWN_Y;
             currentTetromino = tetris_game_create_tetromino(currentShapeIndex, currentX, currentY, 
                                                           tetris_game_get_shape_color(currentShapeIndex));
+            needsRedraw = 1; // Ensure UI updates including next shape
         }
     }
 }
@@ -344,8 +346,9 @@ void tetris_game_hard_drop()
     int linesCleared = tetris_game_check_and_clear_lines();
     tetris_game_update_score(linesCleared);
     
-    tetris_game_erase_next_shape(175, 45, COLOR_ERASE, &nextTetromino);
+    tetris_game_erase_next_shape(175, 45, COLOR_BACKGROUND, &nextTetromino);
     tetris_game_promote_next_shape();
+    tetris_game_draw_next_shape(175, 45, COLOR_BACKGROUND, &nextTetromino); // Immediately draw new next shape with unified border
     currentX = SPAWN_X;
     currentY = SPAWN_Y;
     currentTetromino = tetris_game_create_tetromino(currentShapeIndex, currentX, currentY, 
@@ -393,7 +396,7 @@ int tetris_game_check_and_clear_lines()
             for (col = 1; col < BOARD_WIDTH_2D + 1; col++) {
                 uint16_t x = col * SQUARE_SIZE;
                 uint16_t y = row * SQUARE_SIZE;
-                tetris_display_filled_square(x, y, C_WHITE, COLOR_SURFACE0); // White flash with dark background-themed outline
+                tetris_display_filled_square(x, y, COLOR_WHITE, COLOR_BACKGROUND); // White flash with unified background border
             }
             // Brief delay for visual effect
             for (int i = 0; i < 100000; i++);
@@ -424,14 +427,14 @@ void tetris_game_draw_board()
         SQUARE_SIZE, SQUARE_SIZE, 
         BOARD_WIDTH_2D * SQUARE_SIZE, 
         (BOARD_HEIGHT_2D * SQUARE_SIZE) - 20 , 
-        C_BLACK
+        COLOR_BACKGROUND
     );
     for (row = 1; row < BOARD_HEIGHT_2D; row++) {
         for (col = 1; col < BOARD_WIDTH_2D+1; col++) {
             if (board[row][col] != 0) {
                 uint16_t x = col * SQUARE_SIZE;
                 uint16_t y = row * SQUARE_SIZE;
-                tetris_display_filled_square(x, y, board[row][col], COLOR_SURFACE0); // Piece color with dark background-themed outline
+                tetris_display_filled_square(x, y, board[row][col], COLOR_BACKGROUND); // Piece color with unified background border
             }
         }
     }
@@ -487,14 +490,14 @@ void tetris_game_save_high_score(uint32_t newScore)
 // Display high scores - REUSED from Sample/KEIL/gameLogic.c
 void tetris_game_display_high_scores(void) 
 {
-    LCD_BlankArea(0, 0, LCD_W, LCD_H, C_BLACK);
-    LCD_PutString(50, 50, (uint8_t *)"HIGH SCORES", C_WHITE, C_BLACK);
+    LCD_BlankArea(0, 0, LCD_W, LCD_H, COLOR_BACKGROUND);
+    LCD_PutString(50, 50, (uint8_t *)"HIGH SCORES", COLOR_WHITE, COLOR_BACKGROUND);
     char buffer[32];
     int y = 80;
     int i;
     for (i = 0; i < MAX_HIGH_SCORES; i++) {
         sprintf(buffer, "%d. %u", i + 1, highScores[i]);
-        LCD_PutString(50, y, (uint8_t *)buffer, C_WHITE, C_BLACK);
+        LCD_PutString(50, y, (uint8_t *)buffer, COLOR_WHITE, COLOR_BACKGROUND);
         y += 20;
     }
 }
@@ -551,6 +554,6 @@ void tetris_game_draw_next_shape(int x, int y, uint16_t borderColor, Tetromino* 
 // Erase next shape - REUSED from Sample/KEIL/gameLogic.c
 void tetris_game_erase_next_shape(int x, int y, uint16_t borderColor, Tetromino* nextTetromino) 
 {
-    *nextTetromino = tetris_game_create_tetromino(nextShapeIndex, x, y, BACKGROUND_COLOR);
-    tetris_game_draw_tetromino(*nextTetromino, BACKGROUND_COLOR);
+    *nextTetromino = tetris_game_create_tetromino(nextShapeIndex, x, y, COLOR_BACKGROUND);
+    tetris_game_draw_tetromino(*nextTetromino, COLOR_BACKGROUND);
 }

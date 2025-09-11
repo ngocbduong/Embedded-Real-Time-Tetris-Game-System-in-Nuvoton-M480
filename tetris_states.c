@@ -97,12 +97,12 @@ void tetris_states_game_loop(void)
             tetris_game_draw_board();
             
             // Redraw border elements that may have been erased by board drawing
-            tetris_display_square_border(0, 0, 32, 24, COLOR_PURPLE, COLOR_SURFACE0);  // Main border - mauve fill, dark gray outline
-            tetris_display_square_column(15 * SQUARE_SIZE, 0, 31, COLOR_PURPLE, COLOR_SURFACE0);  // Vertical separator - mauve fill, dark gray outline
+            tetris_display_square_border(0, 0, 32, 24, COLOR_PURPLE, COLOR_BACKGROUND);  // Main border - mauve fill, unified background outline
+            tetris_display_square_column(15 * SQUARE_SIZE, 0, 31, COLOR_PURPLE, COLOR_BACKGROUND);  // Vertical separator - mauve fill, unified background outline
             
             tetris_display_score_level(score, level);
-            tetris_game_draw_tetromino(currentTetromino, COLOR_ERASE);
-            tetris_game_draw_next_shape(175, 45, COLOR_ERASE, &nextTetromino);
+            tetris_game_draw_tetromino(currentTetromino, COLOR_BACKGROUND);
+            tetris_game_draw_next_shape(175, 45, COLOR_BACKGROUND, &nextTetromino);
         }
     } else {
         initialized_states[PLAYING] = 0; // Reset UI when leaving PLAYING state
@@ -169,8 +169,8 @@ void tetris_states_handle_ready(void)
 {
     if (!initialized_states[READY]) {
         // Clear entire screen before drawing
-        LCD_BlankArea(0, 0, LCD_W, LCD_H, C_BLACK); // Full black screen
-        LCD_PutString(50, 100, (uint8_t *)"Press SW1 to Start", C_WHITE, C_BLACK);
+        LCD_BlankArea(0, 0, LCD_W, LCD_H, COLOR_BACKGROUND); // Full background screen
+        LCD_PutString(50, 100, (uint8_t *)"Press SW1 to Start", COLOR_WHITE, COLOR_BACKGROUND);
         
         initialized_states[READY] = 1;
     }
@@ -284,15 +284,15 @@ void tetris_states_handle_pause(void)
         
         // Display pause message (centered on LCD - 240x320 screen)
         // Create a prominent message box in the center (wider for better fit)
-        LCD_BlankArea(30, 135, 180, 70, COLOR_SURFACE0); // Background box (180px wide)
+        LCD_BlankArea(30, 135, 180, 70, COLOR_BACKGROUND); // Background box (180px wide)
         LCD_BlankArea(32, 137, 176, 66, COLOR_OVERLAY0); // Border effect (inner)
-        LCD_BlankArea(34, 139, 172, 62, COLOR_SURFACE0); // Main background (172px wide)
+        LCD_BlankArea(34, 139, 172, 62, COLOR_BACKGROUND); // Main background (172px wide)
         
         // Center the pause messages more precisely
         // "PAUSED" = 6 chars * 8px = 48px, center in 172px = (172-48)/2 + 34 = 96px
-        LCD_PutString(96, 155, (uint8_t *)"PAUSED", COLOR_WHITE, COLOR_SURFACE0);
+        LCD_PutString(96, 155, (uint8_t *)"PAUSED", COLOR_WHITE, COLOR_BACKGROUND);
         // "SW1 to resume" = 13 chars * 8px = 104px, center = (172-104)/2 + 34 = 68px
-        LCD_PutString(68, 175, (uint8_t *)"SW1 to resume", COLOR_WHITE, COLOR_SURFACE0);
+        LCD_PutString(68, 175, (uint8_t *)"SW1 to resume", COLOR_WHITE, COLOR_BACKGROUND);
         
         initialized_states[PAUSE] = 1;
     }
@@ -330,8 +330,8 @@ void tetris_states_handle_ggwp(void)
         timer_running = 0;
         
         // Display game over screen (like Sample project)
-        LCD_BlankArea(0, 0, LCD_W, LCD_H, C_BLACK);
-        LCD_PutString(50, 100, (uint8_t *)"GAME OVER - Press SW1", C_WHITE, C_BLACK);
+        LCD_BlankArea(0, 0, LCD_W, LCD_H, COLOR_BACKGROUND);
+        LCD_PutString(50, 100, (uint8_t *)"GAME OVER - Press SW1", COLOR_WHITE, COLOR_BACKGROUND);
         
         initialized_states[GGWP] = 1;
     }
@@ -352,9 +352,9 @@ void tetris_states_handle_scoreboard(void)
 {
     if (!initialized_states[SCOREBOARD]) {
         // Clear screen fully before showing high scores (like Sample project)
-        LCD_BlankArea(0, 0, LCD_W, LCD_H, C_BLACK);
+        LCD_BlankArea(0, 0, LCD_W, LCD_H, COLOR_BACKGROUND);
         tetris_game_display_high_scores(); // Show top 5 scores
-        LCD_PutString(30, 200, (uint8_t *)"Press SW1 to return", C_WHITE, C_BLACK);
+        LCD_PutString(30, 200, (uint8_t *)"Press SW1 to return", COLOR_WHITE, COLOR_BACKGROUND);
         
         initialized_states[SCOREBOARD] = 1;
     }

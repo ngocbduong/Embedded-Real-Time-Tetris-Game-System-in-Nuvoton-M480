@@ -11,7 +11,7 @@
 
 // Catppuccin Mocha Theme Colors (Official RGB565 values)
 #define C_WHITE     0xcebe  // Text - Primary text, soft white with lavender tint
-#define C_BLACK     0x1083  // Crust - Darkest shade, almost black  
+#define C_BLACK     0x18e5  // Match background - unified background color
 #define C_BLUE      0x8dbf  // Blue - Primary blue accent
 #define C_BLUE2     0x8dbf  // Blue - Primary blue accent
 #define C_RED       0xf455  // Red - For errors, warnings, strong highlights
@@ -28,14 +28,14 @@
 #define COLOR_GREEN   0xa714  // S shape - Green - Calming green
 #define COLOR_PURPLE  0xcd3e  // T shape - Mauve - Pinkish purple, signature flavor
 #define COLOR_RED     0xf455  // Z shape - Red - Strong highlights
-#define COLOR_BORDER  0x3188  // Surface0 - Dark panel surface
+#define COLOR_BORDER  0x6b90  // Overlay0 - Visible border while keeping backgrounds unified
 #define COLOR_WHITE   0xcebe  // Text - Primary text
 
 // Additional Catppuccin Mocha UI colors (Official RGB565 values)
 #define COLOR_BACKGROUND  0x18e5  // Base - Main background, deep smooth dark purple-gray
-#define COLOR_SURFACE0    0x3188  // Surface0 - Dark panel surface, close to background  
+#define COLOR_SURFACE0    0x18e5  // Match background - unified background color  
 #define COLOR_OVERLAY0    0x6b90  // Overlay0 - Muted overlay, near-disabled look
-#define COLOR_ERASE       0x1083  // Crust - Darkest shade for erasing
+#define COLOR_ERASE       0x18e5  // Match background - unified background color
 
 // Basic drawing functions (reused from Sample/KEIL/gameLoop.c)
 void tetris_display_picture(uint16_t x, uint16_t y, uint16_t width, uint16_t height, const uint16_t *img);

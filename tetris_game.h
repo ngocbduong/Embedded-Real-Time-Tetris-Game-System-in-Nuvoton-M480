@@ -12,7 +12,7 @@
 #define POINTS_PER_LEVEL 5
 #define MAX_LEVEL 10
 #define MAX_HIGH_SCORES 5
-#define BACKGROUND_COLOR 0x10a2  // I shape
+#define BACKGROUND_COLOR 0x18e5  // Match welcome screen background
 
 // Structs reused from Sample/KEIL/gameLogic.h
 typedef struct {

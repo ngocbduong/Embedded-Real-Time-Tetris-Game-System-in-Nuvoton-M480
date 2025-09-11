@@ -157,19 +157,19 @@ void tetris_display_sidebar_ui(void)
     uint16_t lineY;
     
     // Title: "NEXT"
-    LCD_PutString(sidebarX, 25, (uint8_t *)"NEXT", COLOR_WHITE, COLOR_SURFACE0);
+    LCD_PutString(sidebarX, 25, (uint8_t *)"NEXT", COLOR_WHITE, COLOR_BACKGROUND);
     
     // "SCORE"
     lineY = 95;
-    LCD_PutString(sidebarX, lineY, (uint8_t *)"SCORE", COLOR_WHITE, COLOR_SURFACE0);
+    LCD_PutString(sidebarX, lineY, (uint8_t *)"SCORE", COLOR_WHITE, COLOR_BACKGROUND);
 
     // "TIME"
     lineY = 145;
-    LCD_PutString(sidebarX, lineY, (uint8_t *)"TIME", COLOR_WHITE, COLOR_SURFACE0);
+    LCD_PutString(sidebarX, lineY, (uint8_t *)"TIME", COLOR_WHITE, COLOR_BACKGROUND);
 
     // "LEVEL"
     lineY = 195;
-    LCD_PutString(sidebarX, lineY, (uint8_t *)"LEVEL", COLOR_WHITE, COLOR_SURFACE0);
+    LCD_PutString(sidebarX, lineY, (uint8_t *)"LEVEL", COLOR_WHITE, COLOR_BACKGROUND);
 
     // Note: RESTART removed, PAUSE/PLAY text is now handled by tetris_display_game_status()
 }
@@ -181,12 +181,12 @@ void tetris_display_game_status(uint8_t is_playing)
     uint16_t lineY = 280;
     
     // Clear the area first to avoid text overlap - reduced width to avoid border overlay
-    LCD_BlankArea(sidebarX1, lineY, 40, 15, COLOR_SURFACE0); // Smaller clear area (40 instead of 70)
+    LCD_BlankArea(sidebarX1, lineY, 40, 15, COLOR_BACKGROUND); // Smaller clear area (40 instead of 70)
     
     if (is_playing) {
-        LCD_PutString(sidebarX1, lineY, (uint8_t *)"PLAY", COLOR_WHITE, COLOR_SURFACE0);
+        LCD_PutString(sidebarX1, lineY, (uint8_t *)"PLAY", COLOR_WHITE, COLOR_BACKGROUND);
     } else {
-        LCD_PutString(sidebarX1, lineY, (uint8_t *)"PAUSE", COLOR_WHITE, COLOR_SURFACE0);
+        LCD_PutString(sidebarX1, lineY, (uint8_t *)"PAUSE", COLOR_WHITE, COLOR_BACKGROUND);
     }
 }
 
@@ -194,16 +194,16 @@ void tetris_display_game_status(uint8_t is_playing)
 void tetris_display_border(void)
 {
     tetris_display_picture(0, 0, 240, 320, backgroundScreenPlay);
-    tetris_display_square_border(0, 0, 32, 24, COLOR_PURPLE, COLOR_SURFACE0);  // Mauve fill, dark gray outline
+    tetris_display_square_border(0, 0, 32, 24, COLOR_PURPLE, COLOR_BACKGROUND);  // Mauve fill, unified background outline
     
     // Draw vertical grey column (20 height between play area and side panel)
-    tetris_display_square_column(15 * SQUARE_SIZE, 0, 31, COLOR_PURPLE, COLOR_SURFACE0);  // x=15 since play area is 14 + 1 spacing - mauve fill, dark gray outline
+    tetris_display_square_column(15 * SQUARE_SIZE, 0, 31, COLOR_PURPLE, COLOR_BACKGROUND);  // x=15 since play area is 14 + 1 spacing - mauve fill, unified background outline
 
     // Draw top horizontal grey row (under NEXT)
-    tetris_display_square_row(15 * SQUARE_SIZE, 7 * SQUARE_SIZE, 8, COLOR_PURPLE, COLOR_SURFACE0);  // 7 squares wide - mauve fill, dark gray outline
+    tetris_display_square_row(15 * SQUARE_SIZE, 7 * SQUARE_SIZE, 8, COLOR_PURPLE, COLOR_BACKGROUND);  // 7 squares wide - mauve fill, unified background outline
 
     // Draw bottom horizontal grey row (above RESTART)
-    tetris_display_square_row(15 * SQUARE_SIZE, 24 * SQUARE_SIZE, 8, COLOR_PURPLE, COLOR_SURFACE0);  // 7 squares wide - mauve fill, dark gray outline
+    tetris_display_square_row(15 * SQUARE_SIZE, 24 * SQUARE_SIZE, 8, COLOR_PURPLE, COLOR_BACKGROUND);  // 7 squares wide - mauve fill, unified background outline
     
     tetris_display_sidebar_ui();
 }// Display time - REUSED from Sample/KEIL/gameLoop.c
@@ -217,10 +217,10 @@ void tetris_display_time(uint8_t min, uint8_t sec)
     lineY = 165;
     
     // Clear the time display area first to prevent text overlap
-    LCD_BlankArea(sidebarX, lineY, 35, 15, COLOR_SURFACE0); // Clear background for time
+    LCD_BlankArea(sidebarX, lineY, 35, 15, COLOR_BACKGROUND); // Clear background for time
     
     // Draw updated time at a clearly visible place
-    LCD_PutString(sidebarX, lineY, (uint8_t *)buffer, COLOR_WHITE, COLOR_SURFACE0);     // Show time
+    LCD_PutString(sidebarX, lineY, (uint8_t *)buffer, COLOR_WHITE, COLOR_BACKGROUND);     // Show time
 }
 
 // Draw score and level - REUSED from Sample/KEIL/gameLoop.c
@@ -231,9 +231,13 @@ void tetris_display_score_level(uint32_t score, uint8_t level)
 
     // Draw Score
     sprintf(buffer, "%lu", score); 
-    LCD_PutString(sidebarX, 115, (uint8_t *)buffer, COLOR_WHITE, COLOR_SURFACE0);
+    // Clear score area first to prevent text overlap
+    LCD_BlankArea(sidebarX, 115, 50, 15, COLOR_BACKGROUND); 
+    LCD_PutString(sidebarX, 115, (uint8_t *)buffer, COLOR_WHITE, COLOR_BACKGROUND);
 
     // Draw Level
     sprintf(buffer, "%u", level);
-    LCD_PutString(sidebarX, 215, (uint8_t *)buffer, COLOR_WHITE, COLOR_SURFACE0); 
+    // Clear level area first to prevent text overlap
+    LCD_BlankArea(sidebarX, 215, 30, 15, COLOR_BACKGROUND);
+    LCD_PutString(sidebarX, 215, (uint8_t *)buffer, COLOR_WHITE, COLOR_BACKGROUND); 
 }
