@@ -1,5 +1,6 @@
 #include "tetris_game.h"
 #include "game_state.h"
+#include "tetris_states.h"
 #include "NuMicro.h"
 #include <stdio.h>
 #include <string.h>
@@ -39,15 +40,23 @@ const uint32_t level_cmp[11] = {
     599999   // Level 10: 0.05s
 };
 
-// All shapes in default orientation - REUSED from Sample/KEIL/gameLogic.c
-Tetromino shapes[7] = {
-    {{{0,0}, {1,0}, {2,0}, {3,0}}, COLOR_CYAN},     // I
-    {{{0,0}, {0,1}, {1,1}, {2,1}}, COLOR_BLUE},     // J
-    {{{0,1}, {1,1}, {2,1}, {2,0}}, COLOR_ORANGE},   // L
-    {{{0,0}, {1,0}, {0,1}, {1,1}}, COLOR_YELLOW},   // O (no rotation)
-    {{{1,0}, {2,0}, {0,1}, {1,1}}, COLOR_GREEN},    // S
-    {{{0,0}, {1,0}, {2,0}, {1,1}}, COLOR_PURPLE},   // T
-    {{{0,0}, {1,0}, {1,1}, {2,1}}, COLOR_RED}       // Z
+// All shapes in default orientation - REUSED from Sample/KEIL/gameLogic.c + SPECIAL SHAPES
+Tetromino shapes[TOTAL_SHAPES] = {
+    // Standard Tetris pieces (indices 0-6)
+    {{{0,0}, {1,0}, {2,0}, {3,0}}, COLOR_CYAN, 4},     // 0: I
+    {{{0,0}, {0,1}, {1,1}, {2,1}}, COLOR_BLUE, 4},     // 1: J
+    {{{0,1}, {1,1}, {2,1}, {2,0}}, COLOR_ORANGE, 4},   // 2: L
+    {{{0,0}, {1,0}, {0,1}, {1,1}}, COLOR_YELLOW, 4},   // 3: O (no rotation)
+    {{{1,0}, {2,0}, {0,1}, {1,1}}, COLOR_GREEN, 4},    // 4: S
+    {{{0,0}, {1,0}, {2,0}, {1,1}}, COLOR_PURPLE, 4},   // 5: T
+    {{{0,0}, {1,0}, {1,1}, {2,1}}, COLOR_RED, 4},      // 6: Z
+    
+    // Special pieces (indices 7-11)
+    {{{0,0}, {0,0}, {0,0}, {0,0}}, COLOR_WHITE, 1},    // 7: Dot (single block)
+    {{{0,1}, {1,0}, {2,1}, {1,1}}, COLOR_MAGENTA, 3}, // 8: V shape (3 blocks in V formation)
+    {{{0,0}, {1,1}, {0,0}, {0,0}}, COLOR_BROWN, 2},   // 9: Backslash \ (2 blocks: top-left, bottom-right)
+    {{{1,0}, {0,1}, {0,0}, {0,0}}, COLOR_LIME, 2},    // 10: Slash / (2 blocks: top-right, bottom-left)
+    {{{0,0}, {1,0}, {0,1}, {0,0}}, COLOR_PINK, 3}     // 11: Shortened L (L-shape missing one block - can rotate to make J-shape)
 };
 
 // ============================================================================
@@ -78,11 +87,18 @@ void tetris_game_init(void)
 // SHAPE CREATION AND MANAGEMENT (Reused from Sample/KEIL/gameLogic.c)
 // ============================================================================
 
-// Create tetromino - REUSED from Sample/KEIL/gameLogic.c
+// Create tetromino - REUSED from Sample/KEIL/gameLogic.c + SPECIAL PIECES SUPPORT
 Tetromino tetris_game_create_tetromino(int shapeIndex, uint16_t pixelX, uint16_t pixelY, uint16_t color) 
 {
     Tetromino t;
     t.color = color;
+    
+    // Set block count based on shape
+    if (shapeIndex >= 0 && shapeIndex < TOTAL_SHAPES) {
+        t.block_count = shapes[shapeIndex].block_count;
+    } else {
+        t.block_count = 4; // Default
+    }
     
     switch (shapeIndex) {
         case 0: // I-shape (horizontal)
@@ -133,15 +149,52 @@ Tetromino tetris_game_create_tetromino(int shapeIndex, uint16_t pixelX, uint16_t
             t.blocks[2].x = pixelX + 1*SQUARE_SIZE; t.blocks[2].y = pixelY + SQUARE_SIZE;
             t.blocks[3].x = pixelX + 2*SQUARE_SIZE; t.blocks[3].y = pixelY + SQUARE_SIZE;
             break;
+            
+        // Special pieces
+        case 7: // Dot (single block)
+            t.blocks[0].x = pixelX; t.blocks[0].y = pixelY;
+            t.blocks[1].x = pixelX; t.blocks[1].y = pixelY; // Duplicates don't matter, only first is used
+            t.blocks[2].x = pixelX; t.blocks[2].y = pixelY;
+            t.blocks[3].x = pixelX; t.blocks[3].y = pixelY;
+            break;
+            
+        case 8: // V shape (3 blocks) - two blocks at bottom, one at top center
+            t.blocks[0].x = pixelX + 0*SQUARE_SIZE; t.blocks[0].y = pixelY + SQUARE_SIZE; // Bottom left
+            t.blocks[1].x = pixelX + 1*SQUARE_SIZE; t.blocks[1].y = pixelY;               // Top center
+            t.blocks[2].x = pixelX + 2*SQUARE_SIZE; t.blocks[2].y = pixelY + SQUARE_SIZE; // Bottom right
+            t.blocks[3].x = pixelX; t.blocks[3].y = pixelY; // Unused
+            break;
+            
+        case 9: // Slash 2 (2 blocks diagonal)
+            t.blocks[0].x = pixelX + 0*SQUARE_SIZE; t.blocks[0].y = pixelY;
+            t.blocks[1].x = pixelX + 1*SQUARE_SIZE; t.blocks[1].y = pixelY + SQUARE_SIZE;
+            t.blocks[2].x = pixelX; t.blocks[2].y = pixelY; // Unused
+            t.blocks[3].x = pixelX; t.blocks[3].y = pixelY; // Unused
+            break;
+            
+        case 10: // Shortened L (3 blocks) - corner piece without the long arm
+            t.blocks[0].x = pixelX + 1*SQUARE_SIZE; t.blocks[0].y = pixelY;               // Top right
+            t.blocks[1].x = pixelX + 0*SQUARE_SIZE; t.blocks[1].y = pixelY + SQUARE_SIZE; // Bottom left  
+            t.blocks[2].x = pixelX + 1*SQUARE_SIZE; t.blocks[2].y = pixelY + SQUARE_SIZE; // Bottom right
+            t.blocks[3].x = pixelX; t.blocks[3].y = pixelY; // Unused
+            break;
+            
+        case 11: // Shortened J (3 blocks) - corner piece without the long arm
+            t.blocks[0].x = pixelX + 0*SQUARE_SIZE; t.blocks[0].y = pixelY;               // Top left
+            t.blocks[1].x = pixelX + 0*SQUARE_SIZE; t.blocks[1].y = pixelY + SQUARE_SIZE; // Bottom left
+            t.blocks[2].x = pixelX + 1*SQUARE_SIZE; t.blocks[2].y = pixelY + SQUARE_SIZE; // Bottom right
+            t.blocks[3].x = pixelX; t.blocks[3].y = pixelY; // Unused
+            break;
     }
     
     return t;
 }
 
-// Get shape color - REUSED from Sample/KEIL/gameLogic.c
+// Get shape color - REUSED from Sample/KEIL/gameLogic.c + SPECIAL PIECES COLORS
 uint16_t tetris_game_get_shape_color(int shapeIndex) 
 {
     switch(shapeIndex) {
+        // Standard pieces
         case 0: return COLOR_CYAN;
         case 1: return COLOR_BLUE;
         case 2: return COLOR_ORANGE;
@@ -149,15 +202,26 @@ uint16_t tetris_game_get_shape_color(int shapeIndex)
         case 4: return COLOR_GREEN;
         case 5: return COLOR_PURPLE;
         case 6: return COLOR_RED;
-        case 7: return BACKGROUND_COLOR;
+        
+        // Special pieces
+        case 7: return COLOR_WHITE;     // Dot
+        case 8: return COLOR_MAGENTA;   // V shape
+        case 9: return COLOR_BROWN;     // Slash 2
+        case 10: return COLOR_PINK;     // Slash 3
+        case 11: return COLOR_LIME;     // Slash 4
+        
         default: return COLOR_WHITE; // default color
     }
 }
 
-// Prepare next shape - REUSED from Sample/KEIL/gameLogic.c
+// Prepare next shape - REUSED from Sample/KEIL/gameLogic.c + SPECIAL PIECES SUPPORT
 void tetris_game_prepare_next_shape() 
 {
-    nextShapeIndex = rand() % 7;
+    if (tetris_states_get_special_pieces_enabled()) {
+        nextShapeIndex = rand() % TOTAL_SHAPES; // Choose from all shapes including special
+    } else {
+        nextShapeIndex = rand() % STANDARD_SHAPES; // Choose only from standard shapes
+    }
 }
 
 // Promote next shape - REUSED from Sample/KEIL/gameLogic.c
@@ -191,7 +255,7 @@ void tetris_game_spawn_new_tetromino()
 int tetris_game_check_collision(Tetromino *t) 
 {
     int i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < t->block_count; i++) { // Use block_count instead of hardcoded 4
         int gridX = t->blocks[i].x / SQUARE_SIZE;
         int gridY = t->blocks[i].y / SQUARE_SIZE;
 
@@ -205,12 +269,18 @@ int tetris_game_check_collision(Tetromino *t)
     return 0;
 }
 
-// Rotate clockwise - REUSED from Sample/KEIL/gameLogic.c
+// Rotate clockwise - REUSED from Sample/KEIL/gameLogic.c + BLOCK COUNT SUPPORT
 void tetris_game_rotate_clockwise(Tetromino* shape) 
 {
+    // Don't rotate special pieces with only 1 block
+    if (shape->block_count <= 1) return;
+    
+    // Don't rotate 2-block diagonal pieces (backslash and slash) - they look the same when rotated 180°
+    if (shape->block_count == 2 && (currentShapeIndex == 9 || currentShapeIndex == 10)) return;
+    
     Tetromino original = *shape;
     int i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < shape->block_count; i++) { // Use block_count
         int x = shape->blocks[i].x - original.blocks[1].x; // Pivot around second block
         int y = shape->blocks[i].y - original.blocks[1].y;
         shape->blocks[i].x = original.blocks[1].x - y;
@@ -364,7 +434,7 @@ void tetris_game_hard_drop()
 void tetris_game_lock_tetromino_to_board(Tetromino* t) 
 {
     int i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < t->block_count; i++) { // Use block_count instead of hardcoded 4
         int gridX = t->blocks[i].x / SQUARE_SIZE;
         int gridY = t->blocks[i].y / SQUARE_SIZE;
         // Use the same bounds as drawing: columns 1 to BOARD_WIDTH_2D, rows 1 to BOARD_HEIGHT_2D-1
@@ -510,7 +580,7 @@ void tetris_game_display_high_scores(void)
 void tetris_game_draw_tetromino(Tetromino shape, uint16_t borderColor) 
 {
     int i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < shape.block_count; i++) { // Use block_count instead of hardcoded 4
         tetris_display_filled_square(shape.blocks[i].x, shape.blocks[i].y, shape.color, borderColor);
     }
 }
@@ -556,4 +626,104 @@ void tetris_game_erase_next_shape(int x, int y, uint16_t borderColor, Tetromino*
 {
     *nextTetromino = tetris_game_create_tetromino(nextShapeIndex, x, y, COLOR_BACKGROUND);
     tetris_game_draw_tetromino(*nextTetromino, COLOR_BACKGROUND);
+}
+
+// ============================================================================
+// GHOST MODE FUNCTIONS
+// ============================================================================
+
+// Calculate where the current piece would land (ghost position)
+int tetris_game_calculate_ghost_position(void)
+{
+    if (!tetris_states_get_ghost_mode_enabled()) {
+        return currentY; // Return current position if ghost mode is disabled
+    }
+    
+    // Create a copy of the current tetromino
+    Tetromino temp = currentTetromino;
+    int ghostY = currentY;
+    
+    // Move the piece down until it would collide
+    while (1) {
+        // Move all blocks down by one square
+        int i;
+        for (i = 0; i < temp.block_count; i++) {
+            temp.blocks[i].y += SQUARE_SIZE;
+        }
+        
+        // Check if this position would cause a collision
+        if (tetris_game_check_collision(&temp)) {
+            break; // Stop at the last valid position
+        }
+        
+        ghostY += SQUARE_SIZE;
+    }
+    
+    return ghostY;
+}
+
+// Draw ghost piece (transparent/dimmed version of current piece)
+void tetris_game_draw_ghost_piece(void)
+{
+    if (!tetris_states_get_ghost_mode_enabled()) {
+        return; // Don't draw if ghost mode is disabled
+    }
+    
+    int ghostY = tetris_game_calculate_ghost_position();
+    
+    // Don't draw ghost if it's at the same position as current piece
+    if (ghostY == currentY) {
+        return;
+    }
+    
+    // Create a ghost version of the current tetromino at the calculated position
+    Tetromino ghostTetromino = tetris_game_create_tetromino(currentShapeIndex, currentX, ghostY, 
+                                                           tetris_game_get_shape_color(currentShapeIndex));
+    
+    // Copy the rotation state of the current piece
+    ghostTetromino = currentTetromino;
+    
+    // Update positions to ghost position
+    int yDiff = ghostY - currentY;
+    int i;
+    for (i = 0; i < ghostTetromino.block_count; i++) {
+        ghostTetromino.blocks[i].y = currentTetromino.blocks[i].y + yDiff;
+    }
+    
+    // Draw ghost piece with a dimmed/transparent effect (using overlay color)
+    for (i = 0; i < ghostTetromino.block_count; i++) {
+        tetris_display_filled_square(ghostTetromino.blocks[i].x, ghostTetromino.blocks[i].y, 
+                                   COLOR_OVERLAY0, COLOR_BACKGROUND);
+    }
+}
+
+// Erase ghost piece
+void tetris_game_erase_ghost_piece(void)
+{
+    if (!tetris_states_get_ghost_mode_enabled()) {
+        return; // Don't erase if ghost mode is disabled
+    }
+    
+    int ghostY = tetris_game_calculate_ghost_position();
+    
+    // Don't erase if it's at the same position as current piece
+    if (ghostY == currentY) {
+        return;
+    }
+    
+    // Create a ghost version of the current tetromino at the calculated position
+    Tetromino ghostTetromino = currentTetromino;
+    
+    // Update positions to ghost position
+    int yDiff = ghostY - currentY;
+    int i;
+    for (i = 0; i < ghostTetromino.block_count; i++) {
+        ghostTetromino.blocks[i].y = currentTetromino.blocks[i].y + yDiff;
+    }
+    
+    // Erase ghost piece by drawing with background color
+    for (i = 0; i < ghostTetromino.block_count; i++) {
+        tetris_display_filled_square(ghostTetromino.blocks[i].x, ghostTetromino.blocks[i].y, 
+                                   COLOR_BACKGROUND, COLOR_BACKGROUND);
+    }
 }

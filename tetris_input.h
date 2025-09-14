@@ -16,7 +16,10 @@ typedef enum {
     INPUT_ROTATE,   // UP button
     INPUT_PAUSE,    // Can be mapped to a specific button
     INPUT_RESTART,  // Can be mapped to a specific button
-    INPUT_SELECT    // SW1 button (PA.0)
+    INPUT_SELECT,   // SW1 button (PA.0)
+    INPUT_LEFT_CONTINUOUS,   // For continuous movement mode
+    INPUT_RIGHT_CONTINUOUS,  // For continuous movement mode
+    INPUT_DOWN_CONTINUOUS    // For continuous movement mode
 } Input_Action;
 
 // External millis counter from main.c (Timer2)
@@ -33,5 +36,32 @@ uint8_t tetris_input_is_pressed_down(void);
 uint8_t tetris_input_is_pressed_left(void);
 uint8_t tetris_input_is_pressed_right(void);
 uint8_t tetris_input_is_sw1_pressed(void);
+uint8_t tetris_input_is_sw2_pressed(void);
+uint8_t tetris_input_is_sw3_pressed(void);
+
+// Konami code detection
+typedef enum {
+    KONAMI_EXPECTING_UP1,
+    KONAMI_EXPECTING_UP2,
+    KONAMI_EXPECTING_DOWN1,
+    KONAMI_EXPECTING_DOWN2,
+    KONAMI_EXPECTING_LEFT1,
+    KONAMI_EXPECTING_RIGHT1,
+    KONAMI_EXPECTING_LEFT2,
+    KONAMI_EXPECTING_RIGHT2,
+    KONAMI_EXPECTING_SW2,
+    KONAMI_COMPLETE,
+    KONAMI_RESET
+} Konami_State;
+
+void tetris_input_konami_reset(void);
+void tetris_input_konami_update(void);
+uint8_t tetris_input_konami_complete(void);
+
+// Continuous movement support
+uint8_t tetris_input_is_held_left(void);
+uint8_t tetris_input_is_held_right(void);
+uint8_t tetris_input_is_held_down(void);
+Input_Action tetris_input_get_action_with_mode(uint8_t continuous_mode_enabled);
 
 #endif

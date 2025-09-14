@@ -7,7 +7,8 @@ typedef enum {
     PLAYING,
     PAUSE,
     GGWP,
-    SCOREBOARD
+    SCOREBOARD,
+    EASTER_EGG_MENU
 } Game_State;
 
 extern volatile Game_State current_state;

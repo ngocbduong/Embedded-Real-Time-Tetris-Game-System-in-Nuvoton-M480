@@ -18,7 +18,7 @@
 #define HXTSTB 1 << 0     // HXT Clock Sourse Stable Flag
 #define PLLSTB 1<<2				// Internal PLL Clock Source Stable Flag
 #define HXTEN  1<<0				// HXT Enable Bit, write 1 to enable 
-#define DEBOUNCE_DELAY_MS 200   //Debounce delay time
+#define DEBOUNCE_DELAY_MS 300   //Debounce delay time
 
 
 /*---------------------------------------------------------------------------*/
@@ -201,6 +201,16 @@ void Joystick_Init(void)
     PC->MODE  &= ~((0x3 << 18) | (0x3 << 20));    // PC.9, PC.10
     PC->PUSEL &= ~((0x3 << 18) | (0x3 << 20));    // clear PUSEL9, PUSEL10
     PC->PUSEL |=  ((0x1 << 18) | (0x1 << 20));    // set 01 = pull-up
+    
+    // Set PG.15(SW2) as input mode
+    PG->MODE  &= ~(0x3 << 30);                     // PG.15
+    PG->PUSEL &= ~(0x3 << 30);                     // clear PUSEL15
+    PG->PUSEL |=  (0x1 << 30);                     // set 01 = pull-up
+    
+    // Set PF.11(SW3) as input mode
+    PF->MODE  &= ~(0x3 << 22);                     // PF.11
+    PF->PUSEL &= ~(0x3 << 22);                     // clear PUSEL11
+    PF->PUSEL |=  (0x1 << 22);                     // set 01 = pull-up
     SYS_LockReg();
 }
 

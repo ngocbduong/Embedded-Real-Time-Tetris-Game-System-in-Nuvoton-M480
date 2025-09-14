@@ -350,7 +350,7 @@ I (Library\StdDriver\inc\usbd.h)(0x6815FD8C)
 I (Library\StdDriver\inc\hsusbd.h)(0x6815FD8C)
 I (Library\StdDriver\inc\otg.h)(0x6815FD8C)
 I (Library\StdDriver\inc\hsotg.h)(0x6815FD8C)
-F (.\main.c)(0x68BEA9C0)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -Oz -ffunction-sections -Wall -Wextra -Wno-packed -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ./Library/CMSIS/Include -I ./Library/Device/Nuvoton/M480/Include -I ./Library/StdDriver/inc-IC:/Users/itsld/AppData/Local/Keil_v5/ARM/RV31/INC-IC:/Users/itsld/AppData/Local/Keil_v5/ARM/CMSIS/Include-D__UVISION_VERSION="541"-o ./objects/main.o -MMD)
+F (.\main.c)(0x68C6A9E3)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -Oz -ffunction-sections -Wall -Wextra -Wno-packed -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ./Library/CMSIS/Include -I ./Library/Device/Nuvoton/M480/Include -I ./Library/StdDriver/inc-IC:/Users/itsld/AppData/Local/Keil_v5/ARM/RV31/INC-IC:/Users/itsld/AppData/Local/Keil_v5/ARM/CMSIS/Include-D__UVISION_VERSION="541"-o ./objects/main.o -MMD)
 I (Library\Device\Nuvoton\M480\Include\NuMicro.h)(0x6815FD8C)
 I (Library\Device\Nuvoton\M480\Include\M480.h)(0x6815FD8C)
 I (Library\CMSIS\Include\core_cm4.h)(0x6815FD8C)
@@ -438,24 +438,26 @@ I (Library\StdDriver\inc\hsusbd.h)(0x6815FD8C)
 I (Library\StdDriver\inc\otg.h)(0x6815FD8C)
 I (Library\StdDriver\inc\hsotg.h)(0x6815FD8C)
 I (EBI_LCD_Module.h)(0x6815FD8C)
-I (game_state.h)(0x68BE7098)
-I (tetris_states.h)(0x68BE9431)
-I (tetris_game.h)(0x68C28EC1)
-I (tetris_display.h)(0x68C290A6)
+I (game_state.h)(0x68C69625)
+I (tetris_states.h)(0x68C6A878)
+I (tetris_game.h)(0x68C6E5A9)
+I (tetris_display.h)(0x68C6A74E)
 I (tetris_images.h)(0x68BE8C0B)
-I (tetris_input.h)(0x68BE96BB)
-F (.\game_state.h)(0x68BE7098)()
-F (.\tetris_display.c)(0x68C2928F)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -Oz -ffunction-sections -Wall -Wextra -Wno-packed -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ./Library/CMSIS/Include -I ./Library/Device/Nuvoton/M480/Include -I ./Library/StdDriver/inc-IC:/Users/itsld/AppData/Local/Keil_v5/ARM/RV31/INC-IC:/Users/itsld/AppData/Local/Keil_v5/ARM/CMSIS/Include-D__UVISION_VERSION="541"-o ./objects/tetris_display.o -MMD)
-I (tetris_display.h)(0x68C290A6)
+I (tetris_input.h)(0x68C69A42)
+F (.\game_state.h)(0x68C69625)()
+F (.\tetris_display.c)(0x68C6A74E)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -Oz -ffunction-sections -Wall -Wextra -Wno-packed -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ./Library/CMSIS/Include -I ./Library/Device/Nuvoton/M480/Include -I ./Library/StdDriver/inc-IC:/Users/itsld/AppData/Local/Keil_v5/ARM/RV31/INC-IC:/Users/itsld/AppData/Local/Keil_v5/ARM/CMSIS/Include-D__UVISION_VERSION="541"-o ./objects/tetris_display.o -MMD)
+I (tetris_display.h)(0x68C6A74E)
 I (EBI_LCD_Module.h)(0x6815FD8C)
 I (tetris_images.h)(0x68BE8C0B)
-F (.\tetris_display.h)(0x68C290A6)()
-F (.\tetris_game.c)(0x68C2921B)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -Oz -ffunction-sections -Wall -Wextra -Wno-packed -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ./Library/CMSIS/Include -I ./Library/Device/Nuvoton/M480/Include -I ./Library/StdDriver/inc-IC:/Users/itsld/AppData/Local/Keil_v5/ARM/RV31/INC-IC:/Users/itsld/AppData/Local/Keil_v5/ARM/CMSIS/Include-D__UVISION_VERSION="541"-o ./objects/tetris_game.o -MMD)
-I (tetris_game.h)(0x68C28EC1)
-I (tetris_display.h)(0x68C290A6)
+F (.\tetris_display.h)(0x68C6A74E)()
+F (.\tetris_game.c)(0x68C6E5A9)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -Oz -ffunction-sections -Wall -Wextra -Wno-packed -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ./Library/CMSIS/Include -I ./Library/Device/Nuvoton/M480/Include -I ./Library/StdDriver/inc-IC:/Users/itsld/AppData/Local/Keil_v5/ARM/RV31/INC-IC:/Users/itsld/AppData/Local/Keil_v5/ARM/CMSIS/Include-D__UVISION_VERSION="541"-o ./objects/tetris_game.o -MMD)
+I (tetris_game.h)(0x68C6E5A9)
+I (tetris_display.h)(0x68C6A74E)
 I (EBI_LCD_Module.h)(0x6815FD8C)
 I (tetris_images.h)(0x68BE8C0B)
-I (game_state.h)(0x68BE7098)
+I (game_state.h)(0x68C69625)
+I (tetris_states.h)(0x68C6A878)
+I (tetris_input.h)(0x68C69A42)
 I (Library\Device\Nuvoton\M480\Include\NuMicro.h)(0x6815FD8C)
 I (Library\Device\Nuvoton\M480\Include\M480.h)(0x6815FD8C)
 I (Library\CMSIS\Include\core_cm4.h)(0x6815FD8C)
@@ -542,12 +544,12 @@ I (Library\StdDriver\inc\usbd.h)(0x6815FD8C)
 I (Library\StdDriver\inc\hsusbd.h)(0x6815FD8C)
 I (Library\StdDriver\inc\otg.h)(0x6815FD8C)
 I (Library\StdDriver\inc\hsotg.h)(0x6815FD8C)
-F (.\tetris_game.h)(0x68C28EC1)()
+F (.\tetris_game.h)(0x68C6E5A9)()
 F (.\tetris_images.c)(0x68C28BE5)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -Oz -ffunction-sections -Wall -Wextra -Wno-packed -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ./Library/CMSIS/Include -I ./Library/Device/Nuvoton/M480/Include -I ./Library/StdDriver/inc-IC:/Users/itsld/AppData/Local/Keil_v5/ARM/RV31/INC-IC:/Users/itsld/AppData/Local/Keil_v5/ARM/CMSIS/Include-D__UVISION_VERSION="541"-o ./objects/tetris_images.o -MMD)
 I (tetris_images.h)(0x68BE8C0B)
 F (.\tetris_images.h)(0x68BE8C0B)()
-F (.\tetris_input.c)(0x68BE96BB)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -Oz -ffunction-sections -Wall -Wextra -Wno-packed -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ./Library/CMSIS/Include -I ./Library/Device/Nuvoton/M480/Include -I ./Library/StdDriver/inc-IC:/Users/itsld/AppData/Local/Keil_v5/ARM/RV31/INC-IC:/Users/itsld/AppData/Local/Keil_v5/ARM/CMSIS/Include-D__UVISION_VERSION="541"-o ./objects/tetris_input.o -MMD)
-I (tetris_input.h)(0x68BE96BB)
+F (.\tetris_input.c)(0x68C6D85C)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -Oz -ffunction-sections -Wall -Wextra -Wno-packed -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ./Library/CMSIS/Include -I ./Library/Device/Nuvoton/M480/Include -I ./Library/StdDriver/inc-IC:/Users/itsld/AppData/Local/Keil_v5/ARM/RV31/INC-IC:/Users/itsld/AppData/Local/Keil_v5/ARM/CMSIS/Include-D__UVISION_VERSION="541"-o ./objects/tetris_input.o -MMD)
+I (tetris_input.h)(0x68C69A42)
 I (Library\Device\Nuvoton\M480\Include\NuMicro.h)(0x6815FD8C)
 I (Library\Device\Nuvoton\M480\Include\M480.h)(0x6815FD8C)
 I (Library\CMSIS\Include\core_cm4.h)(0x6815FD8C)
@@ -634,15 +636,15 @@ I (Library\StdDriver\inc\usbd.h)(0x6815FD8C)
 I (Library\StdDriver\inc\hsusbd.h)(0x6815FD8C)
 I (Library\StdDriver\inc\otg.h)(0x6815FD8C)
 I (Library\StdDriver\inc\hsotg.h)(0x6815FD8C)
-F (.\tetris_input.h)(0x68BE96BB)()
-F (.\tetris_states.c)(0x68C2928F)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -Oz -ffunction-sections -Wall -Wextra -Wno-packed -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ./Library/CMSIS/Include -I ./Library/Device/Nuvoton/M480/Include -I ./Library/StdDriver/inc-IC:/Users/itsld/AppData/Local/Keil_v5/ARM/RV31/INC-IC:/Users/itsld/AppData/Local/Keil_v5/ARM/CMSIS/Include-D__UVISION_VERSION="541"-o ./objects/tetris_states.o -MMD)
-I (tetris_states.h)(0x68BE9431)
-I (game_state.h)(0x68BE7098)
-I (tetris_game.h)(0x68C28EC1)
-I (tetris_display.h)(0x68C290A6)
+F (.\tetris_input.h)(0x68C69A42)()
+F (.\tetris_states.c)(0x68C6A878)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -Oz -ffunction-sections -Wall -Wextra -Wno-packed -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ./Library/CMSIS/Include -I ./Library/Device/Nuvoton/M480/Include -I ./Library/StdDriver/inc-IC:/Users/itsld/AppData/Local/Keil_v5/ARM/RV31/INC-IC:/Users/itsld/AppData/Local/Keil_v5/ARM/CMSIS/Include-D__UVISION_VERSION="541"-o ./objects/tetris_states.o -MMD)
+I (tetris_states.h)(0x68C6A878)
+I (game_state.h)(0x68C69625)
+I (tetris_game.h)(0x68C6E5A9)
+I (tetris_display.h)(0x68C6A74E)
 I (EBI_LCD_Module.h)(0x6815FD8C)
 I (tetris_images.h)(0x68BE8C0B)
-I (tetris_input.h)(0x68BE96BB)
+I (tetris_input.h)(0x68C69A42)
 I (Library\Device\Nuvoton\M480\Include\NuMicro.h)(0x6815FD8C)
 I (Library\Device\Nuvoton\M480\Include\M480.h)(0x6815FD8C)
 I (Library\CMSIS\Include\core_cm4.h)(0x6815FD8C)
@@ -729,7 +731,7 @@ I (Library\StdDriver\inc\usbd.h)(0x6815FD8C)
 I (Library\StdDriver\inc\hsusbd.h)(0x6815FD8C)
 I (Library\StdDriver\inc\otg.h)(0x6815FD8C)
 I (Library\StdDriver\inc\hsotg.h)(0x6815FD8C)
-F (.\tetris_states.h)(0x68BE9431)()
+F (.\tetris_states.h)(0x68C6A878)()
 F (.\Library\StdDriver\src\clk.c)(0x6815FD8C)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -Oz -ffunction-sections -Wall -Wextra -Wno-packed -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ./Library/CMSIS/Include -I ./Library/Device/Nuvoton/M480/Include -I ./Library/StdDriver/inc-IC:/Users/itsld/AppData/Local/Keil_v5/ARM/RV31/INC-IC:/Users/itsld/AppData/Local/Keil_v5/ARM/CMSIS/Include-D__UVISION_VERSION="541"-o ./objects/clk.o -MMD)
 I (Library\Device\Nuvoton\M480\Include\NuMicro.h)(0x6815FD8C)
 I (Library\Device\Nuvoton\M480\Include\M480.h)(0x6815FD8C)

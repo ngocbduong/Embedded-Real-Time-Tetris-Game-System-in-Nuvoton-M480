@@ -1,6 +1,6 @@
 ./objects/tetris_game.o: tetris_game.c tetris_game.h tetris_display.h \
-  EBI_LCD_Module.h tetris_images.h game_state.h \
-  Library\Device\Nuvoton\M480\Include\NuMicro.h \
+  EBI_LCD_Module.h tetris_images.h game_state.h tetris_states.h \
+  tetris_input.h Library\Device\Nuvoton\M480\Include\NuMicro.h \
   Library\Device\Nuvoton\M480\Include\M480.h \
   Library\CMSIS\Include\core_cm4.h \
   Library\Device\Nuvoton\M480\Include\system_M480.h \

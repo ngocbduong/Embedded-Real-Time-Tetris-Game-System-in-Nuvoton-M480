@@ -25,8 +25,14 @@ volatile uint8_t timer_running = 0;
 // PRIVATE STATE VARIABLES
 // ============================================================================
 
-static uint8_t initialized_states[6] = {0}; // For each state initialization
+static uint8_t initialized_states[7] = {0}; // For each state initialization (including EASTER_EGG_MENU)
 static uint32_t last_auto_drop_time = 0;   // For tetromino auto-drop timing
+
+// Easter egg menu variables
+static uint8_t easter_egg_menu_option = 0;  // Current menu option (0-3)
+static uint8_t special_pieces_enabled = 0;  // Toggle for special pieces
+static uint8_t continuous_movement_enabled = 0; // Toggle for continuous movement
+static uint8_t ghost_mode_enabled = 0; // Toggle for ghost mode
 
 // ============================================================================
 // INITIALIZATION (Sets up all modules)
@@ -45,7 +51,7 @@ void tetris_states_init(void)
     
     // Reset state initializations
     int i;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < 7; i++) {
         initialized_states[i] = 0;
     }
     
@@ -101,6 +107,7 @@ void tetris_states_game_loop(void)
             tetris_display_square_column(15 * SQUARE_SIZE, 0, 31, COLOR_PURPLE, COLOR_BACKGROUND);  // Vertical separator - mauve fill, unified background outline
             
             tetris_display_score_level(score, level);
+            tetris_game_draw_ghost_piece(); // Draw ghost piece before current piece
             tetris_game_draw_tetromino(currentTetromino, COLOR_BACKGROUND);
             tetris_game_draw_next_shape(175, 45, COLOR_BACKGROUND, &nextTetromino);
         }
@@ -133,6 +140,9 @@ void tetris_states_update(void)
             break;
         case SCOREBOARD:
             tetris_states_handle_scoreboard();
+            break;
+        case EASTER_EGG_MENU:
+            tetris_states_handle_easter_egg_menu();
             break;
         default:
             current_state = WELCOME; // Fallback to welcome
@@ -172,7 +182,24 @@ void tetris_states_handle_ready(void)
         LCD_BlankArea(0, 0, LCD_W, LCD_H, COLOR_BACKGROUND); // Full background screen
         LCD_PutString(50, 100, (uint8_t *)"Press SW1 to Start", COLOR_WHITE, COLOR_BACKGROUND);
         
+        // Reset Konami code detection when entering READY state
+        tetris_input_konami_reset();
+        
         initialized_states[READY] = 1;
+    }
+    
+    // Update Konami code detection
+    // Sequence: UP UP DOWN DOWN LEFT RIGHT LEFT RIGHT SW2
+    tetris_input_konami_update();
+    
+    // Check if Konami code is complete
+    if (tetris_input_konami_complete()) {
+        // Reset the Konami code immediately so it can be used again later
+        tetris_input_konami_reset();
+        
+        current_state = EASTER_EGG_MENU;
+        initialized_states[READY] = 0;
+        return;
     }
     
     // Check for SW1 to start the game
@@ -223,24 +250,36 @@ void tetris_states_handle_playing(void)
     // Handle Timer1 auto-drop (reused from Sample project TMR1_IRQHandler logic)
     if (Timer1_flag) {
         Timer1_flag = 0;
+        tetris_game_erase_ghost_piece(); // Erase ghost before auto-drop
         tetris_game_move_down();
+        tetris_game_draw_ghost_piece(); // Draw new ghost position
         needsRedraw = 1;
     }
     
-    // Process user input
-    Input_Action action = tetris_input_get_action();
+    // Process user input with continuous movement support
+    Input_Action action = tetris_input_get_action_with_mode(continuous_movement_enabled);
     switch(action) {
         case INPUT_LEFT:
+        case INPUT_LEFT_CONTINUOUS:
+            tetris_game_erase_ghost_piece(); // Erase old ghost position
             tetris_game_move_left();
+            tetris_game_draw_ghost_piece(); // Draw new ghost position
             break;
         case INPUT_RIGHT:
+        case INPUT_RIGHT_CONTINUOUS:
+            tetris_game_erase_ghost_piece(); // Erase old ghost position
             tetris_game_move_right();
+            tetris_game_draw_ghost_piece(); // Draw new ghost position
             break;
         case INPUT_DOWN:
+        case INPUT_DOWN_CONTINUOUS:
+            tetris_game_erase_ghost_piece(); // Erase ghost before hard drop
             tetris_game_hard_drop(); // Hard drop like in Sample project
             break;
         case INPUT_ROTATE:
+            tetris_game_erase_ghost_piece(); // Erase old ghost position
             tetris_game_rotate_clockwise(&currentTetromino);
+            tetris_game_draw_ghost_piece(); // Draw new ghost position
             needsRedraw = 1;
             break;
         case INPUT_PAUSE:
@@ -367,4 +406,140 @@ void tetris_states_handle_scoreboard(void)
         current_state = READY; // Go to READY like Sample project (READY_SCREEN)
         initialized_states[SCOREBOARD] = 0;
     }
+}
+
+void tetris_states_handle_easter_egg_menu(void)
+{
+    if (!initialized_states[EASTER_EGG_MENU]) {
+        // Clear screen and display menu
+        LCD_BlankArea(0, 0, LCD_W, LCD_H, COLOR_BACKGROUND);
+        
+        // Display menu title
+        LCD_PutString(60, 40, (uint8_t *)"EASTER EGG MENU", COLOR_YELLOW, COLOR_BACKGROUND);
+        
+        // Reset menu option and force a redraw
+        easter_egg_menu_option = 0;
+        tetris_states_draw_easter_egg_menu();
+        
+        initialized_states[EASTER_EGG_MENU] = 1;
+    }
+    
+    // Handle menu navigation
+    Input_Action action = tetris_input_get_action();
+    switch(action) {
+        case INPUT_ROTATE: // UP button - move up in menu
+            if (easter_egg_menu_option > 0) {
+                easter_egg_menu_option--;
+                tetris_states_draw_easter_egg_menu();
+            }
+            break;
+            
+        case INPUT_DOWN: // DOWN button - move down in menu
+            if (easter_egg_menu_option < 3) {
+                easter_egg_menu_option++;
+                tetris_states_draw_easter_egg_menu();
+            }
+            break;
+            
+        case INPUT_LEFT: // LEFT button - toggle option off
+        case INPUT_RIGHT: // RIGHT button - toggle option on
+            if (easter_egg_menu_option == 0) {
+                // Toggle special pieces
+                special_pieces_enabled = (action == INPUT_RIGHT) ? 1 : 0;
+                tetris_states_draw_easter_egg_menu();
+            } else if (easter_egg_menu_option == 1) {
+                // Toggle continuous movement
+                continuous_movement_enabled = (action == INPUT_RIGHT) ? 1 : 0;
+                tetris_states_draw_easter_egg_menu();
+            } else if (easter_egg_menu_option == 2) {
+                // Toggle ghost mode
+                ghost_mode_enabled = (action == INPUT_RIGHT) ? 1 : 0;
+                tetris_states_draw_easter_egg_menu();
+            }
+            break;
+            
+        case INPUT_SELECT: // SW1 - confirm and exit
+            if (easter_egg_menu_option == 3) {
+                // Reset Konami code so it can be used again
+                tetris_input_konami_reset();
+                
+                // Exit back to READY
+                current_state = READY;
+                initialized_states[EASTER_EGG_MENU] = 0;
+            }
+            break;
+            
+        default:
+            break;
+    }
+}
+
+// Helper function to draw the easter egg menu
+void tetris_states_draw_easter_egg_menu(void)
+{
+    // Clear menu area (expanded for 4 options)
+    LCD_BlankArea(20, 80, 200, 180, COLOR_BACKGROUND);
+    
+    // Menu option 0: Special Pieces
+    if (easter_egg_menu_option == 0) {
+        LCD_PutString(25, 90, (uint8_t *)">", COLOR_WHITE, COLOR_BACKGROUND);
+    }
+    LCD_PutString(40, 90, (uint8_t *)"Special Pieces:", COLOR_WHITE, COLOR_BACKGROUND);
+    if (special_pieces_enabled) {
+        LCD_PutString(180, 90, (uint8_t *)"ON", COLOR_GREEN, COLOR_BACKGROUND);
+    } else {
+        LCD_PutString(180, 90, (uint8_t *)"OFF", COLOR_RED, COLOR_BACKGROUND);
+    }
+    
+    // Menu option 1: Continuous Movement
+    if (easter_egg_menu_option == 1) {
+        LCD_PutString(25, 110, (uint8_t *)">", COLOR_WHITE, COLOR_BACKGROUND);
+    }
+    LCD_PutString(40, 110, (uint8_t *)"Hold to Move:", COLOR_WHITE, COLOR_BACKGROUND);
+    if (continuous_movement_enabled) {
+        LCD_PutString(180, 110, (uint8_t *)"ON", COLOR_GREEN, COLOR_BACKGROUND);
+    } else {
+        LCD_PutString(180, 110, (uint8_t *)"OFF", COLOR_RED, COLOR_BACKGROUND);
+    }
+    
+    // Menu option 2: Ghost Mode
+    if (easter_egg_menu_option == 2) {
+        LCD_PutString(25, 130, (uint8_t *)">", COLOR_WHITE, COLOR_BACKGROUND);
+    }
+    LCD_PutString(40, 130, (uint8_t *)"Ghost Mode:", COLOR_WHITE, COLOR_BACKGROUND);
+    if (ghost_mode_enabled) {
+        LCD_PutString(180, 130, (uint8_t *)"ON", COLOR_GREEN, COLOR_BACKGROUND);
+    } else {
+        LCD_PutString(180, 130, (uint8_t *)"OFF", COLOR_RED, COLOR_BACKGROUND);
+    }
+    
+    // Menu option 3: Confirm and Exit
+    if (easter_egg_menu_option == 3) {
+        LCD_PutString(25, 150, (uint8_t *)">", COLOR_WHITE, COLOR_BACKGROUND);
+    }
+    LCD_PutString(40, 150, (uint8_t *)"Confirm & Exit", COLOR_WHITE, COLOR_BACKGROUND);
+    
+    // Instructions (moved down to accommodate new option)
+    LCD_PutString(30, 180, (uint8_t *)"Up/Down: Navigate", COLOR_CYAN, COLOR_BACKGROUND);
+    LCD_PutString(30, 200, (uint8_t *)"Left/Right: Toggle", COLOR_CYAN, COLOR_BACKGROUND);
+    LCD_PutString(30, 220, (uint8_t *)"SW1: Select", COLOR_CYAN, COLOR_BACKGROUND);
+}
+
+// ============================================================================
+// EASTER EGG SETTINGS GETTER FUNCTIONS
+// ============================================================================
+
+uint8_t tetris_states_get_special_pieces_enabled(void)
+{
+    return special_pieces_enabled;
+}
+
+uint8_t tetris_states_get_continuous_movement_enabled(void)
+{
+    return continuous_movement_enabled;
+}
+
+uint8_t tetris_states_get_ghost_mode_enabled(void)
+{
+    return ghost_mode_enabled;
 }

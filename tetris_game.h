@@ -14,14 +14,20 @@
 #define MAX_HIGH_SCORES 5
 #define BACKGROUND_COLOR 0x18e5  // Match welcome screen background
 
+// Shape counts
+#define STANDARD_SHAPES 7
+#define SPECIAL_SHAPES 5  // dot, V, backslash 2x2, slash 2x2, shortened L
+#define TOTAL_SHAPES (STANDARD_SHAPES + SPECIAL_SHAPES)
+
 // Structs reused from Sample/KEIL/gameLogic.h
 typedef struct {
     int x, y;
 } Block;
 
 typedef struct {
-    Block blocks[4];   // A tetromino has 4 blocks
+    Block blocks[4];   // A tetromino has up to 4 blocks
     uint16_t color;    // 16-bit RGB565 color
+    uint8_t block_count; // Number of active blocks (1-4)
 } Tetromino;
 
 // Game state variables (from Sample/KEIL/gameLogic.c)
@@ -38,8 +44,8 @@ extern int needsRedraw;
 // Level timing (from Sample/KEIL/gameLogic.c)
 extern const uint32_t level_cmp[11];
 
-// All 7 Tetromino Shapes (from Sample/KEIL/gameLogic.c)
-extern Tetromino shapes[7];
+// All 7 Standard Tetromino Shapes + 5 Special Shapes (from Sample/KEIL/gameLogic.c)
+extern Tetromino shapes[TOTAL_SHAPES];
 
 // Core game functions (reused from Sample/KEIL/gameLogic.c)
 void tetris_game_init(void);
@@ -78,5 +84,10 @@ void tetris_game_erase_current_shape_rotate(int x, int y, uint16_t borderColor, 
 void tetris_game_draw_next_shape(int x, int y, uint16_t borderColor, Tetromino* nextTetromino);
 void tetris_game_erase_next_shape(int x, int y, uint16_t borderColor, Tetromino* nextTetromino);
 void tetris_game_draw_tetromino(Tetromino shape, uint16_t borderColor);
+
+// Ghost mode functions
+int tetris_game_calculate_ghost_position(void);
+void tetris_game_draw_ghost_piece(void);
+void tetris_game_erase_ghost_piece(void);
 
 #endif

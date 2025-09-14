@@ -31,6 +31,12 @@
 #define COLOR_BORDER  0x6b90  // Overlay0 - Visible border while keeping backgrounds unified
 #define COLOR_WHITE   0xcebe  // Text - Primary text
 
+// Special Piece Colors (Catppuccin Mocha Extended)
+#define COLOR_MAGENTA 0xf61c  // Pink - Sweet pink, standout accents
+#define COLOR_BROWN   0x7c3a  // Surface2 - Medium brown/gray
+#define COLOR_PINK    0xf61c  // Pink - Sweet pink (same as magenta for consistency)
+#define COLOR_LIME    0xa714  // Green - Bright lime (same as green for consistency)
+
 // Additional Catppuccin Mocha UI colors (Official RGB565 values)
 #define COLOR_BACKGROUND  0x18e5  // Base - Main background, deep smooth dark purple-gray
 #define COLOR_SURFACE0    0x18e5  // Match background - unified background color  
