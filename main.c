@@ -511,14 +511,6 @@ int32_t main(void)
 
     
 
-    
-
-    
-
-    
-
-    
-
     while(1) {
         tetris_states_update();
     }

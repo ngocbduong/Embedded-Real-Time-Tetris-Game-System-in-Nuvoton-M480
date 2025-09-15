@@ -28,6 +28,7 @@ static uint8_t last_button_state[6] = {0, 0, 0, 0, 0, 0}; // Start with "not pre
 static Konami_State konami_state = KONAMI_EXPECTING_UP1;
 static uint32_t konami_last_input_time = 0;
 static uint8_t konami_completed = 0;
+static uint8_t konami_button_released = 1; // Track if button was released since last press
 
 #define KONAMI_TIMEOUT_MS 5000  // 5 seconds timeout for sequence
 
@@ -42,8 +43,8 @@ static uint8_t continuous_active[3] = {0};       // Track if continuous movement
 #define CONTINUOUS_RIGHT 1
 #define CONTINUOUS_DOWN  2
 
-#define CONTINUOUS_INITIAL_DELAY_MS 300  // Initial delay before continuous movement starts
-#define CONTINUOUS_REPEAT_DELAY_MS 100   // Delay between continuous movements
+#define CONTINUOUS_INITIAL_DELAY_MS 400  // Initial delay before continuous movement starts (increased from 300ms)
+#define CONTINUOUS_REPEAT_DELAY_MS 200   // Delay between continuous movements (increased from 100ms)
 
 // ============================================================================
 // INITIALIZATION (Uses existing Joystick_Init from main.c)
@@ -151,6 +152,7 @@ void tetris_input_konami_reset(void)
     konami_state = KONAMI_EXPECTING_UP1;
     konami_last_input_time = millis;
     konami_completed = 0;
+    konami_button_released = 1; // Ready for next button press
 }
 
 uint8_t tetris_input_konami_complete(void)
@@ -160,8 +162,8 @@ uint8_t tetris_input_konami_complete(void)
 
 void tetris_input_konami_update(void)
 {
-    // Check for timeout - extend timeout for easier testing
-    if ((millis - konami_last_input_time) > 10000) { // 10 seconds instead of 5
+    // Check for timeout
+    if ((millis - konami_last_input_time) > 10000) { // 10 seconds timeout
         tetris_input_konami_reset();
         return;
     }
@@ -173,32 +175,77 @@ void tetris_input_konami_update(void)
     uint8_t right_pressed = tetris_input_is_pressed_right();
     uint8_t sw2_pressed = tetris_input_is_sw2_pressed();
     
-    // Simplified: just detect SW2 press to trigger easter egg for now
-    if (is_button_pressed_debounced(BTN_SW2, sw2_pressed)) {
-        konami_state = KONAMI_COMPLETE;
-        konami_completed = 1;
-        konami_last_input_time = millis;
+    // Check if all buttons are released (needed before next input)
+    if (!up_pressed && !down_pressed && !left_pressed && !right_pressed && !sw2_pressed) {
+        konami_button_released = 1;
+    }
+    
+    // Only process button presses if previous button was released
+    if (!konami_button_released) {
         return;
     }
     
-    // Check for sequence progression (original logic commented out for now)
-    /*
+    // Simple state machine with button release requirement
     switch(konami_state) {
         case KONAMI_EXPECTING_UP1:
-            if (is_button_pressed_debounced(BTN_UP, up_pressed)) {
-                konami_state = KONAMI_EXPECTING_UP2;
+            if (up_pressed) {
+                konami_state = KONAMI_EXPECTING_DOWN1;
                 konami_last_input_time = millis;
-            } else if (is_button_pressed_debounced(BTN_DOWN, down_pressed) || 
-                      is_button_pressed_debounced(BTN_LEFT, left_pressed) || 
-                      is_button_pressed_debounced(BTN_RIGHT, right_pressed) ||
-                      is_button_pressed_debounced(BTN_SW2, sw2_pressed)) {
+                konami_button_released = 0; // Wait for release
+            } else if (down_pressed || left_pressed || right_pressed || sw2_pressed) {
                 tetris_input_konami_reset(); // Wrong input, reset
             }
             break;
             
-        // ... rest of states
+        case KONAMI_EXPECTING_DOWN1:
+            if (down_pressed) {
+                konami_state = KONAMI_EXPECTING_LEFT1;
+                konami_last_input_time = millis;
+                konami_button_released = 0; // Wait for release
+            } else if (up_pressed || left_pressed || right_pressed || sw2_pressed) {
+                tetris_input_konami_reset(); // Wrong input, reset
+            }
+            break;
+            
+        case KONAMI_EXPECTING_LEFT1:
+            if (left_pressed) {
+                konami_state = KONAMI_EXPECTING_RIGHT1;
+                konami_last_input_time = millis;
+                konami_button_released = 0; // Wait for release
+            } else if (up_pressed || down_pressed || right_pressed || sw2_pressed) {
+                tetris_input_konami_reset(); // Wrong input, reset
+            }
+            break;
+            
+        case KONAMI_EXPECTING_RIGHT1:
+            if (right_pressed) {
+                konami_state = KONAMI_EXPECTING_SW2;
+                konami_last_input_time = millis;
+                konami_button_released = 0; // Wait for release
+            } else if (up_pressed || down_pressed || left_pressed || sw2_pressed) {
+                tetris_input_konami_reset(); // Wrong input, reset
+            }
+            break;
+            
+        case KONAMI_EXPECTING_SW2:
+            if (sw2_pressed) {
+                konami_state = KONAMI_COMPLETE;
+                konami_completed = 1;
+                konami_last_input_time = millis;
+                konami_button_released = 0; // Wait for release before next sequence
+            } else if (up_pressed || down_pressed || left_pressed || right_pressed) {
+                tetris_input_konami_reset(); // Wrong input, reset
+            }
+            break;
+            
+        case KONAMI_COMPLETE:
+            // Stay in complete state until reset
+            break;
+            
+        default:
+            tetris_input_konami_reset();
+            break;
     }
-    */
 }
 
 // ============================================================================

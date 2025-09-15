@@ -5,7 +5,7 @@
 #include "NuMicro.h"
 
 // Debounce delay in milliseconds
-#define DEBOUNCE_DELAY_MS 200
+#define DEBOUNCE_DELAY_MS 300  // Aggressive debouncing to prevent double signals from noisy joystick
 
 // Input action enumeration
 typedef enum {
