@@ -18,7 +18,7 @@
 #define HXTSTB 1 << 0     // HXT Clock Sourse Stable Flag
 #define PLLSTB 1<<2				// Internal PLL Clock Source Stable Flag
 #define HXTEN  1<<0				// HXT Enable Bit, write 1 to enable 
-#define DEBOUNCE_DELAY_MS 300   //Debounce delay time
+#define DEBOUNCE_DELAY_MS 250   //Debounce delay time (REDUCED for better sensitivity)
 
 
 /*---------------------------------------------------------------------------*/
@@ -31,6 +31,11 @@ volatile uint8_t Timer1_cnt = 0;
 volatile uint32_t millis = 0;
 volatile Game_State current_state = WELCOME; //Initial state for test compiling configuration.
 volatile uint8_t switchPressed = 0; // Flag for SW1 debouncing
+volatile uint8_t switch3Pressed = 0; // Flag for SW3 debouncing
+volatile uint8_t rightPressed = 0; // Flag for RIGHT joystick debouncing (PG.4)
+volatile uint8_t upPressed = 0; // Flag for UP joystick debouncing (PG.2)
+volatile uint8_t leftPressed = 0; // Flag for LEFT joystick debouncing (PC.9)
+volatile uint8_t downPressed = 0; // Flag for DOWN joystick debouncing (PC.10)
 
 /*---------------------------------------------------------------------------*/
 /* Functions                                                                 */
@@ -71,7 +76,7 @@ void SYS_Init(void)
     CLK->PWRCTL |= HXTEN; // Enable HXT
     while(!(CLK->STATUS & HXTSTB));
 
-    //Switch HCLK clock source to HXT
+    //Switch HCLK clock source to HXT (safe practice)
     CLK->CLKSEL0 &= ~(0b111 << 0);
 	CLK->CLKSEL0 |= (0b000 << 0);
 
@@ -87,7 +92,7 @@ void SYS_Init(void)
 	// NO = 2 -> OUTDIV = "01"
 	CLK->PLLCTL |= (1 << 9); 	  // INDIV
 	CLK->PLLCTL |= (30 << 0);    // FBDIV
-	CLK->PLLCTL &= (0b01 << 14); // OUTDIV
+	CLK->PLLCTL |= (0b11 << 14); // OUTDIV
 	CLK->PLLCTL &= ~(1 << 18);   // PLL clock enable
     while (!(CLK->STATUS & PLLSTB)); // Wait for PLL to stabilize
 
@@ -109,10 +114,10 @@ void SYS_Init(void)
 	CLK->CLKDIV0 &= ~(0xF << 8);		// Clock divider is 1
 	CLK->APBCLK0 |= (1 << 16); 			// Enable UART0 clock
 
-	//EADC clock setting: EADC clock source is PCLK1 96 MHz
-	CLK->CLKDIV0 &= ~(0x0FF << 16);		// Clear current settings
-	CLK->CLKDIV0 |= (7 << 16); 		// EADC clock divider is (7+1)
-	CLK->APBCLK0 |= (1 << 28); 			// enable EADC0 clock
+	//EADC clock setting: EADC clock source is PCLK1 96 MHz (COMMENTED OUT - NOT USED IN TETRIS GAME)
+	// CLK->CLKDIV0 &= ~(0x0FF << 16);		// Clear current settings
+	// CLK->CLKDIV0 |= (7 << 16); 		// EADC clock divider is (7+1)
+	// CLK->APBCLK0 |= (1 << 28); 			// enable EADC0 clock
 
     // TM1 clock selection 
 	CLK->CLKSEL1 &= ~ (0b111 << 12); // clear setting
@@ -191,27 +196,8 @@ void SYS_Init(void)
 
 void Joystick_Init(void)
 {
-    SYS_UnlockReg();
-    // Set PG.2(UP), PG.4(RIGHT) as input mode
-    PG->MODE  &= ~((0x3 << 4) | (0x3 << 8));      // PG.2, PG.4
-    PG->PUSEL &= ~((0x3 << 4) | (0x3 << 8));      // clear PUSEL2, PUSEL4
-    PG->PUSEL |=  ((0x1 << 4) | (0x1 << 8));      // set 01 = pull-up
-
-    // Set PC.9(LEFT) and PC.10(DOWN) as input mode
-    PC->MODE  &= ~((0x3 << 18) | (0x3 << 20));    // PC.9, PC.10
-    PC->PUSEL &= ~((0x3 << 18) | (0x3 << 20));    // clear PUSEL9, PUSEL10
-    PC->PUSEL |=  ((0x1 << 18) | (0x1 << 20));    // set 01 = pull-up
-    
-    // Set PG.15(SW2) as input mode
-    PG->MODE  &= ~(0x3 << 30);                     // PG.15
-    PG->PUSEL &= ~(0x3 << 30);                     // clear PUSEL15
-    PG->PUSEL |=  (0x1 << 30);                     // set 01 = pull-up
-    
-    // Set PF.11(SW3) as input mode
-    PF->MODE  &= ~(0x3 << 22);                     // PF.11
-    PF->PUSEL &= ~(0x3 << 22);                     // clear PUSEL11
-    PF->PUSEL |=  (0x1 << 22);                     // set 01 = pull-up
-    SYS_LockReg();
+    // All joystick pins now configured in interrupt setup functions
+    // This function kept for compatibility but no longer needed
 }
 
 void UART0_Config(void)
@@ -264,7 +250,7 @@ void EBI_Config(void)
                | (0 << 2)       // CS active low
                | (0 << 3)       // Address/Data not separated
                | (1 << 4))      // Continuous access
-               | (0b000 << 8);  // MCLKDIV = 0 (HCLK/1)
+               | (0b001 << 8); 
 
     EBI->TCTL0 &= ~((1 << 22) | (1 << 23)); // clear the current bit
     EBI->TCTL0 |=  (1 << 22)    // Data Access Hold Time (tAHD) during EBI reading Disabled
@@ -287,6 +273,8 @@ void GPIO_Config(void)
 
 void EADC_Config(void)
 {
+    // COMMENTED OUT - EADC NOT USED IN TETRIS GAME (USES JOYSTICK/BUTTONS INSTEAD)
+    /*
     SYS_UnlockReg();
     EADC->CTL    &= ~(1 << 8);         // Single-end analog input mode
     EADC->CTL    &= ~(0b11 << 6);      // clear the current bit
@@ -303,6 +291,7 @@ void EADC_Config(void)
     EADC->STATUS2 =  (1 << 0);         // Clear any previous interrupt flags for sure
     EADC->SWTRG   |= (1 << 0);         // Trigger conversion
     SYS_LockReg();
+    */
 }
 
 /*
@@ -328,8 +317,8 @@ void Timer0_Init(void)
     // The behavior selection in periodic mode is Enabled.
     TIMER0->CTL |=  (1 << 20);
 
-    // Enable TM0 interrupt flag TIF
-    TIMER0->CTL |=  (1 << 29);
+    // // Enable TM0 interrupt flag TIF
+    // TIMER0->CTL |=  (1 << 29);
 
     // Configure Interrupt
     // Enable TM0 interrupt flag TIF
@@ -463,6 +452,54 @@ void SW1_Interrupt_Setup(void)
     SYS_LockReg();
 }
 
+void SW3_Interrupt_Setup(void)
+{
+    SYS_UnlockReg();
+    // Configure PF.11 (SW3) as input mode with pull-up
+    PF->MODE    &= ~(0x3 << 22);        // Clear bits [23:22] for PF.11
+    PF->PUSEL   &= ~(0x3 << 22);        // Clear PUSEL11
+    PF->PUSEL   |=  (0x1 << 22);        // Set 01 = pull-up
+
+    PF->INTTYPE &= ~(1 << 11);          // Edge trigger interrupt for PF.11
+    PF->INTEN   |=  (1 << 11);          // Falling edge interrupt enable
+    PF->INTSRC  |=  (1 << 11);          // Clear any pending interrupt flag for PF.11
+
+    // NVIC interrupt configuration
+    NVIC->ISER[0] |= (1 << 21);         // Enable NVIC for the GPIO interrupt on Port F
+    SYS_LockReg();
+}
+
+void Joystick_Interrupt_Setup(void)
+{
+    SYS_UnlockReg();
+    
+    // Configure Port G pins: PG.2 (UP) and PG.4 (RIGHT) as input mode with pull-up
+    PG->MODE    &= ~((0x3 << 4) | (0x3 << 8));  // Clear bits for PG.2, PG.4
+    PG->PUSEL   &= ~((0x3 << 4) | (0x3 << 8));  // Clear PUSEL2, PUSEL4
+    PG->PUSEL   |=  ((0x1 << 4) | (0x1 << 8));  // Set 01 = pull-up
+
+    PG->INTTYPE &= ~((1 << 2) | (1 << 4));      // Edge trigger interrupt for PG.2, PG.4
+    PG->INTEN   |=  ((1 << 2) | (1 << 4));      // Falling edge interrupt enable
+    PG->INTSRC  |=  ((1 << 2) | (1 << 4));      // Clear any pending interrupt flags
+
+    // NVIC interrupt configuration for Port G (GPG_IRQn = 72)
+    NVIC->ISER[2] |= (1 << (72-64));    // Enable NVIC for GPIO Port G (IRQ 72 → ISER[2] bit 8)
+    
+    // Configure Port C pins: PC.9 (LEFT) and PC.10 (DOWN) as input mode with pull-up
+    PC->MODE    &= ~((0x3 << 18) | (0x3 << 20)); // Clear bits for PC.9, PC.10
+    PC->PUSEL   &= ~((0x3 << 18) | (0x3 << 20)); // Clear PUSEL9, PUSEL10
+    PC->PUSEL   |=  ((0x1 << 18) | (0x1 << 20)); // Set 01 = pull-up
+
+    PC->INTTYPE &= ~((1 << 9) | (1 << 10));      // Edge trigger interrupt for PC.9, PC.10
+    PC->INTEN   |=  ((1 << 9) | (1 << 10));      // Falling edge interrupt enable
+    PC->INTSRC  |=  ((1 << 9) | (1 << 10));      // Clear any pending interrupt flags
+
+    // NVIC interrupt configuration for Port C (GPC_IRQn = 18)
+    NVIC->ISER[0] |= (1 << 18);         // Enable NVIC for GPIO Port C (IRQ 18 → ISER[0] bit 18)
+    
+    SYS_LockReg();
+}
+
 void GPA_IRQHandler(void) {
     if (PA->INTSRC & (1 << 0)) {
         PA->INTSRC |= (1 << 0); // Clear interrupt flag
@@ -471,6 +508,66 @@ void GPA_IRQHandler(void) {
         for (i = 0; i < 100000; i++);
         if (!(PA->PIN & (1 << 0))) {
             switchPressed = 1;
+        }
+    }
+}
+
+void GPF_IRQHandler(void) {
+    if (PF->INTSRC & (1 << 11)) {
+        PF->INTSRC |= (1 << 11); // Clear interrupt flag
+        // Simple debounce
+        volatile uint32_t i;
+        for (i = 0; i < 100000; i++);
+        if (!(PF->PIN & (1 << 11))) {
+            switch3Pressed = 1;
+        }
+    }
+}
+
+void GPG_IRQHandler(void) {
+    // Handle PG.2 (UP) interrupt
+    if (PG->INTSRC & (1 << 2)) {
+        PG->INTSRC |= (1 << 2); // Clear interrupt flag
+        // Simple debounce
+        volatile uint32_t i;
+        for (i = 0; i < 100000; i++);
+        if (!(PG->PIN & (1 << 2))) {
+            upPressed = 1;
+        }
+    }
+    
+    // Handle PG.4 (RIGHT) interrupt
+    if (PG->INTSRC & (1 << 4)) {
+        PG->INTSRC |= (1 << 4); // Clear interrupt flag
+        // Simple debounce
+        volatile uint32_t i;
+        for (i = 0; i < 100000; i++);
+        if (!(PG->PIN & (1 << 4))) {
+            rightPressed = 1;
+        }
+    }
+}
+
+void GPC_IRQHandler(void) {
+    // Handle PC.9 (LEFT) interrupt
+    if (PC->INTSRC & (1 << 9)) {
+        PC->INTSRC |= (1 << 9); // Clear interrupt flag
+        // Simple debounce
+        volatile uint32_t i;
+        for (i = 0; i < 100000; i++);
+        if (!(PC->PIN & (1 << 9))) {
+            leftPressed = 1;
+        }
+    }
+    
+    // Handle PC.10 (DOWN) interrupt
+    if (PC->INTSRC & (1 << 10)) {
+        PC->INTSRC |= (1 << 10); // Clear interrupt flag
+        // Simple debounce
+        volatile uint32_t i;
+        for (i = 0; i < 100000; i++);
+        if (!(PC->PIN & (1 << 10))) {
+            downPressed = 1;
         }
     }
 }
@@ -495,12 +592,14 @@ int32_t main(void)
     ILI9341_Initial();
     PB->DOUT |= (1 << 7); //turn on LCD backlight
     GPIO_Config();
-    EADC_Config();
+    // EADC_Config();  // COMMENTED OUT - NOT USED IN TETRIS GAME
     Timer0_Init();
     Timer1_Init(); //later, remember to implement game logic
     //Timer1_SetIntervalByLevel(1); //later, when implement game logic
     Timer2_Init();
     SW1_Interrupt_Setup();
+    SW3_Interrupt_Setup();
+    Joystick_Interrupt_Setup();
 
     //Ensure timer 0 and 1 do not counting before game, timer 2 should always counting
     TIMER0->CTL &= ~(1 << 30);

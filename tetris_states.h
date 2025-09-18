@@ -38,7 +38,6 @@ void tetris_states_draw_easter_egg_menu(void);
 
 // Getter functions for easter egg settings
 uint8_t tetris_states_get_special_pieces_enabled(void);
-uint8_t tetris_states_get_continuous_movement_enabled(void);
 uint8_t tetris_states_get_ghost_mode_enabled(void);
 
 // Timer and game loop functions (reused from Sample project)
