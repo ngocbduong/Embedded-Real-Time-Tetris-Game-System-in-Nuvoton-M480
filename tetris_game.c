@@ -146,39 +146,53 @@ Tetromino shapes[TOTAL_SHAPES] = {
  *          This function should be called at the start of each new game.
  *
  * @par Initialization Sequence:
- * 1. Reset score and level to starting values
- * 2. Clear game board array to empty state
- * 3. Initialize piece generation system
+ * 1. Initialize hardware random number generator using ADC noise
+ * 2. Reset score and level to starting values
+ * 3. Clear game board array to empty state
  * 4. Prepare first and next tetromino pieces
  * 5. Set rendering flags for initial display
  *
- * @par Performance Considerations:
- * - Fast memory clearing using optimized memset
- * - Minimal computation for quick game restart
- * - Deterministic initialization for consistent behavior
+ * @par Random Seed Generation:
+ * - Uses floating ADC input to capture electrical noise
+ * - Combines ADC noise with system tick counter
+ * - Provides true hardware-based randomness for piece generation
  *
- * @note Random seed initialization may be enhanced with hardware entropy
+ * @note ADC channel 0 is used for entropy collection
  */
-
 void tetris_game_init(void)
 {
-    // Initialize game state
-    score = 0;
-    level = 1;
-    needsRedraw = 1;
-    currentShapeIndex = -1;
-    nextShapeIndex = -1;
-    
-    // Clear board
+    // === Hardware Random Number Generator Setup ===
+    // Enable ADC module for entropy collection
+    CLK_EnableModuleClock(EADC_MODULE);
+
+    // Configure ADC for single-ended noise sampling
+    EADC_Open(EADC, EADC_CTL_DIFFEN_SINGLE_END);
+    EADC_ConfigSampleModule(EADC, 0, EADC_SOFTWARE_TRIGGER, 0);
+
+    // Capture electrical noise from floating ADC input
+    EADC_START_CONV(EADC, BIT0);
+    while(EADC_GET_DATA_VALID_FLAG(EADC, BIT0) == 0);
+    uint32_t seed = EADC_GET_CONV_DATA(EADC, 0);
+
+    // Enhance randomness by mixing with system tick
+    seed ^= SysTick->VAL;
+    srand(seed);
+
+    // === Game State Initialization ===
+    score = 0;                    // Reset player score
+    level = 1;                    // Start at level 1
+    needsRedraw = 1;              // Force initial screen render
+    currentShapeIndex = -1;       // No active piece yet
+    nextShapeIndex = -1;          // No queued piece yet
+
+    // Clear game board to empty state
     memset(board, 0, sizeof(board));
-    
-    // Initialize random seed (you may want to use a better seed)
-    // srand(time(NULL)); // If you have time.h available
-    
-    // Prepare first shapes
-    tetris_game_prepare_next_shape();
-    tetris_game_spawn_new_tetromino();
+
+    // === Tetromino System Initialization ===
+    tetris_game_prepare_next_shape();    // Generate first queued piece
+    tetris_game_spawn_new_tetromino();   // Spawn first active piece
 }
+
 
 /*==============================================================================
  * TETROMINO CREATION AND MANAGEMENT SYSTEM
@@ -731,15 +745,15 @@ void tetris_game_lock_tetromino_to_board(Tetromino* t)
 }
 
 /**************************************************************************//**
- * @brief    Detect and clear completed horizontal lines
- * @details  Implements classic Tetris line clearing with visual effects.
- *           Scans board bottom-up, detects full rows, applies visual feedback,
+ * @brief    Detect and clear completed horizontal lines with double blink effect
+ * @details  Implements classic Tetris line clearing with enhanced visual effects.
+ *           Scans board bottom-up, detects full rows, applies double blink feedback,
  *           and performs gravity simulation by shifting remaining blocks down.
  *
  * @return   Number of lines cleared (0-4 typically)
  *
  * @par Algorithm Complexity: O(h×w) where h=height, w=width
- * @par Visual Enhancement: Flash effect before line removal
+ * @par Visual Enhancement: Slow double blink effect for clear visibility
  * @par Physics Simulation: Gravity applied to floating blocks
  *
  * @par Critical Design Decision:
@@ -747,59 +761,114 @@ void tetris_game_lock_tetromino_to_board(Tetromino* t)
  * when multiple lines cleared simultaneously. Row counter only advances
  * when no line cleared at current position.
  ******************************************************************************/
-int tetris_game_check_and_clear_lines() 
+int tetris_game_check_and_clear_lines()
 {
     int row;
     int col;
     int r;
     int linesCleared = 0;
+    int fullRows[4]; // Track up to 4 full rows for simultaneous clearing
+    int fullRowCount = 0;
 
-    // Scan from bottom to top to find all full lines
-    // Only check playable rows (avoiding top and bottom borders)
-    row = BOARD_HEIGHT_2D - 2; // Start from last playable row
-    while (row >= 1) { // Stop at first playable row
+    // First pass: identify all full rows
+    for (row = BOARD_HEIGHT_2D - 2; row >= 1; row--) { // Scan from bottom to top
         int isFull = 1;
         // Check if current row is full (playable columns 1 to BOARD_WIDTH_2D)
-        for (col = 1; col <= BOARD_WIDTH_2D; col++) { // Columns 1 to BOARD_WIDTH_2D
+        for (col = 1; col <= BOARD_WIDTH_2D; col++) {
             if (board[row][col] == 0) {
                 isFull = 0;
                 break;
             }
         }
 
-        if (isFull) {
-            // Visual effect: Flash the line before clearing
+        if (isFull && fullRowCount < 4) {
+            fullRows[fullRowCount] = row;
+            fullRowCount++;
+        }
+    }
+
+    // If we found full rows, apply double blink effect
+    if (fullRowCount > 0) {
+        int blink;
+        int i;
+
+        // Double blink effect with much slower timing
+        for (blink = 0; blink < 2; blink++) {
+            // === BLINK TO WHITE ===
+            for (i = 0; i < fullRowCount; i++) {
+                row = fullRows[i];
+                for (col = 1; col <= BOARD_WIDTH_2D; col++) {
+                    uint16_t x = col * SQUARE_SIZE;
+                    uint16_t y = row * SQUARE_SIZE;
+                    tetris_display_filled_square(x, y, COLOR_WHITE, COLOR_BACKGROUND);
+                }
+            }
+
+            // Much longer delay for white flash (more visible)
+            for (volatile int delay = 0; delay < 300000; delay++);
+
+            // === BLINK BACK TO ORIGINAL COLORS ===
+            for (i = 0; i < fullRowCount; i++) {
+                row = fullRows[i];
+                for (col = 1; col <= BOARD_WIDTH_2D; col++) {
+                    uint16_t x = col * SQUARE_SIZE;
+                    uint16_t y = row * SQUARE_SIZE;
+                    tetris_display_filled_square(x, y, board[row][col], COLOR_BACKGROUND);
+                }
+            }
+
+            // Delay for original color flash (slightly shorter)
+            for (volatile int delay = 0; delay < 200000; delay++);
+        }
+
+        // === FINAL DRAMATIC WHITE FLASH ===
+        for (i = 0; i < fullRowCount; i++) {
+            row = fullRows[i];
             for (col = 1; col <= BOARD_WIDTH_2D; col++) {
                 uint16_t x = col * SQUARE_SIZE;
                 uint16_t y = row * SQUARE_SIZE;
                 tetris_display_filled_square(x, y, COLOR_WHITE, COLOR_BACKGROUND);
             }
-            for (int i = 0; i < 50000; i++); // Brief delay for visual effect
+        }
 
-            // Remove this row by shifting all rows above down by one
+        // Longest final delay before clearing (dramatic pause)
+        for (volatile int delay = 0; delay < 400000; delay++);
+
+        // Now clear the lines by shifting rows down
+        // Process from bottom to top to handle multiple line clears correctly
+        for (i = fullRowCount - 1; i >= 0; i--) {
+            row = fullRows[i];
+
+            // Shift all rows above this one down by one
             for (r = row; r > 1; r--) {
-                for (col = 1; col <= BOARD_WIDTH_2D; col++) { // Copy playable columns
+                for (col = 1; col <= BOARD_WIDTH_2D; col++) {
                     board[r][col] = board[r - 1][col];
                 }
             }
+
             // Clear the top playable row
             for (col = 1; col <= BOARD_WIDTH_2D; col++) {
                 board[1][col] = 0;
             }
 
-            linesCleared++;
-            // Don't increment row - check the same row index again since it now has new content
-        } else {
-            // Move to next row up only if this row wasn't cleared
-            row--;
+            // Adjust remaining full row indices since we shifted everything down
+            int j;
+            for (j = 0; j < i; j++) {
+                if (fullRows[j] < row) {
+                    fullRows[j]++;
+                }
+            }
         }
-    }
 
-    if (linesCleared > 0) {
+        linesCleared = fullRowCount;
+
+        // Redraw the entire board after clearing
         tetris_game_draw_board();
     }
+
     return linesCleared;
 }
+
 
 
 /**************************************************************************//**
