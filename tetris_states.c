@@ -1,10 +1,50 @@
+/**************************************************************************//**
+ * @file     tetris_states.c
+ * @brief    Tetris Game State Management System Implementation
+ * @version  2.0.0
+ * @date     2024
+ * @author   Enhanced from Original Implementation
+ *
+ * @details  This module implements a comprehensive finite state machine for
+ *           managing all aspects of the Tetris game lifecycle, from initial
+ *           welcome screen through gameplay to score display. The system
+ *           provides deterministic state transitions, robust input handling,
+ *           and seamless integration with hardware timers for real-time
+ *           gameplay management.
+ *
+ * @par State Machine Architecture:
+ * - Six distinct game states with well-defined transitions
+ * - Initialization-on-demand pattern for optimal memory usage
+ * - Hardware timer integration for precise timing control
+ * - Input-driven state transitions with validation
+ *
+ * @par Performance Characteristics:
+ * - O(1) state transition processing with direct dispatch
+ * - Minimal memory footprint with static state management
+ * - Real-time responsiveness via interrupt-driven timers
+ * - Deterministic behavior for competitive gameplay
+ *
+ * @par Hardware Integration:
+ * - Timer0: 1-second precision for game time tracking
+ * - Timer1: Variable interval for tetromino auto-drop timing
+ * - Interrupt-driven input processing for immediate response
+ * - LCD display management with optimized redraw strategies
+ *
+ * @copyright Enhanced implementation for embedded Tetris game
+ ******************************************************************************/
+
 #include "tetris_states.h"
 #include "NuMicro.h"
 #include <stdio.h>
 
-// ============================================================================
-// EXTERNAL VARIABLES FROM MAIN.C
-// ============================================================================
+/*==============================================================================
+ * EXTERNAL HARDWARE ABSTRACTION LAYER INTERFACES
+ *
+ * @note These external variables provide the interface to hardware interrupt
+ *       service routines and timing systems implemented in main.c. The
+ *       state management system relies on these hardware abstractions for
+ *       real-time operation and precise timing control.
+ *============================================================================*/
 
 // Timer flags and counters (from main.c)
 extern volatile uint8_t Timer0_flag;
@@ -13,30 +53,73 @@ extern volatile uint8_t Timer1_flag;
 extern volatile uint32_t millis;
 extern volatile Game_State current_state;
 
-// ============================================================================
-// TIME TRACKING VARIABLES (Reused from Sample project)
-// ============================================================================
+/*==============================================================================
+ * GAME MODE CONFIGURATION VARIABLES
+ *
+ * @note Static variables managing game mode selection and configuration.
+ *       These variables control gameplay behavior and difficulty settings
+ *       selected by the player during the ready state.
+ *============================================================================*/
+static uint8_t game_mode_option = 0;  // Current menu option (0=Normal, 1=Easy)
+static uint8_t easy_mode_enabled = 0; // Toggle for easy mode
 
+
+/*==============================================================================
+ * TIME TRACKING SYSTEM VARIABLES
+ *
+ * @note Time management variables reused from sample project implementation
+ *       for consistency and proven reliability. Provides comprehensive time
+ *       tracking for gameplay sessions and performance measurement.
+ *============================================================================*/
 uint8_t seconds = 0;
 uint8_t minutes = 0;
 volatile uint8_t timer_running = 0;
 
-// ============================================================================
-// PRIVATE STATE VARIABLES
-// ============================================================================
+/*==============================================================================
+ * PRIVATE STATE MANAGEMENT VARIABLES
+ *
+ * @note Internal state tracking variables for initialization management
+ *       and timing control. These variables ensure proper state initialization
+ *       and prevent redundant operations during state transitions.
+ *============================================================================*/
 
-static uint8_t initialized_states[7] = {0}; // For each state initialization (including EASTER_EGG_MENU)
+static uint8_t initialized_states[6] = {0}; // For each state initialization
 static uint32_t last_auto_drop_time = 0;   // For tetromino auto-drop timing
 
-// Easter egg menu variables
-static uint8_t easter_egg_menu_option = 0;  // Current menu option (0-2)
-static uint8_t special_pieces_enabled = 0;  // Toggle for special pieces
-static uint8_t ghost_mode_enabled = 0; // Toggle for ghost mode
+/*==============================================================================
+ * SYSTEM INITIALIZATION AND SETUP
+ *
+ * @note Master initialization function that coordinates setup of all
+ *       subsystems required for state management operation. Ensures
+ *       proper initialization order and system readiness.
+ *============================================================================*/
 
-// ============================================================================
-// INITIALIZATION (Sets up all modules)
-// ============================================================================
-
+/**************************************************************************//**
+ * @brief    Initialize complete Tetris state management system
+ * @details  Performs comprehensive initialization of all subsystems required
+ *           for state management operation. Coordinates initialization order
+ *           to ensure proper dependencies and system readiness for operation.
+ *
+ * @par Initialization Sequence:
+ * 1. Initialize core game logic subsystem
+ * 2. Initialize input management subsystem
+ * 3. Reset time tracking variables to initial state
+ * 4. Clear all state initialization flags
+ * 5. Set initial system state to WELCOME
+ * 6. Ensure hardware timers are in known stopped state
+ *
+ * @par Subsystem Dependencies:
+ * - tetris_game_init(): Core game logic and data structures
+ * - tetris_input_init(): Input management and interrupt setup
+ * - Hardware timer configuration must be completed in main.c
+ * - LCD display system must be initialized before calling
+ *
+ * @par Post-Initialization State:
+ * - System ready for state machine operation
+ * - All timers stopped and ready for controlled startup
+ * - Input system active and responsive
+ * - Display system ready for state-specific rendering
+ ******************************************************************************/
 void tetris_states_init(void)
 {
     // Initialize all modules
@@ -50,7 +133,7 @@ void tetris_states_init(void)
     
     // Reset state initializations
     int i;
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < 6; i++) {
         initialized_states[i] = 0;
     }
     
@@ -62,11 +145,42 @@ void tetris_states_init(void)
     TIMER1->CTL &= ~(1 << 30);
 }
 
-// ============================================================================
-// TIMER AND TIME FUNCTIONS (Reused from Sample project)
-// ============================================================================
+/*==============================================================================
+ * TIME TRACKING AND DISPLAY MANAGEMENT
+ *
+ * @note Time management functions reused from sample project for proven
+ *       reliability and consistency. Provides real-time game session
+ *       timing with pause/resume capability and display integration.
+ *============================================================================*/
 
-// Display time - REUSED from Sample/KEIL/gameLogic.c displayTime()
+
+/**************************************************************************//**
+ * @brief    Process timer interrupts and update game time display
+ * @details  Processes Timer0 interrupt flags and updates game session timing
+ *           when timer is active. Provides real-time time tracking with
+ *           automatic display updates and proper minute/second rollover.
+ *
+ * @par Processing Sequence:
+ * 1. Check Timer0 interrupt flag status
+ * 2. Clear flag to acknowledge interrupt processing
+ * 3. Update time counters if timer is running
+ * 4. Handle minute rollover when seconds reach 60
+ * 5. Update display with current time regardless of running state
+ *
+ * @par Timing Behavior:
+ * - Updates every second when timer_running flag is set
+ * - Maintains display accuracy during pause operations
+ * - Automatic rollover from 59 seconds to next minute
+ * - Continuous display updates for visual consistency
+ *
+ * @par Display Integration:
+ * - Always updates display to show current time
+ * - Maintains visual consistency during pause states
+ * - Integrates with tetris_display_time() for formatted output
+ *
+ * @note Function reused from Sample/KEIL/gameLogic.c displayTime()
+ *       for proven reliability and consistent behavior.
+ ******************************************************************************/
 void tetris_states_display_time(void)
 {
     if (Timer0_flag == 1)
@@ -88,10 +202,46 @@ void tetris_states_display_time(void)
     }
 }
 
-// ============================================================================
-// GAME LOOP FUNCTION (Reused from Sample/KEIL/gameLoop.c)
-// ============================================================================
+/*==============================================================================
+ * MAIN GAME LOOP PROCESSING
+ *
+ * @note Core game loop function reused from sample project implementation
+ *       for consistent behavior and proven reliability. Handles continuous
+ *       game state updates and display management during active gameplay.
+ *============================================================================*/
 
+/**************************************************************************//**
+ * @brief    Execute main game loop processing and display updates
+ * @details  Implements the core game loop processing including time display
+ *           updates and game board rendering during active gameplay. Provides
+ *           optimized redraw logic to minimize display updates while
+ *           maintaining visual accuracy and responsiveness.
+ *
+ * @par Processing Sequence:
+ * 1. Update time display via timer interrupt processing
+ * 2. Check if currently in PLAYING state
+ * 3. Process redraw requests with full game board update
+ * 4. Restore UI elements that may be overwritten by board drawing
+ * 5. Update score, level, and next piece displays
+ * 6. Render ghost piece and current tetromino
+ * 7. Reset PLAYING state initialization when leaving state
+ *
+ * @par Redraw Optimization:
+ * - Only processes redraws when needsRedraw flag is set
+ * - Clears flag after processing to prevent redundant updates
+ * - Restores border elements after board drawing operations
+ * - Maintains visual consistency across all display elements
+ *
+ * @par Display Layer Management:
+ * - Game board rendered first as background layer
+ * - UI borders and separators restored after board updates
+ * - Score and level information updated for current values
+ * - Ghost piece rendered before current piece for proper layering
+ * - Next piece preview updated with current next tetromino
+ *
+ * @note Function reused from Sample/KEIL/gameLoop.c for proven
+ *       reliability and consistent visual behavior.
+ ******************************************************************************/
 void tetris_states_game_loop(void) 
 {
     tetris_states_display_time();
@@ -115,10 +265,39 @@ void tetris_states_game_loop(void)
     }
 }
 
-// ============================================================================
-// MAIN UPDATE FUNCTION (State Machine Dispatcher)
-// ============================================================================
+/*==============================================================================
+ * STATE MACHINE DISPATCHER
+ *
+ * @note Central state machine dispatcher that routes processing to
+ *       appropriate state handlers based on current system state.
+ *       Provides centralized state management with fallback handling.
+ *============================================================================*/
 
+ /**************************************************************************//**
+  * @brief    Main state machine dispatcher and update coordinator
+  * @details  Central dispatcher function that routes processing to the
+  *           appropriate state handler based on the current system state.
+  *           Implements a clean switch-based dispatch pattern with fallback
+  *           handling for robust state management.
+  *
+  * @par Dispatch Pattern:
+  * - Direct switch-based routing for O(1) dispatch performance
+  * - Individual handler functions for clean code organization
+  * - Fallback to WELCOME state for error recovery
+  * - No dynamic memory allocation or complex routing logic
+  *
+  * @par State Handler Responsibilities:
+  * - Each handler manages its specific state behavior
+  * - Initialization-on-demand pattern for resource efficiency
+  * - Input processing and state transition logic
+  * - Display management and user feedback
+  *
+  * @par Error Handling:
+  * - Default case provides fallback to WELCOME state
+  * - Ensures system remains in valid state under all conditions
+  * - Prevents system lockup from invalid state values
+  * - Provides graceful recovery from unexpected conditions
+  ******************************************************************************/
 void tetris_states_update(void)
 {
     switch(current_state) {
@@ -140,18 +319,45 @@ void tetris_states_update(void)
         case SCOREBOARD:
             tetris_states_handle_scoreboard();
             break;
-        case EASTER_EGG_MENU:
-            tetris_states_handle_easter_egg_menu();
-            break;
         default:
             current_state = WELCOME; // Fallback to welcome
             break;
     }
 }
 
-// ============================================================================
-// INDIVIDUAL STATE HANDLERS
-// ============================================================================
+/*==============================================================================
+ * INDIVIDUAL STATE HANDLER IMPLEMENTATIONS
+ *
+ * @note Comprehensive state handler implementations providing complete
+ *       functionality for each game state. Each handler implements the
+ *       initialization-on-demand pattern with proper input processing
+ *       and state transition logic.
+ *============================================================================*/
+
+/**************************************************************************//**
+ * @brief    Handle WELCOME state processing and user interaction
+ * @details  Manages the initial welcome screen display and waits for user
+ *           input to begin game session. Implements initialization-on-demand
+ *           pattern and ensures proper timer state management.
+ *
+ * @par State Responsibilities:
+ * - Display welcome screen graphics on first entry
+ * - Stop all hardware timers for clean initial state
+ * - Monitor for SW1 input to transition to READY state
+ * - Reset initialization flag on state exit
+ *
+ * @par Initialization Behavior:
+ * - Displays full-screen welcome graphics on first entry
+ * - Sets initialization flag to prevent redundant display updates
+ * - Ensures timers are stopped for clean system state
+ * - Resets timer_running flag for proper timing control
+ *
+ * @par Input Processing:
+ * - Monitors for INPUT_SELECT action (SW1 button)
+ * - Transitions to READY state on user confirmation
+ * - Clears initialization flag for proper state cleanup
+ * - No other inputs processed in this state
+ ******************************************************************************/
 
 void tetris_states_handle_welcome(void)
 {
@@ -174,66 +380,109 @@ void tetris_states_handle_welcome(void)
     }
 }
 
+/**************************************************************************//**
+ * @brief    Handle READY state processing for game mode selection
+ * @details  Manages game mode selection menu with navigation and confirmation.
+ *           Provides user interface for selecting between normal and easy
+ *           game modes with visual feedback and input validation.
+ *
+ * @par State Responsibilities:
+ * - Display game mode selection menu on first entry
+ * - Handle menu navigation via UP/DOWN inputs
+ * - Process game mode confirmation and game initialization
+ * - Transition to PLAYING state with selected configuration
+ *
+ * @par Menu Navigation:
+ * - Two options: Normal Game (0) and Easy Mode (1)
+ * - UP/DOWN inputs toggle between options
+ * - Visual highlighting shows current selection
+ * - SELECT input confirms choice and starts game
+ *
+ * @par Game Initialization:
+ * - Sets easy_mode_enabled flag based on selection
+ * - Initializes fresh game session via tetris_game_init()
+ * - Resets time tracking for new session
+ * - Transitions to PLAYING state for active gameplay
+ ******************************************************************************/
 void tetris_states_handle_ready(void)
 {
     if (!initialized_states[READY]) {
         // Clear entire screen before drawing
         LCD_BlankArea(0, 0, LCD_W, LCD_H, COLOR_BACKGROUND); // Full background screen
-        LCD_PutString(50, 100, (uint8_t *)"Press SW1 to Start", COLOR_WHITE, COLOR_BACKGROUND);
-        
-        // Reset Konami code detection when entering READY state
-        tetris_input_konami_reset();
-        
+
+        // Display title
+        LCD_PutString(30, 60, (uint8_t *)"SELECT GAME MODE", COLOR_WHITE, COLOR_BACKGROUND);
+
+        // Reset menu option
+        game_mode_option = 0;
+        tetris_states_draw_game_mode_menu();
+
         initialized_states[READY] = 1;
     }
-    
-    // Update Konami code detection
-    // Sequence: UP -> DOWN -> LEFT -> RIGHT -> SW3 (sequential)
-    tetris_input_konami_update();
-    
-    // Debug: Show Konami progress on screen
-    uint8_t progress = tetris_input_konami_get_progress();
-    if (progress > 0) {
-        // Clear progress area and show current progress
-        LCD_BlankArea(50, 140, 200, 20, COLOR_BACKGROUND);
-        
-        // switch(progress) {
-        //     case 1: LCD_PutString(50, 140, (uint8_t *)"Konami: UP OK", COLOR_GREEN, COLOR_BACKGROUND); break;
-        //     case 2: LCD_PutString(50, 140, (uint8_t *)"Konami: UP DOWN OK", COLOR_GREEN, COLOR_BACKGROUND); break;
-        //     case 3: LCD_PutString(50, 140, (uint8_t *)"Konami: UP DOWN LEFT OK", COLOR_GREEN, COLOR_BACKGROUND); break;
-        //     case 4: LCD_PutString(50, 140, (uint8_t *)"Konami: UP DOWN LEFT RIGHT OK", COLOR_GREEN, COLOR_BACKGROUND); break;
-        //     case 5: LCD_PutString(50, 140, (uint8_t *)"Konami: COMPLETE!", COLOR_YELLOW, COLOR_BACKGROUND); break;
-        // }
-    } else {
-        // Clear progress area when no progress
-        LCD_BlankArea(50, 140, 200, 20, COLOR_BACKGROUND);
-    }
-    
-    // Check if Konami code is complete
-    if (tetris_input_konami_complete()) {
-        // Reset the Konami code immediately so it can be used again later
-        tetris_input_konami_reset();
-        
-        current_state = EASTER_EGG_MENU;
-        initialized_states[READY] = 0;
-        return;
-    }
-    
-    // Check for SW1 to start the game (only check SW1, don't process other inputs)
-    if (tetris_input_is_sw1_pressed()) {
-        // Initialize game for new session
-        tetris_game_init();
-        
-        // Reset time
-        seconds = 0;
-        minutes = 0;
-        
-        // Transition to PLAYING
-        current_state = PLAYING;
-        initialized_states[READY] = 0;
+
+    // Handle menu navigation
+    Input_Action action = tetris_input_get_action();
+    switch(action) {
+        case INPUT_ROTATE:
+        case INPUT_DOWN:
+            // Toggle between Normal (0) and Easy (1)
+            game_mode_option = (game_mode_option == 0) ? 1 : 0;
+            tetris_states_draw_game_mode_menu();
+            break;
+
+        case INPUT_SELECT: // SW1 - confirm selection and start game
+            // Set easy mode based on selection
+            easy_mode_enabled = (game_mode_option == 1) ? 1 : 0;
+
+            // Initialize game for new session
+            tetris_game_init();
+
+            // Reset time
+            seconds = 0;
+            minutes = 0;
+
+            // Transition to PLAYING
+            current_state = PLAYING;
+            initialized_states[READY] = 0;
+            break;
+
+        default:
+            break;
     }
 }
 
+/**************************************************************************//**
+ * @brief    Handle PLAYING state processing for active gameplay
+ * @details  Manages all aspects of active gameplay including timer control,
+ *           input processing, auto-drop mechanics, and state transitions.
+ *           Provides the core gameplay experience with real-time responsiveness
+ *           and comprehensive input handling.
+ *
+ * @par State Responsibilities:
+ * - Initialize gameplay timers and display on first entry
+ * - Process continuous game loop updates and rendering
+ * - Handle Timer1 auto-drop mechanics with ghost piece updates
+ * - Process all gameplay input with immediate response
+ * - Manage state transitions for pause, restart, and game over
+ *
+ * @par Timer Management:
+ * - Timer0: 1-second intervals for time display updates
+ * - Timer1: Variable intervals for level-based auto-drop timing
+ * - timer_running flag controls time tracking behavior
+ * - Level-based auto-drop speed adjustment for progressive difficulty
+ *
+ * @par Input Processing Priority:
+ * - Movement inputs (LEFT/RIGHT) with ghost piece updates
+ * - Rotation input (ROTATE) with collision detection
+ * - Drop input (DOWN) for hard drop functionality
+ * - System inputs (SELECT/PAUSE/RESTART) for state control
+ *
+ * @par Visual Feedback:
+ * - Immediate ghost piece updates for movement preview
+ * - Real-time tetromino rendering with collision feedback
+ * - Continuous score and level display updates
+ * - Forced redraw triggers for visual consistency
+ ******************************************************************************/
 void tetris_states_handle_playing(void)
 {
     if (!initialized_states[PLAYING]) {
@@ -320,6 +569,19 @@ void tetris_states_handle_playing(void)
     }
 }
 
+/**************************************************************************//**
+ * @brief    Handle PAUSE state processing and resume functionality
+ * @details  Manages game pause state with timer suspension, visual feedback,
+ *           and seamless resume capability. Provides player control over
+ *           game flow while maintaining session state and timing accuracy.
+ *
+ * @par State Responsibilities:
+ * - Suspend all hardware timers to freeze game progression
+ * - Display prominent pause notification with resume instructions
+ * - Maintain game state preservation during pause period
+ * - Process resume input with complete state restoration
+ *
+ ******************************************************************************/
 void tetris_states_handle_pause(void)
 {
     if (!initialized_states[PAUSE]) {
@@ -336,15 +598,15 @@ void tetris_states_handle_pause(void)
         
         // Display pause message (centered on LCD - 240x320 screen)
         // Create a prominent message box in the center (wider for better fit)
-        LCD_BlankArea(30, 135, 180, 70, COLOR_BACKGROUND); // Background box (180px wide)
-        LCD_BlankArea(32, 137, 176, 66, COLOR_OVERLAY0); // Border effect (inner)
-        LCD_BlankArea(34, 139, 172, 62, COLOR_BACKGROUND); // Main background (172px wide)
+        LCD_BlankArea(20, 135, 200, 70, COLOR_BACKGROUND); // Background box (200px wide)
+        LCD_BlankArea(22, 137, 196, 66, COLOR_OVERLAY0); // Border effect (inner)
+        LCD_BlankArea(24, 139, 192, 62, COLOR_BACKGROUND); // Main background (192px wide)
         
         // Center the pause messages more precisely
-        // "PAUSED" = 6 chars * 8px = 48px, center in 172px = (172-48)/2 + 34 = 96px
-        LCD_PutString(96, 155, (uint8_t *)"PAUSED", COLOR_WHITE, COLOR_BACKGROUND);
-        // "SW1 to resume" = 13 chars * 8px = 104px, center = (172-104)/2 + 34 = 68px
-        LCD_PutString(68, 175, (uint8_t *)"SW1 to resume", COLOR_WHITE, COLOR_BACKGROUND);
+        // "GAME PAUSED" = 11 chars * 8px = 88px, center in 192px = (192-88)/2 + 24 = 76px
+        LCD_PutString(76, 155, (uint8_t *)"GAME PAUSED", COLOR_WHITE, COLOR_BACKGROUND);
+        // "Press SW1 to Resume" = 19 chars * 8px = 152px, center = (192-152)/2 + 24 = 44px
+        LCD_PutString(44, 175, (uint8_t *)"Press SW1 to Resume", COLOR_WHITE, COLOR_BACKGROUND);
         
         initialized_states[PAUSE] = 1;
     }
@@ -373,6 +635,36 @@ void tetris_states_handle_pause(void)
     }
 }
 
+/**************************************************************************//**
+ * @brief    Handle GGWP (Game Over) state processing and transition
+ * @details  Manages game over state with timer cleanup, game over display,
+ *           and transition to high score processing. Provides clear end-game
+ *           feedback and seamless flow to score display functionality.
+ *
+ * @par State Responsibilities:
+ * - Stop all hardware timers to end game progression
+ * - Display clear game over notification with continuation instructions
+ * - Process continuation input for high score display
+ * - Trigger high score save operation before transition
+ *
+ * @par Timer Cleanup:
+ * - Stops Timer0 (time tracking) and Timer1 (auto-drop) immediately
+ * - Clears timer_running flag for clean system state
+ * - Prevents further game progression during game over display
+ * - Ensures clean state for next game session
+ *
+ * @par Display Design:
+ * - Full-screen clear for prominent game over display
+ * - Clear game over message with continuation instructions
+ * - Consistent styling with sample project implementation
+ * - Immediate visual feedback for game end condition
+ *
+ * @par High Score Integration:
+ * - Triggers high score save operation on continuation
+ * - Seamless transition to scoreboard display
+ * - Preserves final score for leaderboard processing
+ * - Follows sample project score management pattern
+ ******************************************************************************/
 void tetris_states_handle_ggwp(void)
 {
     if (!initialized_states[GGWP]) {
@@ -383,7 +675,7 @@ void tetris_states_handle_ggwp(void)
         
         // Display game over screen (like Sample project)
         LCD_BlankArea(0, 0, LCD_W, LCD_H, COLOR_BACKGROUND);
-        LCD_PutString(50, 100, (uint8_t *)"GAME OVER - Press SW1", COLOR_WHITE, COLOR_BACKGROUND);
+        LCD_PutString(36, 100, (uint8_t *)"GAME OVER - Press SW1", C_WHITE, C_BLACK);
         
         initialized_states[GGWP] = 1;
     }
@@ -400,13 +692,43 @@ void tetris_states_handle_ggwp(void)
     }
 }
 
+/**************************************************************************//**
+ * @brief    Handle SCOREBOARD state processing and navigation
+ * @details  Manages high score display with leaderboard presentation and
+ *           navigation back to game mode selection. Provides comprehensive
+ *           score viewing functionality with consistent navigation patterns.
+ *
+ * @par State Responsibilities:
+ * - Display top 5 high scores in formatted leaderboard
+ * - Provide clear navigation instructions for return flow
+ * - Process return input for game mode selection transition
+ * - Maintain consistent styling with sample project implementation
+ *
+ * @par Display Features:
+ * - Full-screen clear for dedicated score display
+ * - Formatted high score leaderboard via game module
+ * - Clear return navigation instructions
+ * - Consistent color scheme and positioning
+ *
+ * @par Navigation Flow:
+ * - SELECT input returns to READY state for new game
+ * - Follows sample project navigation pattern
+ * - Clean screen transitions for visual consistency
+ * - Proper state initialization reset for next entry
+ *
+ * @par Integration Design:
+ * - Leverages tetris_game_display_high_scores() for formatting
+ * - Consistent with sample project READY_SCREEN transition
+ * - Maintains state machine integrity with proper cleanup
+ * - Provides complete score viewing and navigation cycle
+ ******************************************************************************/
 void tetris_states_handle_scoreboard(void)
 {
     if (!initialized_states[SCOREBOARD]) {
         // Clear screen fully before showing high scores (like Sample project)
         LCD_BlankArea(0, 0, LCD_W, LCD_H, COLOR_BACKGROUND);
         tetris_game_display_high_scores(); // Show top 5 scores
-        LCD_PutString(30, 200, (uint8_t *)"Press SW1 to return", COLOR_WHITE, COLOR_BACKGROUND);
+        LCD_PutString(50, 200, (uint8_t *)"Press SW1 to Return", COLOR_WHITE, COLOR_BACKGROUND);
         
         initialized_states[SCOREBOARD] = 1;
     }
@@ -421,118 +743,95 @@ void tetris_states_handle_scoreboard(void)
     }
 }
 
-void tetris_states_handle_easter_egg_menu(void)
+/**************************************************************************//**
+ * @brief    Draw game mode selection menu with navigation highlighting
+ * @details  Helper function that renders the game mode selection interface
+ *           with visual highlighting for current selection and comprehensive
+ *           navigation instructions. Provides clear visual feedback for
+ *           menu navigation and game mode selection.
+ *
+ * @par Menu Design:
+ * - Two game mode options: Normal Game and Easy Mode
+ * - Visual highlighting with ">" indicator for current selection
+ * - Color-coded text for selection emphasis (yellow for selected)
+ * - Clear option descriptions for informed player choice
+ *
+ * @par Visual Layout:
+ * - Centered menu area with consistent spacing
+ * - Highlighted current selection with directional indicator
+ * - Descriptive text for Easy Mode functionality
+ * - Comprehensive navigation instructions
+ *
+ * @par Color Scheme:
+ * - Yellow highlighting for currently selected option
+ * - White text for non-selected options
+ * - Cyan text for navigation instructions
+ * - Consistent background color throughout
+ *
+ * @par Navigation Instructions:
+ * - Up/Down navigation for option selection
+ * - SW1 (SELECT) for confirmation and game start
+ * - Clear instruction positioning for easy reference
+ * - Consistent with overall game UI design
+ ******************************************************************************/
+void tetris_states_draw_game_mode_menu(void)
 {
-    if (!initialized_states[EASTER_EGG_MENU]) {
-        // Clear screen and display menu
-        LCD_BlankArea(0, 0, LCD_W, LCD_H, COLOR_BACKGROUND);
-        
-        // Display menu title
-        LCD_PutString(60, 40, (uint8_t *)"EASTER EGG MENU", COLOR_YELLOW, COLOR_BACKGROUND);
-        
-        // Reset menu option and force a redraw
-        easter_egg_menu_option = 0;
-        tetris_states_draw_easter_egg_menu();
-        
-        initialized_states[EASTER_EGG_MENU] = 1;
-    }
-    
-    // Handle menu navigation
-    Input_Action action = tetris_input_get_action();
-    switch(action) {
-        case INPUT_ROTATE: // UP button - move up in menu
-            if (easter_egg_menu_option > 0) {
-                easter_egg_menu_option--;
-                tetris_states_draw_easter_egg_menu();
-            }
-            break;
-            
-        case INPUT_DOWN: // DOWN button - move down in menu
-            if (easter_egg_menu_option < 2) {
-                easter_egg_menu_option++;
-                tetris_states_draw_easter_egg_menu();
-            }
-            break;
-            
-        case INPUT_LEFT: // LEFT button - toggle option off
-        case INPUT_RIGHT: // RIGHT button - toggle option on
-            if (easter_egg_menu_option == 0) {
-                // Toggle special pieces
-                special_pieces_enabled = (action == INPUT_RIGHT) ? 1 : 0;
-                tetris_states_draw_easter_egg_menu();
-            } else if (easter_egg_menu_option == 1) {
-                // Toggle ghost mode
-                ghost_mode_enabled = (action == INPUT_RIGHT) ? 1 : 0;
-                tetris_states_draw_easter_egg_menu();
-            }
-            break;
-            
-        case INPUT_SELECT: // SW1 - confirm and exit
-            if (easter_egg_menu_option == 2) {
-                // Reset Konami code so it can be used again
-                tetris_input_konami_reset();
-                
-                // Exit back to READY
-                current_state = READY;
-                initialized_states[EASTER_EGG_MENU] = 0;
-            }
-            break;
-            
-        default:
-            break;
-    }
-}
+    // Clear menu area
+    LCD_BlankArea(20, 100, 200, 120, COLOR_BACKGROUND);
 
-// Helper function to draw the easter egg menu
-void tetris_states_draw_easter_egg_menu(void)
-{
-    // Clear menu area (reduced for 3 options)
-    LCD_BlankArea(20, 80, 200, 160, COLOR_BACKGROUND);
-    
-    // Menu option 0: Special Pieces
-    if (easter_egg_menu_option == 0) {
-        LCD_PutString(25, 90, (uint8_t *)">", COLOR_WHITE, COLOR_BACKGROUND);
-    }
-    LCD_PutString(40, 90, (uint8_t *)"Special Pieces:", COLOR_WHITE, COLOR_BACKGROUND);
-    if (special_pieces_enabled) {
-        LCD_PutString(180, 90, (uint8_t *)"ON", COLOR_GREEN, COLOR_BACKGROUND);
-    } else {
-        LCD_PutString(180, 90, (uint8_t *)"OFF", COLOR_RED, COLOR_BACKGROUND);
-    }
-    
-    // Menu option 1: Ghost Mode (moved up from option 2)
-    if (easter_egg_menu_option == 1) {
+    // Menu option 0: Normal Game
+    if (game_mode_option == 0) {
         LCD_PutString(25, 110, (uint8_t *)">", COLOR_WHITE, COLOR_BACKGROUND);
-    }
-    LCD_PutString(40, 110, (uint8_t *)"Ghost Mode:", COLOR_WHITE, COLOR_BACKGROUND);
-    if (ghost_mode_enabled) {
-        LCD_PutString(180, 110, (uint8_t *)"ON", COLOR_GREEN, COLOR_BACKGROUND);
+        LCD_PutString(40, 110, (uint8_t *)"Normal Game", COLOR_YELLOW, COLOR_BACKGROUND);
     } else {
-        LCD_PutString(180, 110, (uint8_t *)"OFF", COLOR_RED, COLOR_BACKGROUND);
+        LCD_PutString(40, 110, (uint8_t *)"Normal Game", COLOR_WHITE, COLOR_BACKGROUND);
     }
-    
-    // Menu option 2: Confirm and Exit (moved up from option 3)
-    if (easter_egg_menu_option == 2) {
+
+    // Menu option 1: Easy Mode
+    if (game_mode_option == 1) {
         LCD_PutString(25, 130, (uint8_t *)">", COLOR_WHITE, COLOR_BACKGROUND);
+        LCD_PutString(40, 130, (uint8_t *)"Easy Mode (Ghost Piece)", COLOR_YELLOW, COLOR_BACKGROUND);
+    } else {
+        LCD_PutString(40, 130, (uint8_t *)"Easy Mode (Ghost Piece)", COLOR_WHITE, COLOR_BACKGROUND);
     }
-    LCD_PutString(40, 130, (uint8_t *)"Confirm & Exit", COLOR_WHITE, COLOR_BACKGROUND);
-    
-    // Instructions (moved up to accommodate removed option)
+
+    // Instructions
     LCD_PutString(30, 160, (uint8_t *)"Up/Down: Navigate", COLOR_CYAN, COLOR_BACKGROUND);
-    LCD_PutString(30, 180, (uint8_t *)"Left/Right: Toggle", COLOR_CYAN, COLOR_BACKGROUND);
-    LCD_PutString(30, 200, (uint8_t *)"SW1: Select", COLOR_CYAN, COLOR_BACKGROUND);
+    LCD_PutString(30, 180, (uint8_t *)"SW1: Select & Start", COLOR_CYAN, COLOR_BACKGROUND);
 }
 
-// ============================================================================
-// EASTER EGG SETTINGS GETTER FUNCTIONS
-// ============================================================================
+/*==============================================================================
+ * GAME MODE CONFIGURATION ACCESS
+ *
+ * @note Public interface function for accessing game mode configuration
+ *       from other modules. Provides read-only access to easy mode setting
+ *       for gameplay behavior modification.
+ *============================================================================*/
 
-uint8_t tetris_states_get_special_pieces_enabled(void)
-{
-    return special_pieces_enabled;
-}
+/**************************************************************************//**
+ * @brief    Get current easy mode enablement status
+ * @details  Public accessor function that returns the current easy mode
+ *           configuration setting. Allows other game modules to query
+ *           the selected game mode for appropriate behavior modification.
+ *
+ * @return   uint8_t Easy mode status flag
+ * @retval   1 Easy mode enabled (ghost piece functionality active)
+ * @retval   0 Normal mode (standard Tetris gameplay)
+ *
+ * @par Usage Applications:
+ * - Ghost piece rendering control in game logic module
+ * - Difficulty-based feature enablement
+ * - Game behavior modification based on player selection
+ * - Integration with scoring and statistics systems
+ *
+ * @par Thread Safety:
+ * - Read-only access to static configuration variable
+ * - No modification of internal state
+ * - Safe for concurrent access from multiple contexts
+ * - Atomic read operation on embedded systems
+ ******************************************************************************/
 
-uint8_t tetris_states_get_ghost_mode_enabled(void)
+uint8_t tetris_states_get_easy_mode_enabled(void)
 {
-    return ghost_mode_enabled;
+    return easy_mode_enabled;
 }

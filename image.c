@@ -1,17 +1,44 @@
-/******************************************************************************
+/**************************************************************************//**
  * @file     image.c
- * @brief    Image file for 8x16 ASCII font table
+ * @brief    8x16 Pixel ASCII Font Bitmap Data Implementation
  * @version  1.0.0
+ * @date     2016
+ * @author   Nuvoton Technology Corp.
+ *
+ * @details  This source file contains the complete 8x16 pixel bitmap font data
+ *           for ASCII characters (0x00-0x7F). The font data is stored as a
+ *           constant array suitable for embedded LCD display applications.
+ *           Each character is represented as a 16-row by 8-column bitmap.
+ *
+ * @note     The font data uses a compressed XPM-style macro representation
+ *           for improved readability during development and maintenance.
  *
  * @copyright (C) 2016 Nuvoton Technology Corp. All rights reserved.
  ******************************************************************************/
 #include <stdio.h>
 #include "NuMicro.h"
 
+/*==============================================================================
+ * BITMAP ENCODING MACROS
+ *============================================================================*/
+
+ /**
+  * @defgroup XPM_MACROS XPM-Style Bitmap Encoding Macros
+  * @brief Preprocessor macros for readable bitmap pattern definition
+  * @details These macros provide a visual representation of pixel patterns
+  *          while generating efficient binary data. Each character bitmap
+  *          is defined using 'X' for set pixels and '_' for clear pixels.
+  * @{
+  */
+
 /* XPM */
 #define s ((((((((0
 #define X )*2+1
 #define _ )*2
+
+/*==============================================================================
+ * FONT DATA ARRAY
+ *============================================================================*/
 
 const uint8_t Font8x16[] = {
     /* pixels */

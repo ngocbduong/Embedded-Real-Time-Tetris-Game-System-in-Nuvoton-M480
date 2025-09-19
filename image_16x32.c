@@ -1,17 +1,46 @@
-/******************************************************************************
+/**************************************************************************//**
  * @file     image_16x32.c
- * @brief    Image file for 16x32 number font table
+ * @brief    16x32 Pixel Numeric Font Bitmap Data Implementation
  * @version  1.0.0
+ * @date     2016
+ * @author   Nuvoton Technology Corp.
+ *
+ * @details  This source file contains large-format 16x32 pixel bitmap font data
+ *           specifically designed for numeric characters (0-9) and special symbols.
+ *           The enlarged font is optimized for high-visibility applications such as
+ *           digital displays, scoreboards, and embedded system status indicators.
+ *
+ * @note     Each character occupies 32 rows × 16 columns, providing excellent
+ *           readability at various viewing distances. The font uses XPM-style
+ *           macro encoding for maintainable bitmap definition.
  *
  * @copyright (C) 2016 Nuvoton Technology Corp. All rights reserved.
  ******************************************************************************/
 #include <stdio.h>
 #include "NuMicro.h"
 
+/*==============================================================================
+ * BITMAP ENCODING MACROS - 16-BIT WIDTH
+ *============================================================================*/
+
+ /**
+  * @defgroup XPM_MACROS_16BIT XPM-Style 16-Bit Bitmap Encoding Macros
+  * @brief Extended preprocessor macros for 16-bit wide bitmap pattern definition
+  * @details These macros extend the standard XPM approach to handle 16-bit wide
+  *          patterns efficiently. Each row generates a 16-bit value representing
+  *          pixel states across the character width.
+  * @{
+  */
+
 /* XPM */
 #define s ((((((((((((((((0
 #define X )*2+1
 #define _ )*2
+
+/*==============================================================================
+ * LARGE FORMAT FONT DATA ARRAY
+ *============================================================================*/
+
 
 const uint16_t Font16x32[] = {
     /* pixels */
