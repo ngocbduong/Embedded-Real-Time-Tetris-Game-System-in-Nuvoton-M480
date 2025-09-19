@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Tetris Game on M480.md",
+                "file": "README.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Tetris Game on M480"
+              "title": "README"
             }
           }
         ]
@@ -78,8 +78,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300,
-    "collapsed": true
+    "width": 300
   },
   "right": {
     "id": "86b6eea2b1673051",
@@ -172,8 +171,8 @@
   },
   "active": "64fe89a82e231971",
   "lastOpenFiles": [
-    "README.md",
     "Tetris Game on M480.md",
+    "README.md",
     "Welcome.md"
   ]
 }
