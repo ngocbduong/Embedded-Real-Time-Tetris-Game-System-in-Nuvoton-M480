@@ -1,4 +1,4 @@
-/**************************************************************************//**
+/**************************************************************************/ /**
  * @file     tetris_input.h
  * @brief    Tetris Game Input Management System Interface
  * @version  2.0.0
@@ -68,10 +68,10 @@ typedef enum {
     INPUT_LEFT,
     INPUT_RIGHT,
     INPUT_DOWN,
-    INPUT_ROTATE,   // UP button
-    INPUT_PAUSE,    // Can be mapped to a specific button
-    INPUT_RESTART,  // Can be mapped to a specific button
-    INPUT_SELECT    // SW1 button (PA.0)
+    INPUT_ROTATE, // UP button
+    INPUT_PAUSE, // Can be mapped to a specific button
+    INPUT_RESTART, // Can be mapped to a specific button
+    INPUT_SELECT // SW1 button (PA.0)
 } Input_Action;
 
 /*==============================================================================
@@ -104,10 +104,10 @@ extern volatile uint8_t switch3Pressed;
  *       interrupt processing for maximum responsiveness and reliability.
  *============================================================================*/
 // External joystick flags from main.c (interrupts)
-extern volatile uint8_t rightPressed;  // PG.4 interrupt
-extern volatile uint8_t upPressed;     // PG.2 interrupt
-extern volatile uint8_t leftPressed;   // PC.9 interrupt
-extern volatile uint8_t downPressed;   // PC.10 interrupt
+extern volatile uint8_t rightPressed; // PG.4 interrupt
+extern volatile uint8_t upPressed; // PG.2 interrupt
+extern volatile uint8_t leftPressed; // PC.9 interrupt
+extern volatile uint8_t downPressed; // PC.10 interrupt
 
 /*==============================================================================
  * PUBLIC API FUNCTION DECLARATIONS
@@ -117,6 +117,7 @@ extern volatile uint8_t downPressed;   // PC.10 interrupt
  *       Functions are designed for optimal performance with minimal overhead.
  *============================================================================*/
 void tetris_input_init(void);
+
 Input_Action tetris_input_get_action(void);
 
 /*==============================================================================
@@ -128,10 +129,15 @@ Input_Action tetris_input_get_action(void);
  *       event processing.
  *============================================================================*/
 uint8_t tetris_input_is_pressed_up(void);
+
 uint8_t tetris_input_is_pressed_down(void);
+
 uint8_t tetris_input_is_pressed_left(void);
+
 uint8_t tetris_input_is_pressed_right(void);
+
 uint8_t tetris_input_is_sw1_pressed(void);
+
 uint8_t tetris_input_is_sw3_pressed(void);
 
 /*==============================================================================

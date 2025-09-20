@@ -1,4 +1,4 @@
-/**************************************************************************//**
+/**************************************************************************/ /**
  * @file     tetris_display.c
  * @brief    Tetris Game Display Rendering Engine
  * @version  1.0.0
@@ -53,8 +53,7 @@
  * @note Image data must remain valid throughout function execution
  * @warning No bounds checking - caller must ensure coordinates are valid
  */
-void tetris_display_picture(uint16_t x, uint16_t y, uint16_t width, uint16_t height, const uint16_t *img)
-{
+void tetris_display_picture(uint16_t x, uint16_t y, uint16_t width, uint16_t height, const uint16_t *img) {
     uint32_t i;
     LCD_SetWindow(x, x + width - 1, y, y + height - 1);
     for (i = 0; i < width * height; i++) {
@@ -85,8 +84,7 @@ void tetris_display_picture(uint16_t x, uint16_t y, uint16_t width, uint16_t hei
  *
  * @note SQUARE_SIZE constant defines the grid unit size (typically 10 pixels)
  */
-void tetris_display_filled_square(uint16_t x, uint16_t y, uint16_t fillColor, uint16_t borderColor) 
-{
+void tetris_display_filled_square(uint16_t x, uint16_t y, uint16_t fillColor, uint16_t borderColor) {
     uint16_t i;
     // Draw full 10x10 square in border color
     LCD_SetWindow(x, x + SQUARE_SIZE - 1, y, y + SQUARE_SIZE - 1);
@@ -127,8 +125,8 @@ void tetris_display_filled_square(uint16_t x, uint16_t y, uint16_t fillColor, ui
  *
  * @note Grid coordinates are automatically converted to pixel coordinates
  */
-void tetris_display_square_border(uint16_t x, uint16_t y, uint16_t rows, uint16_t cols, uint16_t fillColor, uint16_t borderColor) 
-{
+void tetris_display_square_border(uint16_t x, uint16_t y, uint16_t rows, uint16_t cols, uint16_t fillColor,
+                                  uint16_t borderColor) {
     uint16_t i;
 
     // Top row
@@ -171,8 +169,7 @@ void tetris_display_square_border(uint16_t x, uint16_t y, uint16_t rows, uint16_
  *
  * @note Blocks are rendered left-to-right with consistent spacing
  */
-void tetris_display_square_row(uint16_t x, uint16_t y, uint16_t cols, uint16_t fillColor, uint16_t borderColor) 
-{
+void tetris_display_square_row(uint16_t x, uint16_t y, uint16_t cols, uint16_t fillColor, uint16_t borderColor) {
     uint16_t i;
     for (i = 0; i < cols; i++) {
         tetris_display_filled_square(x + i * SQUARE_SIZE, y, fillColor, borderColor);
@@ -198,8 +195,7 @@ void tetris_display_square_row(uint16_t x, uint16_t y, uint16_t cols, uint16_t f
  *
  * @note Blocks are rendered top-to-bottom with consistent spacing
  */
-void tetris_display_square_column(uint16_t x, uint16_t y, uint16_t rows, uint16_t fillColor, uint16_t borderColor) 
-{
+void tetris_display_square_column(uint16_t x, uint16_t y, uint16_t rows, uint16_t fillColor, uint16_t borderColor) {
     uint16_t i;
     for (i = 0; i < rows; i++) {
         tetris_display_filled_square(x, y + i * SQUARE_SIZE, fillColor, borderColor);
@@ -232,8 +228,7 @@ void tetris_display_square_column(uint16_t x, uint16_t y, uint16_t rows, uint16_
  *
  * @note Rendered in default horizontal orientation (0° rotation)
  */
-void tetris_display_i_shape(uint16_t x, uint16_t y, uint16_t borderColor) 
-{
+void tetris_display_i_shape(uint16_t x, uint16_t y, uint16_t borderColor) {
     int i;
     for (i = 0; i < 4; i++) {
         tetris_display_filled_square(x + i * SQUARE_SIZE, y, COLOR_CYAN, borderColor);
@@ -263,8 +258,7 @@ void tetris_display_i_shape(uint16_t x, uint16_t y, uint16_t borderColor)
  *
  * @note Rendered in default orientation (0° rotation)
  */
-void tetris_display_j_shape(uint16_t x, uint16_t y, uint16_t borderColor) 
-{
+void tetris_display_j_shape(uint16_t x, uint16_t y, uint16_t borderColor) {
     tetris_display_filled_square(x, y, COLOR_BLUE, borderColor);
     int i;
     for (i = 0; i < 3; i++) {
@@ -295,8 +289,7 @@ void tetris_display_j_shape(uint16_t x, uint16_t y, uint16_t borderColor)
  *
  * @note Rendered in default orientation (0° rotation)
  */
-void tetris_display_l_shape(uint16_t x, uint16_t y, uint16_t borderColor) 
-{
+void tetris_display_l_shape(uint16_t x, uint16_t y, uint16_t borderColor) {
     int i;
     for (i = 0; i < 3; i++) {
         tetris_display_filled_square(x + i * SQUARE_SIZE, y + SQUARE_SIZE, COLOR_ORANGE, borderColor);
@@ -331,8 +324,7 @@ void tetris_display_l_shape(uint16_t x, uint16_t y, uint16_t borderColor)
  * - Cannot be rotated (visually identical in all orientations)
  * - Useful for filling rectangular gaps
  */
-void tetris_display_o_shape(uint16_t x, uint16_t y, uint16_t borderColor) 
-{
+void tetris_display_o_shape(uint16_t x, uint16_t y, uint16_t borderColor) {
     tetris_display_filled_square(x, y, COLOR_YELLOW, borderColor);
     tetris_display_filled_square(x + SQUARE_SIZE, y, COLOR_YELLOW, borderColor);
     tetris_display_filled_square(x, y + SQUARE_SIZE, COLOR_YELLOW, borderColor);
@@ -365,8 +357,7 @@ void tetris_display_o_shape(uint16_t x, uint16_t y, uint16_t borderColor)
  * - Useful for creating stepped formations
  * - Challenging piece for tight space filling
  */
-void tetris_display_s_shape(uint16_t x, uint16_t y, uint16_t borderColor) 
-{
+void tetris_display_s_shape(uint16_t x, uint16_t y, uint16_t borderColor) {
     tetris_display_filled_square(x + SQUARE_SIZE, y, COLOR_GREEN, borderColor);
     tetris_display_filled_square(x + 2 * SQUARE_SIZE, y, COLOR_GREEN, borderColor);
     tetris_display_filled_square(x, y + SQUARE_SIZE, COLOR_GREEN, borderColor);
@@ -399,8 +390,7 @@ void tetris_display_s_shape(uint16_t x, uint16_t y, uint16_t borderColor)
  * - Advanced technique: T-spin triple line clears
  * - Central to high-level competitive play
  */
-void tetris_display_t_shape(uint16_t x, uint16_t y, uint16_t borderColor) 
-{
+void tetris_display_t_shape(uint16_t x, uint16_t y, uint16_t borderColor) {
     int i;
     for (i = 0; i < 3; i++) {
         tetris_display_filled_square(x + i * SQUARE_SIZE, y, COLOR_PURPLE, borderColor);
@@ -434,8 +424,7 @@ void tetris_display_t_shape(uint16_t x, uint16_t y, uint16_t borderColor)
  * - Mirror image of S-piece functionality
  * - Useful for creating alternating stepped patterns
  */
-void tetris_display_z_shape(uint16_t x, uint16_t y, uint16_t borderColor) 
-{
+void tetris_display_z_shape(uint16_t x, uint16_t y, uint16_t borderColor) {
     tetris_display_filled_square(x, y, COLOR_RED, borderColor);
     tetris_display_filled_square(x + SQUARE_SIZE, y, COLOR_RED, borderColor);
     tetris_display_filled_square(x + SQUARE_SIZE, y + SQUARE_SIZE, COLOR_RED, borderColor);
@@ -468,26 +457,25 @@ void tetris_display_z_shape(uint16_t x, uint16_t y, uint16_t borderColor)
  *
  * @note Static elements only - dynamic values rendered by separate functions
  */
-void tetris_display_sidebar_ui(void) 
-{
-    uint16_t sidebarX = 175;  // Grid width + 1-block padding = 120 px
+void tetris_display_sidebar_ui(void) {
+    uint16_t sidebarX = 175; // Grid width + 1-block padding = 120 px
     uint16_t sidebarX1 = 165;
     uint16_t lineY;
-    
+
     // Title: "NEXT"
-    LCD_PutString(sidebarX, 25, (uint8_t *)"NEXT", COLOR_WHITE, COLOR_BACKGROUND);
-    
+    LCD_PutString(sidebarX, 25, (uint8_t *) "NEXT", COLOR_WHITE, COLOR_BACKGROUND);
+
     // "SCORE"
     lineY = 95;
-    LCD_PutString(sidebarX, lineY, (uint8_t *)"SCORE", COLOR_WHITE, COLOR_BACKGROUND);
+    LCD_PutString(sidebarX, lineY, (uint8_t *) "SCORE", COLOR_WHITE, COLOR_BACKGROUND);
 
     // "TIME"
     lineY = 145;
-    LCD_PutString(sidebarX, lineY, (uint8_t *)"TIME", COLOR_WHITE, COLOR_BACKGROUND);
+    LCD_PutString(sidebarX, lineY, (uint8_t *) "TIME", COLOR_WHITE, COLOR_BACKGROUND);
 
     // "LEVEL"
     lineY = 195;
-    LCD_PutString(sidebarX, lineY, (uint8_t *)"LEVEL", COLOR_WHITE, COLOR_BACKGROUND);
+    LCD_PutString(sidebarX, lineY, (uint8_t *) "LEVEL", COLOR_WHITE, COLOR_BACKGROUND);
 
     // Note: RESTART removed, PAUSE/PLAY text is now handled by tetris_display_game_status()
 }
@@ -517,18 +505,17 @@ void tetris_display_sidebar_ui(void)
  *
  * @note Function optimized for frequent updates during gameplay
  */
-void tetris_display_game_status(uint8_t is_playing)
-{
+void tetris_display_game_status(uint8_t is_playing) {
     uint16_t sidebarX1 = 175; // Centered better in the sidebar area
     uint16_t lineY = 280;
-    
+
     // Clear the area first to avoid text overlap - reduced width to avoid border overlay
     LCD_BlankArea(sidebarX1, lineY, 40, 15, COLOR_BACKGROUND); // Smaller clear area (40 instead of 70)
-    
+
     if (is_playing) {
-        LCD_PutString(sidebarX1, lineY, (uint8_t *)"PLAY", COLOR_WHITE, COLOR_BACKGROUND);
+        LCD_PutString(sidebarX1, lineY, (uint8_t *) "PLAY", COLOR_WHITE, COLOR_BACKGROUND);
     } else {
-        LCD_PutString(sidebarX1, lineY, (uint8_t *)"PAUSE", COLOR_WHITE, COLOR_BACKGROUND);
+        LCD_PutString(sidebarX1, lineY, (uint8_t *) "PAUSE", COLOR_WHITE, COLOR_BACKGROUND);
     }
 }
 
@@ -557,20 +544,23 @@ void tetris_display_game_status(uint8_t is_playing)
  *
  * @note This function should be called once during game initialization
  */
-void tetris_display_border(void)
-{
+void tetris_display_border(void) {
     tetris_display_picture(0, 0, 240, 320, backgroundScreenPlay);
-    tetris_display_square_border(0, 0, 32, 24, COLOR_PURPLE, COLOR_BACKGROUND);  // Mauve fill, unified background outline
-    
+    tetris_display_square_border(0, 0, 32, 24, COLOR_PURPLE, COLOR_BACKGROUND);
+    // Mauve fill, unified background outline
+
     // Draw vertical grey column (20 height between play area and side panel)
-    tetris_display_square_column(15 * SQUARE_SIZE, 0, 31, COLOR_PURPLE, COLOR_BACKGROUND);  // x=15 since play area is 14 + 1 spacing - mauve fill, unified background outline
+    tetris_display_square_column(15 * SQUARE_SIZE, 0, 31, COLOR_PURPLE, COLOR_BACKGROUND);
+    // x=15 since play area is 14 + 1 spacing - mauve fill, unified background outline
 
     // Draw top horizontal grey row (under NEXT)
-    tetris_display_square_row(15 * SQUARE_SIZE, 7 * SQUARE_SIZE, 8, COLOR_PURPLE, COLOR_BACKGROUND);  // 7 squares wide - mauve fill, unified background outline
+    tetris_display_square_row(15 * SQUARE_SIZE, 7 * SQUARE_SIZE, 8, COLOR_PURPLE, COLOR_BACKGROUND);
+    // 7 squares wide - mauve fill, unified background outline
 
     // Draw bottom horizontal grey row (above RESTART)
-    tetris_display_square_row(15 * SQUARE_SIZE, 24 * SQUARE_SIZE, 8, COLOR_PURPLE, COLOR_BACKGROUND);  // 7 squares wide - mauve fill, unified background outline
-    
+    tetris_display_square_row(15 * SQUARE_SIZE, 24 * SQUARE_SIZE, 8, COLOR_PURPLE, COLOR_BACKGROUND);
+    // 7 squares wide - mauve fill, unified background outline
+
     tetris_display_sidebar_ui();
 }
 
@@ -599,20 +589,19 @@ void tetris_display_border(void)
  *
  * @note Function designed for frequent updates (typically every second)
  */
-void tetris_display_time(uint8_t min, uint8_t sec)
-{
-    uint16_t sidebarX = 175;  
+void tetris_display_time(uint8_t min, uint8_t sec) {
+    uint16_t sidebarX = 175;
     uint16_t lineY;
     char buffer[6];
     sprintf(buffer, "%02d:%02d", min, sec);
-    
+
     lineY = 165;
-    
+
     // Clear the time display area first to prevent text overlap
     LCD_BlankArea(sidebarX, lineY, 35, 15, COLOR_BACKGROUND); // Clear background for time
-    
+
     // Draw updated time at a clearly visible place
-    LCD_PutString(sidebarX, lineY, (uint8_t *)buffer, COLOR_WHITE, COLOR_BACKGROUND);     // Show time
+    LCD_PutString(sidebarX, lineY, (uint8_t *) buffer, COLOR_WHITE, COLOR_BACKGROUND); // Show time
 }
 
 /**
@@ -645,20 +634,19 @@ void tetris_display_time(uint8_t min, uint8_t sec)
  *
  * @note Function handles both score and level for atomic display updates
  */
-void tetris_display_score_level(uint32_t score, uint8_t level) 
-{
-    uint16_t sidebarX = 175;  
-    char buffer[16];          
+void tetris_display_score_level(uint32_t score, uint8_t level) {
+    uint16_t sidebarX = 175;
+    char buffer[16];
 
     // Draw Score
-    sprintf(buffer, "%lu", score); 
+    sprintf(buffer, "%lu", score);
     // Clear score area first to prevent text overlap
-    LCD_BlankArea(sidebarX, 115, 50, 15, COLOR_BACKGROUND); 
-    LCD_PutString(sidebarX, 115, (uint8_t *)buffer, COLOR_WHITE, COLOR_BACKGROUND);
+    LCD_BlankArea(sidebarX, 115, 50, 15, COLOR_BACKGROUND);
+    LCD_PutString(sidebarX, 115, (uint8_t *) buffer, COLOR_WHITE, COLOR_BACKGROUND);
 
     // Draw Level
     sprintf(buffer, "%u", level);
     // Clear level area first to prevent text overlap
     LCD_BlankArea(sidebarX, 215, 30, 15, COLOR_BACKGROUND);
-    LCD_PutString(sidebarX, 215, (uint8_t *)buffer, COLOR_WHITE, COLOR_BACKGROUND); 
+    LCD_PutString(sidebarX, 215, (uint8_t *) buffer, COLOR_WHITE, COLOR_BACKGROUND);
 }

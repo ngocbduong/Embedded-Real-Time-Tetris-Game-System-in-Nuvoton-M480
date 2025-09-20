@@ -1,4 +1,4 @@
-/**************************************************************************//**
+/**************************************************************************/ /**
  * @file     tetris_states.h
  * @brief    Tetris Game State Management System Interface Definition
  * @version  2.0.0
@@ -84,6 +84,7 @@ extern volatile uint8_t timer_running;
  *       for integrating the state management system with the game loop.
  *============================================================================*/
 void tetris_states_init(void);
+
 void tetris_states_update(void);
 
 /*==============================================================================
@@ -94,10 +95,15 @@ void tetris_states_update(void);
  *       patterns from the Sample project for consistency and reliability.
  *============================================================================*/
 void tetris_states_handle_welcome(void);
+
 void tetris_states_handle_ready(void);
+
 void tetris_states_handle_playing(void);
+
 void tetris_states_handle_pause(void);
+
 void tetris_states_handle_ggwp(void);
+
 void tetris_states_handle_scoreboard(void);
 
 
@@ -109,6 +115,7 @@ void tetris_states_handle_scoreboard(void);
  *       proven reliability in embedded gaming applications.
  *============================================================================*/
 void tetris_states_display_time(void);
+
 void tetris_states_game_loop(void);
 
 /*==============================================================================

@@ -40,11 +40,11 @@
 /*===========================================================================*/
 
 /** @brief Timer3 interrupt service flag */
-volatile    uint8_t     Timer3_flag = 0;
+volatile uint8_t Timer3_flag = 0;
 /** @brief Timer3 interrupt counter for periodic operations */
-volatile    uint8_t     Timer3_cnt = 0;
+volatile uint8_t Timer3_cnt = 0;
 /** @brief ADC conversion complete flag for touch panel */
-volatile    uint32_t    g_u32AdcIntFlag_TP;
+volatile uint32_t g_u32AdcIntFlag_TP;
 
 /*===========================================================================*/
 /* Timer Management Functions                                               */
@@ -56,8 +56,7 @@ volatile    uint32_t    g_u32AdcIntFlag_TP;
  *          Updates global timing flags and counters for application use.
  * @note    This ISR is referenced in startup_M480.s vector table
  */
-void TMR3_IRQHandler(void)
-{
+void TMR3_IRQHandler(void) {
     /* Clear timer interrupt flag */
     TIMER3->INTSTS |= TIMER_INTSTS_TIF_Msk;
 
@@ -66,7 +65,6 @@ void TMR3_IRQHandler(void)
 
     /* Increment periodic counter */
     Timer3_cnt = Timer3_cnt + 1;
-
 }
 
 /**
@@ -75,8 +73,7 @@ void TMR3_IRQHandler(void)
  *          Enables interrupt generation and starts timer operation.
  * @note    Timer frequency calculation: 1/12MHz * 1200000 = 100ms
  */
-void Timer3_Init(void)
-{
+void Timer3_Init(void) {
     /* Configure compare value for 100ms period at 12MHz clock */
     TIMER3->CMP = 1200000;
 
@@ -94,7 +91,6 @@ void Timer3_Init(void)
 
     /* Reset Timer3_cnt */
     Timer3_cnt = 0;
-
 }
 
 /*===========================================================================*/
@@ -108,15 +104,13 @@ void Timer3_Init(void)
  *          RS pin is set low for command mode transmission.
  */
 #if PH_CTRL_RS
-void LCD_WR_REG(uint16_t cmd)
-{
+void LCD_WR_REG(uint16_t cmd) {
     CLR_RS /* Command mode */
     EBI0_WRITE_DATA16(0x00000000, cmd);
     SET_RS /* Return to data mode */
 }
 #else
-void LCD_WR_REG(uint16_t cmd)
-{
+void LCD_WR_REG(uint16_t cmd) {
     EBI0_WRITE_DATA16(0x00000000, cmd);
 }
 #endif
@@ -126,10 +120,8 @@ void LCD_WR_REG(uint16_t cmd)
  * @param   dat Data value to be transmitted
  * @details Sends data via EBI interface in data mode (RS high).
  */
-void LCD_WR_DATA(uint16_t dat)
-{
+void LCD_WR_DATA(uint16_t dat) {
     EBI0_WRITE_DATA16(0x00030000, dat);
-
 }
 
 /**
@@ -137,8 +129,7 @@ void LCD_WR_DATA(uint16_t dat)
  * @return  16-bit data value read from LCD
  * @details Performs read operation via EBI interface from LCD memory.
  */
-uint16_t LCD_RD_DATA(void)
-{
+uint16_t LCD_RD_DATA(void) {
     return EBI0_READ_DATA16(0x00030000);
 }
 
@@ -155,25 +146,23 @@ uint16_t LCD_RD_DATA(void)
  * @details Sets the active drawing area for subsequent pixel operations.
  *          Uses standard LCD controller commands for window definition.
  */
-void LCD_SetWindow(uint16_t x_s, uint16_t x_e, uint16_t y_s, uint16_t y_e)
-{
+void LCD_SetWindow(uint16_t x_s, uint16_t x_e, uint16_t y_s, uint16_t y_e) {
     /* Configure column address range */
     LCD_WR_REG(0x2A);
-    LCD_WR_DATA(x_s>>8);
+    LCD_WR_DATA(x_s >> 8);
     LCD_WR_DATA(x_s);
-    LCD_WR_DATA(x_e>>8);
+    LCD_WR_DATA(x_e >> 8);
     LCD_WR_DATA(x_e);
 
     /* Configure row address range */
     LCD_WR_REG(0x2B);
-    LCD_WR_DATA(y_s>>8);
+    LCD_WR_DATA(y_s >> 8);
     LCD_WR_DATA(y_s);
-    LCD_WR_DATA(y_e>>8);
+    LCD_WR_DATA(y_e >> 8);
     LCD_WR_DATA(y_e);
 
     /* Prepare for memory write operation */
     LCD_WR_REG(0x2C);
-
 }
 
 /**
@@ -182,17 +171,16 @@ void LCD_SetWindow(uint16_t x_s, uint16_t x_e, uint16_t y_s, uint16_t y_e)
  *          including reset timing, register configuration, and display setup.
  *          Configures power management, gamma correction, and display parameters.
  */
-void ILI9341_Initial(void)
-{
+void ILI9341_Initial(void) {
     /* Hardware reset sequence with proper timing */
     SET_RST;
-    CLK_SysTickDelay(5000);     // Delay 5ms
+    CLK_SysTickDelay(5000); // Delay 5ms
 
     CLR_RST;
-    CLK_SysTickDelay(20000);    // Delay 20ms
+    CLK_SysTickDelay(20000); // Delay 20ms
 
     SET_RST;
-    CLK_SysTickDelay(40000);    // Delay 40ms
+    CLK_SysTickDelay(40000); // Delay 40ms
 
     /* Power control configuration sequence */
     LCD_WR_REG(0xCB);
@@ -308,13 +296,12 @@ void ILI9341_Initial(void)
 
     /* Exit sleep mode */
     LCD_WR_REG(0x11);
-    CLK_SysTickDelay(200000);   // Delay 200ms
+    CLK_SysTickDelay(200000); // Delay 200ms
 
     /* Enable display output */
-    LCD_WR_REG(0x29);           //Display on
+    LCD_WR_REG(0x29); //Display on
 
     printf("Initial ILI9341 LCD Module done.\n\n");
-
 }
 
 /*===========================================================================*/
@@ -330,16 +317,15 @@ void ILI9341_Initial(void)
  * @param   bColor Background color (16-bit RGB565)
  * @details Renders character using bitmap font data with pixel-level control.
  */
-void LCD_PutChar8x16(uint16_t x, uint16_t y, uint8_t c, uint32_t fColor, uint32_t bColor)
-{
-    uint32_t    i, j;
-    uint8_t     m;
+void LCD_PutChar8x16(uint16_t x, uint16_t y, uint8_t c, uint32_t fColor, uint32_t bColor) {
+    uint32_t i, j;
+    uint8_t m;
 
-    for(i=0; i<16; i++) {
-        m = Font8x16[c*16+i];
-        LCD_SetWindow(x, x+7, y+i, y+i);
-        for(j=0; j<8; j++) {
-            if((m & 0x80) == 0x80) {
+    for (i = 0; i < 16; i++) {
+        m = Font8x16[c * 16 + i];
+        LCD_SetWindow(x, x + 7, y + i, y + i);
+        for (j = 0; j < 8; j++) {
+            if ((m & 0x80) == 0x80) {
                 LCD_WR_DATA(fColor);
             } else {
                 LCD_WR_DATA(bColor);
@@ -347,7 +333,6 @@ void LCD_PutChar8x16(uint16_t x, uint16_t y, uint8_t c, uint32_t fColor, uint32_
             m <<= 1;
         }
     }
-
 }
 
 /**
@@ -359,18 +344,16 @@ void LCD_PutChar8x16(uint16_t x, uint16_t y, uint8_t c, uint32_t fColor, uint32_
  * @param   bColor Background color (16-bit RGB565)
  * @details Renders string with automatic character spacing using 8x16 font.
  */
-void LCD_PutString(uint16_t x, uint16_t y, uint8_t *s, uint32_t fColor, uint32_t bColor)
-{
-    uint8_t     l = 0;
+void LCD_PutString(uint16_t x, uint16_t y, uint8_t *s, uint32_t fColor, uint32_t bColor) {
+    uint8_t l = 0;
 
-    while(*s) {
-        if(*s < 0x80) {
-            LCD_PutChar8x16(x+l*8, y, *s, fColor, bColor);
+    while (*s) {
+        if (*s < 0x80) {
+            LCD_PutChar8x16(x + l * 8, y, *s, fColor, bColor);
             s++;
             l++;
         }
     }
-
 }
 
 /**
@@ -382,16 +365,15 @@ void LCD_PutString(uint16_t x, uint16_t y, uint8_t *s, uint32_t fColor, uint32_t
  * @param   bColor Background color (16-bit RGB565)
  * @details Renders large numeric digits using 16x32 bitmap font data.
  */
-void LCD_PutChar16x32(uint16_t x, uint16_t y, uint16_t c, uint32_t fColor, uint32_t bColor)
-{
-    uint32_t    i, j;
-    uint16_t    m;
+void LCD_PutChar16x32(uint16_t x, uint16_t y, uint16_t c, uint32_t fColor, uint32_t bColor) {
+    uint32_t i, j;
+    uint16_t m;
 
-    for(i=0; i<32; i++) {
-        m = Font16x32[c*32+i];
-        LCD_SetWindow(x, x+15, y+i, y+i);
-        for(j=0; j<16; j++) {
-            if((m & 0x8000) == 0x8000) {
+    for (i = 0; i < 32; i++) {
+        m = Font16x32[c * 32 + i];
+        LCD_SetWindow(x, x + 15, y + i, y + i);
+        for (j = 0; j < 16; j++) {
+            if ((m & 0x8000) == 0x8000) {
                 LCD_WR_DATA(fColor);
             } else {
                 LCD_WR_DATA(bColor);
@@ -399,7 +381,6 @@ void LCD_PutChar16x32(uint16_t x, uint16_t y, uint16_t c, uint32_t fColor, uint3
             m <<= 1;
         }
     }
-
 }
 
 /*===========================================================================*/
@@ -416,16 +397,14 @@ void LCD_PutChar16x32(uint16_t x, uint16_t y, uint16_t c, uint32_t fColor, uint3
  * @details Efficiently fills specified rectangular region with uniform color.
  * @note    Coordinates must satisfy: X+W < 240, Y+H < 320
  */
-void LCD_BlankArea(uint16_t X, uint16_t Y, uint16_t W, uint16_t H, uint16_t color)
-{
-    uint16_t    i, j;
+void LCD_BlankArea(uint16_t X, uint16_t Y, uint16_t W, uint16_t H, uint16_t color) {
+    uint16_t i, j;
 
-    LCD_SetWindow(X, X+W-1, Y, Y+H-1);
-    for(j=0; j<H; j++) {
-        for(i=0; i<W; i++)
+    LCD_SetWindow(X, X + W - 1, Y, Y + H - 1);
+    for (j = 0; j < H; j++) {
+        for (i = 0; i < W; i++)
             LCD_WR_DATA(color);
     }
-
 }
 
 /*===========================================================================*/
@@ -440,17 +419,16 @@ void LCD_BlankArea(uint16_t X, uint16_t Y, uint16_t W, uint16_t H, uint16_t colo
  *          and applies calibration transform to convert raw ADC to screen coordinates.
  * @note    Uses ADC channel 8 (PB8) for Y+ measurement with X-axis drive
  */
-uint16_t Get_TP_X(void)
-{
-    uint16_t    x_adc_in;
-    uint16_t    X_pos;
+uint16_t Get_TP_X(void) {
+    uint16_t x_adc_in;
+    uint16_t X_pos;
 
     /* Configure GPIO for X-axis measurement */
     PB9 = 1;
     PH4 = 0;
-    GPIO_SetMode(PB, BIT9, GPIO_MODE_OUTPUT);   // XR
-    GPIO_SetMode(PH, BIT4, GPIO_MODE_OUTPUT);   // XL
-    GPIO_SetMode(PH, BIT5, GPIO_MODE_INPUT);    // YD
+    GPIO_SetMode(PB, BIT9, GPIO_MODE_OUTPUT); // XR
+    GPIO_SetMode(PH, BIT4, GPIO_MODE_OUTPUT); // XL
+    GPIO_SetMode(PH, BIT5, GPIO_MODE_INPUT); // YD
 
     /* Configure ADC input pin (PB8 - Y+) */
     SYS->GPB_MFPH &= ~(SYS_GPB_MFPH_PB8MFP_Msk | SYS_GPB_MFPH_PB9MFP_Msk);
@@ -466,8 +444,8 @@ uint16_t Get_TP_X(void)
     EADC_CLR_INT_FLAG(EADC, EADC_STATUS2_ADIF1_Msk);
 
     /* Enable ADC interrupts */
-    EADC_ENABLE_INT(EADC, BIT1);    //Enable sample module A/D ADINT1 interrupt.
-    EADC_ENABLE_SAMPLE_MODULE_INT(EADC, 1, BIT1);    //Enable sample module 1 interrupt.
+    EADC_ENABLE_INT(EADC, BIT1); //Enable sample module A/D ADINT1 interrupt.
+    EADC_ENABLE_SAMPLE_MODULE_INT(EADC, 1, BIT1); //Enable sample module 1 interrupt.
     NVIC_EnableIRQ(EADC01_IRQn);
 
     /* Initiate ADC conversion */
@@ -475,17 +453,17 @@ uint16_t Get_TP_X(void)
     EADC_START_CONV(EADC, BIT1);
 
     /* Wait ADC interrupt (g_u32AdcIntFlag_TP will be set at IRQ_Handler function) */
-    while(g_u32AdcIntFlag_TP == 0) {};
-    x_adc_in = EADC_GET_CONV_DATA(EADC, 1)>>2;
+    while (g_u32AdcIntFlag_TP == 0) {
+    };
+    x_adc_in = EADC_GET_CONV_DATA(EADC, 1) >> 2;
 
     /* Apply calibration transformation */
-    X_pos = (x_adc_in - 170)/2.8;	// range of x_adc_in is [0:842]
+    X_pos = (x_adc_in - 170) / 2.8; // range of x_adc_in is [0:842]
 
-    if(X_pos >= (LCD_W - 1)) X_pos = LCD_W - 1;
+    if (X_pos >= (LCD_W - 1)) X_pos = LCD_W - 1;
 
     printf("Position X: %d\n", X_pos);
     return X_pos;
-
 }
 
 /**
@@ -495,17 +473,16 @@ uint16_t Get_TP_X(void)
  *          and applies calibration transform to convert raw ADC to screen coordinates.
  * @note    Uses ADC channel 9 (PB9) for X+ measurement with Y-axis drive
  */
-uint16_t Get_TP_Y(void)
-{
-    uint16_t    y_adc_in;
-    uint16_t    Y_pos;
+uint16_t Get_TP_Y(void) {
+    uint16_t y_adc_in;
+    uint16_t Y_pos;
 
     /* Configure GPIO for Y-axis measurement */
     PB8 = 1;
     PH5 = 0;
-    GPIO_SetMode(PB, BIT8, GPIO_MODE_OUTPUT);   // YU
-    GPIO_SetMode(PH, BIT5, GPIO_MODE_OUTPUT);   // YD
-    GPIO_SetMode(PH, BIT4, GPIO_MODE_INPUT);    // XL
+    GPIO_SetMode(PB, BIT8, GPIO_MODE_OUTPUT); // YU
+    GPIO_SetMode(PH, BIT5, GPIO_MODE_OUTPUT); // YD
+    GPIO_SetMode(PH, BIT4, GPIO_MODE_INPUT); // XL
 
     /* Configure ADC input pin (PB9 - X+) */
     SYS->GPB_MFPH &= ~(SYS_GPB_MFPH_PB8MFP_Msk | SYS_GPB_MFPH_PB9MFP_Msk);
@@ -521,8 +498,8 @@ uint16_t Get_TP_Y(void)
     EADC_CLR_INT_FLAG(EADC, EADC_STATUS2_ADIF1_Msk);
 
     /* Enable the sample module 2 interrupt. */
-    EADC_ENABLE_INT(EADC, BIT2);    //Enable sample module A/D ADINT1 interrupt.
-    EADC_ENABLE_SAMPLE_MODULE_INT(EADC, 1, BIT2);    //Enable sample module 2 interrupt.
+    EADC_ENABLE_INT(EADC, BIT2); //Enable sample module A/D ADINT1 interrupt.
+    EADC_ENABLE_SAMPLE_MODULE_INT(EADC, 1, BIT2); //Enable sample module 2 interrupt.
     NVIC_EnableIRQ(EADC02_IRQn);
 
     /* Reset the ADC interrupt indicator and trigger sample module 2 to start A/D conversion */
@@ -530,18 +507,18 @@ uint16_t Get_TP_Y(void)
     EADC_START_CONV(EADC, BIT2);
 
     /* Wait ADC interrupt (g_u32AdcIntFlag_TP will be set at IRQ_Handler function) */
-    while(g_u32AdcIntFlag_TP == 0) {};
-    y_adc_in = EADC_GET_CONV_DATA(EADC, 2)>>2;
+    while (g_u32AdcIntFlag_TP == 0) {
+    };
+    y_adc_in = EADC_GET_CONV_DATA(EADC, 2) >> 2;
 
     /* Apply calibration transformation */
-	Y_pos = (y_adc_in - 150)/2.34; // range of y_adc_in is [0:898.8]
+    Y_pos = (y_adc_in - 150) / 2.34; // range of y_adc_in is [0:898.8]
 
     /* Clamp to valid screen bounds */
-    if(Y_pos >= (LCD_H - 1)) Y_pos = LCD_H - 1;
+    if (Y_pos >= (LCD_H - 1)) Y_pos = LCD_H - 1;
 
     printf("Position Y : %d \n", Y_pos);
     return Y_pos;
-
 }
 
 /*===========================================================================*/
@@ -554,13 +531,10 @@ uint16_t Get_TP_Y(void)
  *          Clears interrupt flags and signals completion to application layer.
  * @note    This ISR is referenced in startup_M480.s vector table
  */
-void EADC01_IRQHandler(void)
-{
+void EADC01_IRQHandler(void) {
     /* Clear ADC interrupt status */
     EADC_CLR_INT_FLAG(EADC, EADC_STATUS2_ADIF1_Msk);
 
     /* Signal conversion completion */
     g_u32AdcIntFlag_TP = 1;
-
 }
-

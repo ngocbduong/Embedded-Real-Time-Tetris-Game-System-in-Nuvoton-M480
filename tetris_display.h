@@ -1,4 +1,4 @@
-/**************************************************************************//**
+/**************************************************************************/ /**
  * @file     tetris_display.h
  * @brief    Tetris Game Display Rendering Engine - Header Definitions
  * @version  1.0.0
@@ -163,9 +163,14 @@
  */
 
 void tetris_display_picture(uint16_t x, uint16_t y, uint16_t width, uint16_t height, const uint16_t *img);
+
 void tetris_display_filled_square(uint16_t x, uint16_t y, uint16_t fillColor, uint16_t borderColor);
-void tetris_display_square_border(uint16_t x, uint16_t y, uint16_t rows, uint16_t cols, uint16_t fillColor, uint16_t borderColor);
+
+void tetris_display_square_border(uint16_t x, uint16_t y, uint16_t rows, uint16_t cols, uint16_t fillColor,
+                                  uint16_t borderColor);
+
 void tetris_display_square_row(uint16_t x, uint16_t y, uint16_t cols, uint16_t fillColor, uint16_t borderColor);
+
 void tetris_display_square_column(uint16_t x, uint16_t y, uint16_t rows, uint16_t fillColor, uint16_t borderColor);
 
 /*==============================================================================
@@ -187,11 +192,17 @@ void tetris_display_square_column(uint16_t x, uint16_t y, uint16_t rows, uint16_
  */
 
 void tetris_display_i_shape(uint16_t x, uint16_t y, uint16_t borderColor);
+
 void tetris_display_j_shape(uint16_t x, uint16_t y, uint16_t borderColor);
+
 void tetris_display_l_shape(uint16_t x, uint16_t y, uint16_t borderColor);
+
 void tetris_display_o_shape(uint16_t x, uint16_t y, uint16_t borderColor);
+
 void tetris_display_s_shape(uint16_t x, uint16_t y, uint16_t borderColor);
+
 void tetris_display_t_shape(uint16_t x, uint16_t y, uint16_t borderColor);
+
 void tetris_display_z_shape(uint16_t x, uint16_t y, uint16_t borderColor);
 
 /*==============================================================================
@@ -212,9 +223,13 @@ void tetris_display_z_shape(uint16_t x, uint16_t y, uint16_t borderColor);
  * @note Should be called once during game initialization
  */
 void tetris_display_border(void);
+
 void tetris_display_sidebar_ui(void);
+
 void tetris_display_time(uint8_t min, uint8_t sec);
+
 void tetris_display_score_level(uint32_t score, uint8_t level);
+
 void tetris_display_game_status(uint8_t is_playing); // Dynamic PLAY/PAUSE display
 
 #endif /* TETRIS_DISPLAY_H */

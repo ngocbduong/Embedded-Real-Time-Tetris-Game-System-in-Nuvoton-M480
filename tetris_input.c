@@ -1,4 +1,4 @@
-/**************************************************************************//**
+/**************************************************************************/ /**
  * @file     tetris_input.c
  * @brief    Tetris Game Input Management System Implementation
  * @version  2.0.0
@@ -60,10 +60,10 @@ extern volatile uint8_t switch3Pressed;
  *============================================================================*/
 
 // External joystick flags from main.c (interrupts)
-extern volatile uint8_t rightPressed;  // PG.4 interrupt
-extern volatile uint8_t upPressed;     // PG.2 interrupt
-extern volatile uint8_t leftPressed;   // PC.9 interrupt
-extern volatile uint8_t downPressed;   // PC.10 interrupt
+extern volatile uint8_t rightPressed; // PG.4 interrupt
+extern volatile uint8_t upPressed; // PG.2 interrupt
+extern volatile uint8_t leftPressed; // PC.9 interrupt
+extern volatile uint8_t downPressed; // PC.10 interrupt
 
 /*==============================================================================
  * INPUT SYSTEM INITIALIZATION
@@ -73,7 +73,7 @@ extern volatile uint8_t downPressed;   // PC.10 interrupt
  *       input processing enhancements or validation routines.
  *============================================================================*/
 
-/**************************************************************************//**
+/**************************************************************************/ /**
  * @brief    Initialize Tetris input management system
  * @details  Performs input system initialization and validation. Currently
  *           minimal as all hardware configuration is handled by main.c
@@ -94,8 +94,7 @@ extern volatile uint8_t downPressed;   // PC.10 interrupt
  *       system initialization. No additional hardware setup required.
  ******************************************************************************/
 
-void tetris_input_init(void)
-{
+void tetris_input_init(void) {
     /*
        * Hardware Configuration Status:
        * - All joystick pins configured as interrupts in main.c
@@ -104,11 +103,10 @@ void tetris_input_init(void)
        * - Interrupt service routines installed and active
        */
 
-      // Future enhancement placeholder:
-      // - Input validation routines
-      // - Calibration data loading
-      // - Alternative input device support
-
+    // Future enhancement placeholder:
+    // - Input validation routines
+    // - Calibration data loading
+    // - Alternative input device support
 }
 
 /*==============================================================================
@@ -120,7 +118,7 @@ void tetris_input_init(void)
  *       handling in real-time gaming scenarios.
  *============================================================================*/
 
-/**************************************************************************//**
+/**************************************************************************/ /**
  * @brief    Process UP joystick input with atomic flag clearing
  * @details  Atomically tests and clears the UP direction interrupt flag.
  *           Implements test-and-clear semantics to ensure each physical
@@ -143,8 +141,7 @@ void tetris_input_init(void)
  * - Highest priority input for responsive gameplay
  * - Single-press semantics (no auto-repeat)
  ******************************************************************************/
-uint8_t tetris_input_is_pressed_up(void)
-{
+uint8_t tetris_input_is_pressed_up(void) {
     if (upPressed) {
         upPressed = 0; // Clear the flag
         return 1;
@@ -152,7 +149,7 @@ uint8_t tetris_input_is_pressed_up(void)
     return 0;
 }
 
-/**************************************************************************//**
+/**************************************************************************/ /**
  * @brief    Process DOWN joystick input with atomic flag clearing
  * @details  Atomically tests and clears the DOWN direction interrupt flag.
  *           Used for soft drop functionality where each press accelerates
@@ -170,8 +167,7 @@ uint8_t tetris_input_is_pressed_up(void)
  * - Immediate response to player input
  * - Deterministic timing for competitive play
  ******************************************************************************/
-uint8_t tetris_input_is_pressed_down(void)
-{
+uint8_t tetris_input_is_pressed_down(void) {
     if (downPressed) {
         downPressed = 0; // Clear the flag
         return 1;
@@ -179,7 +175,7 @@ uint8_t tetris_input_is_pressed_down(void)
     return 0;
 }
 
-/**************************************************************************//**
+/**************************************************************************/ /**
  * @brief    Process LEFT joystick input with atomic flag clearing
  * @details  Atomically tests and clears the LEFT direction interrupt flag.
  *           Handles horizontal tetromino movement with collision detection
@@ -192,8 +188,7 @@ uint8_t tetris_input_is_pressed_down(void)
  * - Subject to collision detection validation
  * - Immediate visual feedback for responsive control
  ******************************************************************************/
-uint8_t tetris_input_is_pressed_left(void)
-{
+uint8_t tetris_input_is_pressed_left(void) {
     if (leftPressed) {
         leftPressed = 0; // Clear the flag
         return 1;
@@ -201,7 +196,7 @@ uint8_t tetris_input_is_pressed_left(void)
     return 0;
 }
 
-/**************************************************************************//**
+/**************************************************************************/ /**
  * @brief    Process RIGHT joystick input with atomic flag clearing
  * @details  Atomically tests and clears the RIGHT direction interrupt flag.
  *           Handles horizontal tetromino movement with collision detection
@@ -214,8 +209,7 @@ uint8_t tetris_input_is_pressed_left(void)
  * - Subject to collision detection validation
  * - Immediate visual feedback for responsive control
  ******************************************************************************/
-uint8_t tetris_input_is_pressed_right(void)
-{
+uint8_t tetris_input_is_pressed_right(void) {
     if (rightPressed) {
         rightPressed = 0; // Clear the flag
         return 1;
@@ -223,7 +217,7 @@ uint8_t tetris_input_is_pressed_right(void)
     return 0;
 }
 
-/**************************************************************************//**
+/**************************************************************************/ /**
  * @brief    Process SW1 button input with atomic flag clearing
  * @details  Atomically tests and clears the SW1 button interrupt flag.
  *           Primary selection button for menu navigation and game state
@@ -237,8 +231,7 @@ uint8_t tetris_input_is_pressed_right(void)
  * - Game state transition trigger
  * - Highest priority input processing
  ******************************************************************************/
-uint8_t tetris_input_is_sw1_pressed(void)
-{
+uint8_t tetris_input_is_sw1_pressed(void) {
     if (switchPressed) {
         switchPressed = 0; // Clear the flag
         return 1;
@@ -246,7 +239,7 @@ uint8_t tetris_input_is_sw1_pressed(void)
     return 0;
 }
 
-/**************************************************************************//**
+/**************************************************************************/ /**
  * @brief    Process SW3 button input with atomic flag clearing
  * @details  Atomically tests and clears the SW3 button interrupt flag.
  *           Reserved for future functionality expansion or alternative
@@ -260,8 +253,7 @@ uint8_t tetris_input_is_sw1_pressed(void)
  * - Alternative menu navigation
  * - Enhanced game mode activation
  ******************************************************************************/
-uint8_t tetris_input_is_sw3_pressed(void)
-{
+uint8_t tetris_input_is_sw3_pressed(void) {
     if (switch3Pressed) {
         switch3Pressed = 0; // Clear the flag
         return 1;
@@ -277,7 +269,7 @@ uint8_t tetris_input_is_sw3_pressed(void)
  *       with priority-based processing and comprehensive action mapping.
  *============================================================================*/
 
-/**************************************************************************//**
+/**************************************************************************/ /**
  * @brief    Process all inputs and return highest priority game action
  * @details  Scans all available input sources and returns the highest priority
  *           game action based on current input state. Implements priority-based
@@ -311,51 +303,50 @@ uint8_t tetris_input_is_sw3_pressed(void)
  * - Interrupt-driven input eliminates polling delay
  ******************************************************************************/
 
-Input_Action tetris_input_get_action(void)
-{
+Input_Action tetris_input_get_action(void) {
     // Priority 1: SW1 button (menu navigation and selection)
     // Highest priority ensures reliable menu system operation
     if (tetris_input_is_sw1_pressed()) {
         return INPUT_SELECT;
     }
-    
+
     // Read current button states
     uint8_t up_pressed = tetris_input_is_pressed_up();
     uint8_t down_pressed = tetris_input_is_pressed_down();
     uint8_t left_pressed = tetris_input_is_pressed_left();
     uint8_t right_pressed = tetris_input_is_pressed_right();
-    
+
     // Check for button presses (priority order) - all now interrupt-based
-    
+
     // Priority 2: UP joystick (rotation action)
     // Time-critical operation requires immediate processing for responsive gameplay
     if (up_pressed) {
         return INPUT_ROTATE;
     }
-    
+
     // Priority 3: LEFT movement
     // Horizontal movement processed before vertical for intuitive control
     if (left_pressed) {
         return INPUT_LEFT;
     }
-    
+
     // Priority 4: RIGHT movement
     // Complementary horizontal movement with same priority level as LEFT
     if (right_pressed) {
         return INPUT_RIGHT;
     }
-    
+
     // Priority 5: DOWN joystick (soft drop)
     // Lowest priority as it's a speed enhancement rather than critical control
     if (down_pressed) {
         return INPUT_DOWN;
     }
-    
+
     // No valid input detected
     return INPUT_NONE;
 }
 
-/**************************************************************************//**
+/**************************************************************************/ /**
  * @brief    Enhanced input processing with continuous mode support (Legacy)
  * @details  Extended input processing function that previously supported
  *           continuous input modes for auto-repeat functionality. Now
@@ -383,8 +374,7 @@ Input_Action tetris_input_get_action(void)
  *            interrupt-driven single-press processing for improved
  *            reliability and deterministic behavior.
  ******************************************************************************/
-Input_Action tetris_input_get_action_with_mode(uint8_t continuous_mode_enabled)
-{
+Input_Action tetris_input_get_action_with_mode(uint8_t continuous_mode_enabled) {
     // Continuous mode is no longer supported with interrupt-based input
     // Parameter kept for compatibility, but always uses single-press mode
     return tetris_input_get_action();

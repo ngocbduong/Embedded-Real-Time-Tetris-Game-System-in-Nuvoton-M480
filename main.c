@@ -1,4 +1,4 @@
-/**************************************************************************//**
+/**************************************************************************/ /**
  * @file     main.c
  * @brief    M480 EBI-Based Tetris Game Implementation with LCD Display
  * @version  1.0.0
@@ -46,7 +46,6 @@
  * @{
  */
 #define DEBOUNCE_DELAY_MS 250   //Debounce delay time (REDUCED for better sensitivity)
-
 
 
 /** @} */
@@ -113,37 +112,37 @@ void Debug_Pin_Setup(void) {
     SYS_UnlockReg();
 
     // Enable GPIO H and GPIO B clocks
-    CLK->AHBCLK |= (1 << 7);  // Enable GPIOH clock
-    CLK->AHBCLK |= (1 << 6);  // Enable GPIOG clock
-    CLK->AHBCLK |= (1 << 1);  // Enable GPIOB clock
-    CLK->AHBCLK |= (1 << 3);  // Enable GPIOD clock //PD.10
+    CLK->AHBCLK |= (1 << 7); // Enable GPIOH clock
+    CLK->AHBCLK |= (1 << 6); // Enable GPIOG clock
+    CLK->AHBCLK |= (1 << 1); // Enable GPIOB clock
+    CLK->AHBCLK |= (1 << 3); // Enable GPIOD clock //PD.10
 
     // Set PH.0 as output mode (Red LED)
-    PH->MODE &= ~(0x3 << 0);   // Clear mode bits for PH.0
-    PH->MODE |= (0x1 << 0);    // Set as push-pull output mode
+    PH->MODE &= ~(0x3 << 0); // Clear mode bits for PH.0
+    PH->MODE |= (0x1 << 0); // Set as push-pull output mode
 
     // Set PB.2 as output mode (Debug pin)
-    PB->MODE &= ~(0x3 << 4);   // Clear mode bits for PB.2 (bits [5:4])
-    PB->MODE |= (0x1 << 4);    // Set as push-pull output mode
+    PB->MODE &= ~(0x3 << 4); // Clear mode bits for PB.2 (bits [5:4])
+    PB->MODE |= (0x1 << 4); // Set as push-pull output mode
 
     // PD.10
     PD->MODE &= ~(0x3 << 20); // Clear mode bits for PD.10 (bits [21:20])
-    PD->MODE |= (0x1 << 20);  // Set as push-pull output mode
+    PD->MODE |= (0x1 << 20); // Set as push-pull output mode
 
     //PG.0
-    PG->MODE &= ~(0x3 << 0);  // Clear mode bits for PG.0 (bits [1:0])
-    PG->MODE |= (0x1 << 0);   // Set as push-pull output mode
+    PG->MODE &= ~(0x3 << 0); // Clear mode bits for PG.0 (bits [1:0])
+    PG->MODE |= (0x1 << 0); // Set as push-pull output mode
 
     //PG.1
-    PG->MODE &= ~(0x3 << 2);      // Clear mode bits for PG.1 (bits [3:2])
-    PG->MODE |= (0x1 << 2);       // Set as push-pull output mode
+    PG->MODE &= ~(0x3 << 2); // Clear mode bits for PG.1 (bits [3:2])
+    PG->MODE |= (0x1 << 2); // Set as push-pull output mode
 
     // Initialize both pins to low
-    PH->DOUT &= ~(1 << 0);     // PH.0 low
-    PB->DOUT &= ~(1 << 2);     // PB.2 low
-    PD->DOUT &= ~(1 << 10);   // Initialize to low
-    PG->DOUT &= ~(1 << 0);    // Initialize to low
-    PG->DOUT &= ~(1 << 1);    // Initialize PG.1 to low
+    PH->DOUT &= ~(1 << 0); // PH.0 low
+    PB->DOUT &= ~(1 << 2); // PB.2 low
+    PD->DOUT &= ~(1 << 10); // Initialize to low
+    PG->DOUT &= ~(1 << 0); // Initialize to low
+    PG->DOUT &= ~(1 << 1); // Initialize PG.1 to low
 
 
     SYS_LockReg();
@@ -174,80 +173,79 @@ void Debug_Pin_Setup(void) {
  *          critical system timing. Modification requires careful
  *          consideration of timing constraints.
  */
-void SYS_Init(void)
-{
+void SYS_Init(void) {
     /* Unlock protected registers */
     SYS_UnlockReg();
 
     //Enable and wait HXT stable
     CLK->PWRCTL |= HXTEN; // Enable HXT
-    while(!(CLK->STATUS & HXTSTB));
+    while (!(CLK->STATUS & HXTSTB));
 
     //Switch HCLK clock source to HXT (safe practice)
     CLK->CLKSEL0 &= ~(0b111 << 0);
-	CLK->CLKSEL0 |= (0b000 << 0);
+    CLK->CLKSEL0 |= (0b000 << 0);
 
     //Set core clock as PLL_CLOCK from PLL
-    CLK->PLLCTL &=(~(0xFFFF << 0));      // Clear PLLCTL[15:0]
-	CLK->PLLCTL &= (~(1 << 19)); 				// PLL Source is HXT
-	CLK->PLLCTL &= (~(1 << 16));				// PLL is in normal mode
-		
+    CLK->PLLCTL &= (~(0xFFFF << 0)); // Clear PLLCTL[15:0]
+    CLK->PLLCTL &= (~(1 << 19)); // PLL Source is HXT
+    CLK->PLLCTL &= (~(1 << 16)); // PLL is in normal mode
+
     /* PLL Frequency Calculation:
      * FIN = 12MHz, FOUT = 192MHz
      * Formula: FOUT = FIN × (FBDIV+2) / ((INDIV+1) × 2^OUTDIV)
      * 192 = 12 × 32 / (2 × 2) → FBDIV=30, INDIV=1, OUTDIV=1 */
-	CLK->PLLCTL |= (1 << 9); 	  // INDIV
-	CLK->PLLCTL |= (30 << 0);    // FBDIV
-	CLK->PLLCTL |= (0b11 << 14); // OUTDIV
-	CLK->PLLCTL &= ~(1 << 18);   // PLL clock enable
+    CLK->PLLCTL |= (1 << 9); // INDIV
+    CLK->PLLCTL |= (30 << 0); // FBDIV
+    CLK->PLLCTL |= (0b11 << 14); // OUTDIV
+    CLK->PLLCTL &= ~(1 << 18); // PLL clock enable
     while (!(CLK->STATUS & PLLSTB)); // Wait for PLL to stabilize
 
     /*=== System Clock Tree Configuration ===*/
     // Set HCLK to PLLFOUT
-	CLK->CLKSEL0 &= (~(0x07 << 0)); // Clear current settings for 
-    CLK->CLKSEL0 |= 0x02; 					// Set a new value
+    CLK->CLKSEL0 &= (~(0x07 << 0)); // Clear current settings for
+    CLK->CLKSEL0 |= 0x02; // Set a new value
 
     // Set HCLK Divider to 0
-	CLK->CLKDIV0 &= (~(0x0F<<0)); // Clear current settings for HCLKDIV
-	CLK->CLKDIV0 |= (0x00 << 0);			// Set new value
+    CLK->CLKDIV0 &= (~(0x0F << 0)); // Clear current settings for HCLKDIV
+    CLK->CLKDIV0 |= (0x00 << 0); // Set new value
 
     /* Set peripheral clocks to HCLK/2 = 96MHz */
     // Set both PCLK0 and PCLK1 as HCLK/2
     CLK->PCLKDIV &= ~((0x07 << 0) | (0x07 << 4));
-	CLK->PCLKDIV |= ((0x1 << 0) | (0x1 << 4));
+    CLK->PCLKDIV |= ((0x1 << 0) | (0x1 << 4));
 
     //UART 0 clock setting: Set UART0 clock source to HXT
-	CLK->CLKSEL1 &= ~(0b11 << 24); 		// Clear bits 25:24 
-	CLK->CLKSEL1 |= (0b00 << 24);       // Set to HXT
-	CLK->CLKDIV0 &= ~(0xF << 8);		// Clock divider is 1
-	CLK->APBCLK0 |= (1 << 16); 			// Enable UART0 clock
+    CLK->CLKSEL1 &= ~(0b11 << 24); // Clear bits 25:24
+    CLK->CLKSEL1 |= (0b00 << 24); // Set to HXT
+    CLK->CLKDIV0 &= ~(0xF << 8); // Clock divider is 1
+    CLK->APBCLK0 |= (1 << 16); // Enable UART0 clock
 
-    // TM1 clock selection 
-	CLK->CLKSEL1 &= ~ (0b111 << 12); // clear setting
-	CLK->CLKSEL1 |= (0b000 << 12); 	// Clock source from HXT
-	CLK->APBCLK0 |= (1 << 3); 		// Clock enable for Timer 1
-		
-	// TM0 clock selection 
-	CLK->CLKSEL1 &= ~ (0b111 << 8); // clear setting
-	CLK->CLKSEL1 |= (0b000 << 8); 	// Clock source from HXT
-	CLK->APBCLK0 |= (1 << 2); 		// Clock enable for Timer 0
-		
-	// TM2 clock selection
-	CLK->CLKSEL1 &= ~ (0b111 << 16); // clear setting
-	CLK->CLKSEL1 |= (0b000 << 16);  // Clock source from HXT
-	CLK->APBCLK0 |= (1 << 4);       // Clock enable for Timer 2
+    // TM1 clock selection
+    CLK->CLKSEL1 &= ~(0b111 << 12); // clear setting
+    CLK->CLKSEL1 |= (0b000 << 12); // Clock source from HXT
+    CLK->APBCLK0 |= (1 << 3); // Clock enable for Timer 1
 
-	// EBI Controller Clock Enable Bit
-	CLK->AHBCLK |= (1 << 3);  
+    // TM0 clock selection
+    CLK->CLKSEL1 &= ~(0b111 << 8); // clear setting
+    CLK->CLKSEL1 |= (0b000 << 8); // Clock source from HXT
+    CLK->APBCLK0 |= (1 << 2); // Clock enable for Timer 0
+
+    // TM2 clock selection
+    CLK->CLKSEL1 &= ~(0b111 << 16); // clear setting
+    CLK->CLKSEL1 |= (0b000 << 16); // Clock source from HXT
+    CLK->APBCLK0 |= (1 << 4); // Clock enable for Timer 2
+
+    // EBI Controller Clock Enable Bit
+    CLK->AHBCLK |= (1 << 3);
 
     /*=== Multi-Function Pin Configuration ===*/
 
     /*--- EBI (LCD Module) Pin Assignments ---*/
     /* EBI Address/Data pins AD0-AD5 on PG.9-PG.14 */
-    SYS->GPG_MFPH &= ~(SYS_GPG_MFPH_PG9MFP_Msk  | SYS_GPG_MFPH_PG10MFP_Msk |
+    SYS->GPG_MFPH &= ~(SYS_GPG_MFPH_PG9MFP_Msk | SYS_GPG_MFPH_PG10MFP_Msk |
                        SYS_GPG_MFPH_PG11MFP_Msk | SYS_GPG_MFPH_PG12MFP_Msk |
                        SYS_GPG_MFPH_PG13MFP_Msk | SYS_GPG_MFPH_PG14MFP_Msk);
-    SYS->GPG_MFPH |= (SYS_GPG_MFPH_PG9MFP_EBI_AD0  | SYS_GPG_MFPH_PG10MFP_EBI_AD1 |
+    SYS->GPG_MFPH |= (SYS_GPG_MFPH_PG9MFP_EBI_AD0 | SYS_GPG_MFPH_PG10MFP_EBI_AD1 |
                       SYS_GPG_MFPH_PG11MFP_EBI_AD2 | SYS_GPG_MFPH_PG12MFP_EBI_AD3 |
                       SYS_GPG_MFPH_PG13MFP_EBI_AD4 | SYS_GPG_MFPH_PG14MFP_EBI_AD5);
 
@@ -264,9 +262,9 @@ void SYS_Init(void)
     SYS->GPE_MFPL |= (SYS_GPE_MFPL_PE1MFP_EBI_AD10 | SYS_GPE_MFPL_PE0MFP_EBI_AD11);
 
     /* EBI Address/Data pins AD12-AD15 on PH.8-PH.11 */
-    SYS->GPH_MFPH &= ~(SYS_GPH_MFPH_PH8MFP_Msk  | SYS_GPH_MFPH_PH9MFP_Msk |
+    SYS->GPH_MFPH &= ~(SYS_GPH_MFPH_PH8MFP_Msk | SYS_GPH_MFPH_PH9MFP_Msk |
                        SYS_GPH_MFPH_PH10MFP_Msk | SYS_GPH_MFPH_PH11MFP_Msk);
-    SYS->GPH_MFPH |= (SYS_GPH_MFPH_PH8MFP_EBI_AD12  | SYS_GPH_MFPH_PH9MFP_EBI_AD13 |
+    SYS->GPH_MFPH |= (SYS_GPH_MFPH_PH8MFP_EBI_AD12 | SYS_GPH_MFPH_PH9MFP_EBI_AD13 |
                       SYS_GPH_MFPH_PH10MFP_EBI_AD14 | SYS_GPH_MFPH_PH11MFP_EBI_AD15);
 
     /* Configure PH.3 as Output mode for LCD_RS (use GPIO PH.3 to control LCD_RS) */
@@ -291,7 +289,7 @@ void SYS_Init(void)
     /* Set PD.2 and PD.3 multi-function pins for UART0 RXD, TXD */
     SYS->GPD_MFPL &= ~(SYS_GPD_MFPL_PD2MFP_Msk | SYS_GPD_MFPL_PD3MFP_Msk);
     SYS->GPD_MFPL |= (SYS_GPD_MFPL_PD2MFP_UART0_RXD | SYS_GPD_MFPL_PD3MFP_UART0_TXD);
-    
+
     SYS_LockReg();
 }
 
@@ -303,8 +301,7 @@ void SYS_Init(void)
  *
  * @deprecated Use Joystick_Interrupt_Setup() for new implementations
  */
-void Joystick_Init(void)
-{
+void Joystick_Init(void) {
     // Function body intentionally empty - configuration moved to interrupt setup
     // Maintained for backward compatibility with existing code modules
 }
@@ -330,34 +327,33 @@ void Joystick_Init(void)
  *
  * @note Pin assignment uses PB.12 (RX) and PB.13 (TX) with MFP6 selection
  */
-void UART0_Config(void)
-{
+void UART0_Config(void) {
     SYS_UnlockReg();
     // Pin configuration
     // PB.12 (RX) --> Input ; PB.13 (TX) --> output
-    PB->MODE &= ~(0b11 << 24);           // PB.12 as input
-    PB->MODE &= ~(0b11 << 26);           // clear setting PB.13
-    PB->MODE |=  (0b01 << 26);           // PB.13 as output push-pull mode
+    PB->MODE &= ~(0b11 << 24); // PB.12 as input
+    PB->MODE &= ~(0b11 << 26); // clear setting PB.13
+    PB->MODE |= (0b01 << 26); // PB.13 as output push-pull mode
 
     // Set GPB Multi-function pins for UART0 RXD and TXD
-    SYS->GPB_MFPH &= ~((0xF << 16) | (0xF << 20));   // Clear current settings PB.12 -> [19:16]; PB.13 [23:20]
-    SYS->GPB_MFPH |=  ((6 << 16) | (6 << 20));       // UART0 - MFP6
+    SYS->GPB_MFPH &= ~((0xF << 16) | (0xF << 20)); // Clear current settings PB.12 -> [19:16]; PB.13 [23:20]
+    SYS->GPB_MFPH |= ((6 << 16) | (6 << 20)); // UART0 - MFP6
 
     /* Init UART to 115200-8n1 for print message */
     // UART 0 operation configuration
-    UART0->LINE |=  (0b11 << 0);        // 8 data bit
-    UART0->LINE &= ~(1 << 2);           // One stop bit
-    UART0->LINE &= ~(1 << 3);           // No parity bit
+    UART0->LINE |= (0b11 << 0); // 8 data bit
+    UART0->LINE &= ~(1 << 2); // One stop bit
+    UART0->LINE &= ~(1 << 3); // No parity bit
 
-    UART0->FIFO |=  ((1 << 1)           // Clear RX FIFO
-                   | (1 << 2));         // Clear TX FIFO
-    UART0->FIFO &= ~(0xF << 16);        // FIFO Trigger level is 1 byte
+    UART0->FIFO |= ((1 << 1) // Clear RX FIFO
+                    | (1 << 2)); // Clear TX FIFO
+    UART0->FIFO &= ~(0xF << 16); // FIFO Trigger level is 1 byte
 
     // Baud rate config: Mode 1 - 115200 bps - Page 1191 - TRM
     UART0->BAUD &= ~((0b11 << 28) | (0xF << 24) | (0xFFFF << 0)); // clear the current bits
-    UART0->BAUD |=  ((0b10 << 28)      // set to mode 1
-                   | (12 << 24)        // set the extra divider EDIVM1 = 12
-                   | 6);               // BRD = 6
+    UART0->BAUD |= ((0b10 << 28) // set to mode 1
+                    | (12 << 24) // set the extra divider EDIVM1 = 12
+                    | 6); // BRD = 6
 
     /* Calucation backward the Baud rate to check
     Baud Rate = UART_CLK / [ (EDIVM1 + 1) × (BRD + 2) ]
@@ -386,23 +382,22 @@ void UART0_Config(void)
  *
  * @note Bank 0 is dedicated to LCD module communication
  */
-void EBI_Config(void)
-{
+void EBI_Config(void) {
     SYS_UnlockReg();
     /* Initialize EBI bank0 to access external LCD Module */
     // Configure EBI_CTL0 for bank 0
     EBI->CTL0 &= ~((1 << 0) | (1 << 1) | (1 << 2) | (1 << 3) | (1 << 4) | (0b111 << 8)); // clear the current bit
 
-    EBI->CTL0 |= ((1 << 0)      // Enable EBI
-               | (1 << 1)       // 16-bit data bus
-               | (0 << 2)       // CS active low
-               | (0 << 3)       // Address/Data not separated
-               | (1 << 4))      // Continuous access
-               | (0b001 << 8); 
+    EBI->CTL0 |= ((1 << 0) // Enable EBI
+                  | (1 << 1) // 16-bit data bus
+                  | (0 << 2) // CS active low
+                  | (0 << 3) // Address/Data not separated
+                  | (1 << 4)) // Continuous access
+            | (0b001 << 8);
 
     EBI->TCTL0 &= ~((1 << 22) | (1 << 23)); // clear the current bit
-    EBI->TCTL0 |=  (1 << 22)    // Data Access Hold Time (tAHD) during EBI reading Disabled
-                | (1 << 23);    // Data Access Hold Time (tAHD) during EBI writing Disabled
+    EBI->TCTL0 |= (1 << 22) // Data Access Hold Time (tAHD) during EBI reading Disabled
+            | (1 << 23); // Data Access Hold Time (tAHD) during EBI writing Disabled
     SYS_LockReg();
 }
 
@@ -417,13 +412,12 @@ void EBI_Config(void)
  *
  * @note LEDs are initialized to ON state (logic high) for visual confirmation
  */
-void GPIO_Config(void)
-{
+void GPIO_Config(void) {
     SYS_UnlockReg();
     /* Set PH7/PH6 as output mode for LED1/LED2 */
     // Configure PH.7 and PH.6 as output (each pin uses 2 bits in PH->MODE)
-    PH->MODE &= ~((0x3 << 14) | (0x3 << 12));   // Clear mode bits for PH.7 and PH.6
-    PH->MODE |=  ((0x1 << 14) | (0x1 << 12));   // Set to push-pull output mode
+    PH->MODE &= ~((0x3 << 14) | (0x3 << 12)); // Clear mode bits for PH.7 and PH.6
+    PH->MODE |= ((0x1 << 14) | (0x1 << 12)); // Set to push-pull output mode
 
     // Set PH.7 and PH.6 high
     PH->DOUT |= (1 << 7) | (1 << 6);
@@ -440,8 +434,7 @@ void GPIO_Config(void)
  * @deprecated ADC functionality replaced by digital input system
  * @note Kept for reference and potential future analog input features
  */
-void EADC_Config(void)
-{
+void EADC_Config(void) {
     /*
          * EADC configuration commented out - Tetris game uses digital inputs
          * Original implementation used ADC for touch position detection
@@ -479,35 +472,34 @@ void EADC_Config(void)
  * @note Timer is initialized but not started - game logic controls timing
  */
 
-void Timer0_Init(void)
-{
+void Timer0_Init(void) {
     SYS_UnlockReg();
     // Set Prescale
-    TIMER0->CTL &= ~(0xFF << 0);        // clear current setting for Prescale
-    TIMER0->CTL |=  (11 << 0);          // Prescale = (11+1) = 12
+    TIMER0->CTL &= ~(0xFF << 0); // clear current setting for Prescale
+    TIMER0->CTL |= (11 << 0); // Prescale = (11+1) = 12
 
     // Duration = 1s => Target Timer Count = 999999
     TIMER0->CMP = 999999;
 
     // Set TM0 operation mode to Periodic Mode
-    TIMER0->CTL &= ~(0b11 << 27);       // Clear current settings
-    TIMER0->CTL |=  (0b01 << 27);       // Periodic Mode
+    TIMER0->CTL &= ~(0b11 << 27); // Clear current settings
+    TIMER0->CTL |= (0b01 << 27); // Periodic Mode
 
     // The behavior selection in periodic mode is Enabled.
-    TIMER0->CTL |=  (1 << 20);
+    TIMER0->CTL |= (1 << 20);
 
     // // Enable TM0 interrupt flag TIF
     // TIMER0->CTL |=  (1 << 29);
 
     // Configure Interrupt
     // Enable TM0 interrupt flag TIF
-    TIMER0->CTL |=  (1 << 29);
+    TIMER0->CTL |= (1 << 29);
 
     // NVIC interrupt configuration
-    NVIC->ISER[1] |= (1 << 0);          // (32 - 32 = 0)
+    NVIC->ISER[1] |= (1 << 0); // (32 - 32 = 0)
 
     // Clear Timer 0 overflow flag
-    TIMER0->INTSTS = (1 << 0);          // Write 1 to clear TIF
+    TIMER0->INTSTS = (1 << 0); // Write 1 to clear TIF
 
     // TM0 Start Counting
     TIMER0->CTL |= (1 << 30);
@@ -535,20 +527,18 @@ void Timer0_Init(void)
  * @note ISR is kept minimal for real-time performance
  */
 
-void TMR0_IRQHandler(void)
-{
-	if (TIMER0->INTSTS & (1 << 0))
-	{
-		TIMER0->INTSTS = (1 << 0); // Clear Timer 0 overflow flag
+void TMR0_IRQHandler(void) {
+    if (TIMER0->INTSTS & (1 << 0)) {
+        TIMER0->INTSTS = (1 << 0); // Clear Timer 0 overflow flag
 
-//		PD->DOUT ^= (1 << 10);
-			
-		/* Set Timer0_flag = 1 */
-		Timer0_flag = 1;
+        //		PD->DOUT ^= (1 << 10);
 
-		/* Timer0_cnt + 1 */
-		Timer0_cnt = Timer0_cnt + 1;
-	}
+        /* Set Timer0_flag = 1 */
+        Timer0_flag = 1;
+
+        /* Timer0_cnt + 1 */
+        Timer0_cnt = Timer0_cnt + 1;
+    }
 }
 
 /**
@@ -575,24 +565,23 @@ void TMR0_IRQHandler(void)
   *
   * @note Timer starts immediately upon initialization for continuous operation
   */
-void Timer1_Init(void)
-{
+void Timer1_Init(void) {
     SYS_UnlockReg();
     // Set Prescale
-    TIMER1->CTL &= ~(0xFF << 0);        // clear current setting for Prescale
-    TIMER1->CTL |=  (0 << 0);           // Prescale = (0+1) = 1
+    TIMER1->CTL &= ~(0xFF << 0); // clear current setting for Prescale
+    TIMER1->CTL |= (0 << 0); // Prescale = (0+1) = 1
     /* (1/12MHz * 1200000) - 1 = 100ms */
     TIMER1->CMP = 5999999;
 
     // Set TM1 operation mode to Periodic Mode
-    TIMER1->CTL &= ~(0b11 << 27);       // Clear current settings
-    TIMER1->CTL |=  (0b01 << 27);       // Periodic Mode
+    TIMER1->CTL &= ~(0b11 << 27); // Clear current settings
+    TIMER1->CTL |= (0b01 << 27); // Periodic Mode
 
     // The behavior selection in periodic mode is Enabled.
-    TIMER1->CTL |=  (1 << 20);
+    TIMER1->CTL |= (1 << 20);
 
     // Enable TM1 interrupt flag TIF
-    TIMER1->CTL |=  (1 << 29);
+    TIMER1->CTL |= (1 << 29);
 
     /* Enable Timer1 IRQ */
     // NVIC interrupt configuration
@@ -616,16 +605,14 @@ void Timer1_Init(void)
  *
  * @note Kept minimal for deterministic timing behavior
  */
-void TMR1_IRQHandler(void)
-{
+void TMR1_IRQHandler(void) {
     // Clear Timer 1 overflow flag
     TIMER1->INTSTS = (1 << 0);
 
-//    PB->DOUT ^= (1 << 2);  // Toggle PB.2 (Debug pin)
+    //    PB->DOUT ^= (1 << 2);  // Toggle PB.2 (Debug pin)
 
     // Set flag for tetris_states to handle auto-drop
     Timer1_flag = 1;
-
 }
 
 /**
@@ -653,35 +640,34 @@ void TMR1_IRQHandler(void)
  *
  * @warning High frequency interrupt - ISR must be optimized for minimal overhead
  */
-void Timer2_Init(void)
-{
+void Timer2_Init(void) {
     SYS_UnlockReg();
     // Set Prescale
-    TIMER2->CTL &= ~(0xFF << 0);        // clear current setting for Prescale
-    TIMER2->CTL |=  (0 << 0);           // Prescale = (0+1) = 1
+    TIMER2->CTL &= ~(0xFF << 0); // clear current setting for Prescale
+    TIMER2->CTL |= (0 << 0); // Prescale = (0+1) = 1
 
     // Duration = 1ms => Target Timer Count = 11999
     TIMER2->CMP = 11999;
 
     // Set TM2 operation mode to Periodic Mode
-    TIMER2->CTL &= ~(0b11 << 27);       // Clear current settings
-    TIMER2->CTL |=  (0b01 << 27);       // Periodic Mode
+    TIMER2->CTL &= ~(0b11 << 27); // Clear current settings
+    TIMER2->CTL |= (0b01 << 27); // Periodic Mode
 
     // The behavior selection in periodic mode is Enabled.
-    TIMER2->CTL |=  (1 << 20);
+    TIMER2->CTL |= (1 << 20);
 
     // Enable TM0 interrupt flag TIF
-    TIMER2->CTL |=  (1 << 29);
+    TIMER2->CTL |= (1 << 29);
 
     // Configure Interrupt
     // Enable TM2 interrupt flag TIF
-    TIMER2->CTL |=  (1 << 29);
+    TIMER2->CTL |= (1 << 29);
 
     // NVIC interrupt configuration
-    NVIC->ISER[1] |= (1 << 2);          // (34 - 32 = 2)
+    NVIC->ISER[1] |= (1 << 2); // (34 - 32 = 2)
 
     // Clear Timer 2 overflow flag
-    TIMER2->INTSTS = (1 << 0);          // Write 1 to clear TIF
+    TIMER2->INTSTS = (1 << 0); // Write 1 to clear TIF
 
     // TM2 Start Counting
     TIMER2->CTL |= (1 << 30);
@@ -701,17 +687,14 @@ void Timer2_Init(void)
  * @warning Executes at 1kHz - must be highly optimized
  * @note Global variable 'millis' provides system uptime in milliseconds
  */
-void TMR2_IRQHandler(void)
-{
-		if (TIMER2->INTSTS & (1 << 0))
-		{
-			TIMER2->INTSTS = (1 << 0); // Clear Timer 0 overflow flag	
+void TMR2_IRQHandler(void) {
+    if (TIMER2->INTSTS & (1 << 0)) {
+        TIMER2->INTSTS = (1 << 0); // Clear Timer 0 overflow flag
 
-//			PG->DOUT ^= (1 << 0);     // Toggle PG.0
+        //			PG->DOUT ^= (1 << 0);     // Toggle PG.0
 
-			millis++;
-
-		}
+        millis++;
+    }
 }
 
 /*==============================================================================
@@ -737,18 +720,17 @@ void TMR2_IRQHandler(void)
  *
  * @note Button press sets global flag for main loop processing
  */
-void SW1_Interrupt_Setup(void)
-{
+void SW1_Interrupt_Setup(void) {
     SYS_UnlockReg();
     // Configure PA.0 (SW1) as input mode
-    PA->MODE    &= ~(0x3 << 0);         // Clear bits [1:0] for PA.0
+    PA->MODE &= ~(0x3 << 0); // Clear bits [1:0] for PA.0
 
-    PA->INTTYPE &= ~(1 << 0);           // Edge trigger interrupt for PA.0
-    PA->INTEN   |=  (1 << 0);           // Falling edge interrupt enable
-    PA->INTSRC  |=  (1 << 0);           // Clear any pending interrupt flag for PA.0
+    PA->INTTYPE &= ~(1 << 0); // Edge trigger interrupt for PA.0
+    PA->INTEN |= (1 << 0); // Falling edge interrupt enable
+    PA->INTSRC |= (1 << 0); // Clear any pending interrupt flag for PA.0
 
     // NVIC interrupt configuration
-    NVIC->ISER[0] |= (1 << 16);         // Enable NVIC for the GPIO interrupt on Port A
+    NVIC->ISER[0] |= (1 << 16); // Enable NVIC for the GPIO interrupt on Port A
     SYS_LockReg();
 }
 
@@ -771,20 +753,19 @@ void SW1_Interrupt_Setup(void)
  *
  * @note Internal pull-up ensures reliable button state detection
  */
-void SW3_Interrupt_Setup(void)
-{
+void SW3_Interrupt_Setup(void) {
     SYS_UnlockReg();
     // Configure PF.11 (SW3) as input mode with pull-up
-    PF->MODE    &= ~(0x3 << 22);        // Clear bits [23:22] for PF.11
-    PF->PUSEL   &= ~(0x3 << 22);        // Clear PUSEL11
-    PF->PUSEL   |=  (0x1 << 22);        // Set 01 = pull-up
+    PF->MODE &= ~(0x3 << 22); // Clear bits [23:22] for PF.11
+    PF->PUSEL &= ~(0x3 << 22); // Clear PUSEL11
+    PF->PUSEL |= (0x1 << 22); // Set 01 = pull-up
 
-    PF->INTTYPE &= ~(1 << 11);          // Edge trigger interrupt for PF.11
-    PF->INTEN   |=  (1 << 11);          // Falling edge interrupt enable
-    PF->INTSRC  |=  (1 << 11);          // Clear any pending interrupt flag for PF.11
+    PF->INTTYPE &= ~(1 << 11); // Edge trigger interrupt for PF.11
+    PF->INTEN |= (1 << 11); // Falling edge interrupt enable
+    PF->INTSRC |= (1 << 11); // Clear any pending interrupt flag for PF.11
 
     // NVIC interrupt configuration
-    NVIC->ISER[0] |= (1 << 21);         // Enable NVIC for the GPIO interrupt on Port F
+    NVIC->ISER[0] |= (1 << 21); // Enable NVIC for the GPIO interrupt on Port F
     SYS_LockReg();
 }
 
@@ -812,34 +793,33 @@ void SW3_Interrupt_Setup(void)
  *
  * @note Separate port handling allows for simultaneous multi-direction detection
  */
-void Joystick_Interrupt_Setup(void)
-{
+void Joystick_Interrupt_Setup(void) {
     SYS_UnlockReg();
-    
-    // Configure Port G pins: PG.2 (UP) and PG.4 (RIGHT) as input mode with pull-up
-    PG->MODE    &= ~((0x3 << 4) | (0x3 << 8));  // Clear bits for PG.2, PG.4
-    PG->PUSEL   &= ~((0x3 << 4) | (0x3 << 8));  // Clear PUSEL2, PUSEL4
-    PG->PUSEL   |=  ((0x1 << 4) | (0x1 << 8));  // Set 01 = pull-up
 
-    PG->INTTYPE &= ~((1 << 2) | (1 << 4));      // Edge trigger interrupt for PG.2, PG.4
-    PG->INTEN   |=  ((1 << 2) | (1 << 4));      // Falling edge interrupt enable
-    PG->INTSRC  |=  ((1 << 2) | (1 << 4));      // Clear any pending interrupt flags
+    // Configure Port G pins: PG.2 (UP) and PG.4 (RIGHT) as input mode with pull-up
+    PG->MODE &= ~((0x3 << 4) | (0x3 << 8)); // Clear bits for PG.2, PG.4
+    PG->PUSEL &= ~((0x3 << 4) | (0x3 << 8)); // Clear PUSEL2, PUSEL4
+    PG->PUSEL |= ((0x1 << 4) | (0x1 << 8)); // Set 01 = pull-up
+
+    PG->INTTYPE &= ~((1 << 2) | (1 << 4)); // Edge trigger interrupt for PG.2, PG.4
+    PG->INTEN |= ((1 << 2) | (1 << 4)); // Falling edge interrupt enable
+    PG->INTSRC |= ((1 << 2) | (1 << 4)); // Clear any pending interrupt flags
 
     // NVIC interrupt configuration for Port G (GPG_IRQn = 72)
-    NVIC->ISER[2] |= (1 << (72-64));    // Enable NVIC for GPIO Port G (IRQ 72 → ISER[2] bit 8)
-    
-    // Configure Port C pins: PC.9 (LEFT) and PC.10 (DOWN) as input mode with pull-up
-    PC->MODE    &= ~((0x3 << 18) | (0x3 << 20)); // Clear bits for PC.9, PC.10
-    PC->PUSEL   &= ~((0x3 << 18) | (0x3 << 20)); // Clear PUSEL9, PUSEL10
-    PC->PUSEL   |=  ((0x1 << 18) | (0x1 << 20)); // Set 01 = pull-up
+    NVIC->ISER[2] |= (1 << (72 - 64)); // Enable NVIC for GPIO Port G (IRQ 72 → ISER[2] bit 8)
 
-    PC->INTTYPE &= ~((1 << 9) | (1 << 10));      // Edge trigger interrupt for PC.9, PC.10
-    PC->INTEN   |=  ((1 << 9) | (1 << 10));      // Falling edge interrupt enable
-    PC->INTSRC  |=  ((1 << 9) | (1 << 10));      // Clear any pending interrupt flags
+    // Configure Port C pins: PC.9 (LEFT) and PC.10 (DOWN) as input mode with pull-up
+    PC->MODE &= ~((0x3 << 18) | (0x3 << 20)); // Clear bits for PC.9, PC.10
+    PC->PUSEL &= ~((0x3 << 18) | (0x3 << 20)); // Clear PUSEL9, PUSEL10
+    PC->PUSEL |= ((0x1 << 18) | (0x1 << 20)); // Set 01 = pull-up
+
+    PC->INTTYPE &= ~((1 << 9) | (1 << 10)); // Edge trigger interrupt for PC.9, PC.10
+    PC->INTEN |= ((1 << 9) | (1 << 10)); // Falling edge interrupt enable
+    PC->INTSRC |= ((1 << 9) | (1 << 10)); // Clear any pending interrupt flags
 
     // NVIC interrupt configuration for Port C (GPC_IRQn = 18)
-    NVIC->ISER[0] |= (1 << 18);         // Enable NVIC for GPIO Port C (IRQ 18 → ISER[0] bit 18)
-    
+    NVIC->ISER[0] |= (1 << 18); // Enable NVIC for GPIO Port C (IRQ 18 → ISER[0] bit 18)
+
     SYS_LockReg();
 }
 
@@ -872,7 +852,7 @@ void GPA_IRQHandler(void) {
         volatile uint32_t i;
         for (i = 0; i < 100000; i++);
         if (!(PA->PIN & (1 << 0))) {
-            PB->DOUT ^= (1 << 2);   // Toggle PB.2 (Debug pin)
+            PB->DOUT ^= (1 << 2); // Toggle PB.2 (Debug pin)
             switchPressed = 1;
         }
     }
@@ -930,11 +910,11 @@ void GPG_IRQHandler(void) {
         volatile uint32_t i;
         for (i = 0; i < 100000; i++);
         if (!(PG->PIN & (1 << 2))) {
-// PB->DOUT ^= (1 << 2); // Toggle PB.2 (Debug pin)
+            // PB->DOUT ^= (1 << 2); // Toggle PB.2 (Debug pin)
             upPressed = 1;
         }
     }
-    
+
     // Handle PG.4 (RIGHT) interrupt
     if (PG->INTSRC & (1 << 4)) {
         PG->INTSRC |= (1 << 4); // Clear interrupt flag
@@ -976,7 +956,7 @@ void GPC_IRQHandler(void) {
             leftPressed = 1;
         }
     }
-    
+
     // Handle PC.10 (DOWN) interrupt
     if (PC->INTSRC & (1 << 10)) {
         PC->INTSRC |= (1 << 10); // Clear interrupt flag
@@ -1025,9 +1005,7 @@ void GPC_IRQHandler(void) {
  * @warning Ensure all interrupt vectors are properly configured before main loop
  */
 
-int32_t main(void)
-{
-
+int32_t main(void) {
     /*=== Hardware Subsystem Initialization ===*/
     SYS_Init();
     Joystick_Init();
@@ -1048,31 +1026,30 @@ int32_t main(void)
 
     //Ensure timer 0 and 1 do not counting before game, timer 2 should always counting
     TIMER0->CTL &= ~(1 << 30);
-	TIMER1->CTL &= ~(1 << 30);
-    
+    TIMER1->CTL &= ~(1 << 30);
+
     /*=== Development Support Initialization ===*/
     Debug_Pin_Setup();
 
     /*=== Main Game Loop ===*/
-        /**
-         * @brief Infinite Game Loop
-         * @details Continuously processes game state updates, handles user input,
-         *          and maintains game timing. The loop is designed for real-time
-         *          performance with minimal latency between input and response.
-         *
-         * @par Loop Responsibilities:
-         * - Process game state machine transitions
-         * - Handle interrupt-driven input events
-         * - Update display based on game state changes
-         * - Manage timer-based game mechanics
-         *
-         * @note Loop execution time is critical for maintaining smooth gameplay
-         */
+    /**
+     * @brief Infinite Game Loop
+     * @details Continuously processes game state updates, handles user input,
+     *          and maintains game timing. The loop is designed for real-time
+     *          performance with minimal latency between input and response.
+     *
+     * @par Loop Responsibilities:
+     * - Process game state machine transitions
+     * - Handle interrupt-driven input events
+     * - Update display based on game state changes
+     * - Manage timer-based game mechanics
+     *
+     * @note Loop execution time is critical for maintaining smooth gameplay
+     */
 
-    while(1) {
+    while (1) {
         tetris_states_update();
     }
 }
 
 /*** (C) COPYRIGHT 2016 Nuvoton Technology Corp. ***/
-
