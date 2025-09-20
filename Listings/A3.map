@@ -295,7 +295,7 @@ Section Cross References
     tetris_display.o(.text.tetris_display_square_border) refers (Special) to _printf_d.o(.ARM.Collect$$_printf_percent$$00000009) for _printf_d
     tetris_display.o(.text.tetris_display_square_border) refers (Special) to _printf_u.o(.ARM.Collect$$_printf_percent$$0000000A) for _printf_u
     tetris_display.o(.text.tetris_display_square_border) refers (Special) to _printf_dec.o(.text) for _printf_int_dec
-    tetris_display.o(.text.tetris_display_square_border) refers to tetris_display.o(.text.OUTLINED_FUNCTION_2) for OUTLINED_FUNCTION_2
+    tetris_display.o(.text.tetris_display_square_border) refers to tetris_display.o(.text.OUTLINED_FUNCTION_3) for OUTLINED_FUNCTION_3
     tetris_display.o(.text.tetris_display_square_border) refers to tetris_display.o(.text.OUTLINED_FUNCTION_0) for OUTLINED_FUNCTION_0
     tetris_display.o(.ARM.exidx.text.tetris_display_square_border) refers (Special) to _printf_percent.o(.ARM.Collect$$_printf_percent$$00000000) for _printf_percent
     tetris_display.o(.ARM.exidx.text.tetris_display_square_border) refers (Special) to _printf_pad.o(.text) for _printf_pre_padding
@@ -347,7 +347,7 @@ Section Cross References
     tetris_display.o(.text.tetris_display_j_shape) refers (Special) to _printf_u.o(.ARM.Collect$$_printf_percent$$0000000A) for _printf_u
     tetris_display.o(.text.tetris_display_j_shape) refers (Special) to _printf_dec.o(.text) for _printf_int_dec
     tetris_display.o(.text.tetris_display_j_shape) refers to tetris_display.o(.text.tetris_display_filled_square) for tetris_display_filled_square
-    tetris_display.o(.text.tetris_display_j_shape) refers to tetris_display.o(.text.OUTLINED_FUNCTION_2) for OUTLINED_FUNCTION_2
+    tetris_display.o(.text.tetris_display_j_shape) refers to tetris_display.o(.text.OUTLINED_FUNCTION_3) for OUTLINED_FUNCTION_3
     tetris_display.o(.ARM.exidx.text.tetris_display_j_shape) refers (Special) to _printf_percent.o(.ARM.Collect$$_printf_percent$$00000000) for _printf_percent
     tetris_display.o(.ARM.exidx.text.tetris_display_j_shape) refers (Special) to _printf_pad.o(.text) for _printf_pre_padding
     tetris_display.o(.ARM.exidx.text.tetris_display_j_shape) refers (Special) to _printf_d.o(.ARM.Collect$$_printf_percent$$00000009) for _printf_d
@@ -423,7 +423,7 @@ Section Cross References
     tetris_display.o(.text.tetris_display_sidebar_ui) refers (Special) to _printf_d.o(.ARM.Collect$$_printf_percent$$00000009) for _printf_d
     tetris_display.o(.text.tetris_display_sidebar_ui) refers (Special) to _printf_u.o(.ARM.Collect$$_printf_percent$$0000000A) for _printf_u
     tetris_display.o(.text.tetris_display_sidebar_ui) refers (Special) to _printf_dec.o(.text) for _printf_int_dec
-    tetris_display.o(.text.tetris_display_sidebar_ui) refers to tetris_display.o(.text.OUTLINED_FUNCTION_3) for OUTLINED_FUNCTION_3
+    tetris_display.o(.text.tetris_display_sidebar_ui) refers to tetris_display.o(.text.OUTLINED_FUNCTION_2) for OUTLINED_FUNCTION_2
     tetris_display.o(.text.tetris_display_sidebar_ui) refers to ebi_lcd_module.o(.text.LCD_PutString) for LCD_PutString
     tetris_display.o(.ARM.exidx.text.tetris_display_sidebar_ui) refers (Special) to _printf_percent.o(.ARM.Collect$$_printf_percent$$00000000) for _printf_percent
     tetris_display.o(.ARM.exidx.text.tetris_display_sidebar_ui) refers (Special) to _printf_pad.o(.text) for _printf_pre_padding
@@ -518,7 +518,6 @@ Section Cross References
     tetris_display.o(.text.OUTLINED_FUNCTION_2) refers (Special) to _printf_d.o(.ARM.Collect$$_printf_percent$$00000009) for _printf_d
     tetris_display.o(.text.OUTLINED_FUNCTION_2) refers (Special) to _printf_u.o(.ARM.Collect$$_printf_percent$$0000000A) for _printf_u
     tetris_display.o(.text.OUTLINED_FUNCTION_2) refers (Special) to _printf_dec.o(.text) for _printf_int_dec
-    tetris_display.o(.text.OUTLINED_FUNCTION_2) refers to tetris_display.o(.text.tetris_display_filled_square) for tetris_display_filled_square
     tetris_display.o(.ARM.exidx.text.OUTLINED_FUNCTION_2) refers (Special) to _printf_percent.o(.ARM.Collect$$_printf_percent$$00000000) for _printf_percent
     tetris_display.o(.ARM.exidx.text.OUTLINED_FUNCTION_2) refers (Special) to _printf_pad.o(.text) for _printf_pre_padding
     tetris_display.o(.ARM.exidx.text.OUTLINED_FUNCTION_2) refers (Special) to _printf_d.o(.ARM.Collect$$_printf_percent$$00000009) for _printf_d
@@ -530,6 +529,7 @@ Section Cross References
     tetris_display.o(.text.OUTLINED_FUNCTION_3) refers (Special) to _printf_d.o(.ARM.Collect$$_printf_percent$$00000009) for _printf_d
     tetris_display.o(.text.OUTLINED_FUNCTION_3) refers (Special) to _printf_u.o(.ARM.Collect$$_printf_percent$$0000000A) for _printf_u
     tetris_display.o(.text.OUTLINED_FUNCTION_3) refers (Special) to _printf_dec.o(.text) for _printf_int_dec
+    tetris_display.o(.text.OUTLINED_FUNCTION_3) refers to tetris_display.o(.text.tetris_display_filled_square) for tetris_display_filled_square
     tetris_display.o(.ARM.exidx.text.OUTLINED_FUNCTION_3) refers (Special) to _printf_percent.o(.ARM.Collect$$_printf_percent$$00000000) for _printf_percent
     tetris_display.o(.ARM.exidx.text.OUTLINED_FUNCTION_3) refers (Special) to _printf_pad.o(.text) for _printf_pre_padding
     tetris_display.o(.ARM.exidx.text.OUTLINED_FUNCTION_3) refers (Special) to _printf_d.o(.ARM.Collect$$_printf_percent$$00000009) for _printf_d
@@ -2538,16 +2538,16 @@ Image Symbol Table
     [Anonymous Symbol]                       0x000012c2   Section        0  tetris_game.o(.text.OUTLINED_FUNCTION_15)
     OUTLINED_FUNCTION_2                      0x000012d1   Thumb Code    10  main.o(.text.OUTLINED_FUNCTION_2)
     [Anonymous Symbol]                       0x000012d0   Section        0  main.o(.text.OUTLINED_FUNCTION_2)
-    OUTLINED_FUNCTION_2                      0x000012db   Thumb Code    10  tetris_display.o(.text.OUTLINED_FUNCTION_2)
+    OUTLINED_FUNCTION_2                      0x000012db   Thumb Code     8  tetris_display.o(.text.OUTLINED_FUNCTION_2)
     [Anonymous Symbol]                       0x000012da   Section        0  tetris_display.o(.text.OUTLINED_FUNCTION_2)
-    OUTLINED_FUNCTION_2                      0x000012e5   Thumb Code    14  tetris_game.o(.text.OUTLINED_FUNCTION_2)
-    [Anonymous Symbol]                       0x000012e4   Section        0  tetris_game.o(.text.OUTLINED_FUNCTION_2)
-    OUTLINED_FUNCTION_2                      0x000012f3   Thumb Code    22  tetris_states.o(.text.OUTLINED_FUNCTION_2)
-    [Anonymous Symbol]                       0x000012f2   Section        0  tetris_states.o(.text.OUTLINED_FUNCTION_2)
-    OUTLINED_FUNCTION_3                      0x00001309   Thumb Code     6  main.o(.text.OUTLINED_FUNCTION_3)
-    [Anonymous Symbol]                       0x00001308   Section        0  main.o(.text.OUTLINED_FUNCTION_3)
-    OUTLINED_FUNCTION_3                      0x0000130f   Thumb Code     8  tetris_display.o(.text.OUTLINED_FUNCTION_3)
-    [Anonymous Symbol]                       0x0000130e   Section        0  tetris_display.o(.text.OUTLINED_FUNCTION_3)
+    OUTLINED_FUNCTION_2                      0x000012e3   Thumb Code    14  tetris_game.o(.text.OUTLINED_FUNCTION_2)
+    [Anonymous Symbol]                       0x000012e2   Section        0  tetris_game.o(.text.OUTLINED_FUNCTION_2)
+    OUTLINED_FUNCTION_2                      0x000012f1   Thumb Code    22  tetris_states.o(.text.OUTLINED_FUNCTION_2)
+    [Anonymous Symbol]                       0x000012f0   Section        0  tetris_states.o(.text.OUTLINED_FUNCTION_2)
+    OUTLINED_FUNCTION_3                      0x00001307   Thumb Code     6  main.o(.text.OUTLINED_FUNCTION_3)
+    [Anonymous Symbol]                       0x00001306   Section        0  main.o(.text.OUTLINED_FUNCTION_3)
+    OUTLINED_FUNCTION_3                      0x0000130d   Thumb Code    10  tetris_display.o(.text.OUTLINED_FUNCTION_3)
+    [Anonymous Symbol]                       0x0000130c   Section        0  tetris_display.o(.text.OUTLINED_FUNCTION_3)
     OUTLINED_FUNCTION_3                      0x00001317   Thumb Code    10  tetris_game.o(.text.OUTLINED_FUNCTION_3)
     [Anonymous Symbol]                       0x00001316   Section        0  tetris_game.o(.text.OUTLINED_FUNCTION_3)
     OUTLINED_FUNCTION_3                      0x00001321   Thumb Code    22  tetris_states.o(.text.OUTLINED_FUNCTION_3)
@@ -2647,120 +2647,120 @@ Image Symbol Table
     __arm_cp.21_0                            0x00001ac0   Number         4  main.o(.text.main)
     __arm_cp.21_1                            0x00001ac4   Number         4  main.o(.text.main)
     [Anonymous Symbol]                       0x00001ac8   Section        0  tetris_display.o(.text.tetris_display_border)
-    __arm_cp.14_0                            0x00001b1c   Number         4  tetris_display.o(.text.tetris_display_border)
-    [Anonymous Symbol]                       0x00001b20   Section        0  tetris_display.o(.text.tetris_display_filled_square)
-    [Anonymous Symbol]                       0x00001b7c   Section        0  tetris_display.o(.text.tetris_display_game_status)
-    [Anonymous Symbol]                       0x00001bc0   Section        0  tetris_display.o(.text.tetris_display_picture)
-    [Anonymous Symbol]                       0x00001bec   Section        0  tetris_display.o(.text.tetris_display_score_level)
-    [Anonymous Symbol]                       0x00001c44   Section        0  tetris_display.o(.text.tetris_display_sidebar_ui)
-    __arm_cp.12_1                            0x00001c80   Number         4  tetris_display.o(.text.tetris_display_sidebar_ui)
-    [Anonymous Symbol]                       0x00001c9c   Section        0  tetris_display.o(.text.tetris_display_square_border)
-    [Anonymous Symbol]                       0x00001d20   Section        0  tetris_display.o(.text.tetris_display_square_column)
-    [Anonymous Symbol]                       0x00001d4a   Section        0  tetris_display.o(.text.tetris_display_square_row)
-    [Anonymous Symbol]                       0x00001d74   Section        0  tetris_display.o(.text.tetris_display_time)
-    [Anonymous Symbol]                       0x00001db8   Section        0  tetris_game.o(.text.tetris_game_calculate_ghost_position)
-    __arm_cp.26_0                            0x00001e08   Number         4  tetris_game.o(.text.tetris_game_calculate_ghost_position)
-    [Anonymous Symbol]                       0x00001e0c   Section        0  tetris_game.o(.text.tetris_game_check_and_clear_lines)
-    __arm_cp.12_1                            0x00001fa0   Number         4  tetris_game.o(.text.tetris_game_check_and_clear_lines)
-    __arm_cp.12_2                            0x00001fa4   Number         4  tetris_game.o(.text.tetris_game_check_and_clear_lines)
-    __arm_cp.12_3                            0x00001fa8   Number         4  tetris_game.o(.text.tetris_game_check_and_clear_lines)
-    [Anonymous Symbol]                       0x00001fac   Section        0  tetris_game.o(.text.tetris_game_check_collision)
-    [Anonymous Symbol]                       0x00001ffc   Section        0  tetris_game.o(.text.tetris_game_create_tetromino)
-    __arm_cp.3_0                             0x000020bc   Number         4  tetris_game.o(.text.tetris_game_create_tetromino)
-    [Anonymous Symbol]                       0x000020c0   Section        0  tetris_game.o(.text.tetris_game_display_high_scores)
-    __arm_cp.22_1                            0x00002128   Number         4  tetris_game.o(.text.tetris_game_display_high_scores)
-    [Anonymous Symbol]                       0x00002134   Section        0  tetris_game.o(.text.tetris_game_draw_board)
-    __arm_cp.19_0                            0x00002184   Number         4  tetris_game.o(.text.tetris_game_draw_board)
-    [Anonymous Symbol]                       0x00002188   Section        0  tetris_game.o(.text.tetris_game_draw_current_shape_rotate)
-    [Anonymous Symbol]                       0x000021b4   Section        0  tetris_game.o(.text.tetris_game_draw_ghost_piece)
-    [Anonymous Symbol]                       0x0000222c   Section        0  tetris_game.o(.text.tetris_game_draw_next_shape)
-    [Anonymous Symbol]                       0x0000226c   Section        0  tetris_game.o(.text.tetris_game_draw_tetromino)
-    [Anonymous Symbol]                       0x000022ac   Section        0  tetris_game.o(.text.tetris_game_erase_current_shape_rotate)
-    [Anonymous Symbol]                       0x000022e8   Section        0  tetris_game.o(.text.tetris_game_erase_ghost_piece)
-    [Anonymous Symbol]                       0x0000233c   Section        0  tetris_game.o(.text.tetris_game_erase_next_shape)
-    [Anonymous Symbol]                       0x00002370   Section        0  tetris_game.o(.text.tetris_game_get_shape_color)
-    __arm_cp.4_0                             0x00002380   Number         4  tetris_game.o(.text.tetris_game_get_shape_color)
-    [Anonymous Symbol]                       0x00002384   Section        0  tetris_game.o(.text.tetris_game_hard_drop)
-    [Anonymous Symbol]                       0x0000240c   Section        0  tetris_game.o(.text.tetris_game_init)
-    __arm_cp.0_0                             0x00002474   Number         4  tetris_game.o(.text.tetris_game_init)
-    __arm_cp.0_1                             0x00002478   Number         4  tetris_game.o(.text.tetris_game_init)
-    __arm_cp.0_2                             0x0000247c   Number         4  tetris_game.o(.text.tetris_game_init)
-    [Anonymous Symbol]                       0x00002480   Section        0  tetris_game.o(.text.tetris_game_lock_tetromino_to_board)
-    __arm_cp.11_0                            0x000024c8   Number         4  tetris_game.o(.text.tetris_game_lock_tetromino_to_board)
-    [Anonymous Symbol]                       0x000024cc   Section        0  tetris_game.o(.text.tetris_game_move_down)
-    __arm_cp.8_0                             0x0000257c   Number         4  tetris_game.o(.text.tetris_game_move_down)
-    __arm_cp.8_1                             0x00002580   Number         4  tetris_game.o(.text.tetris_game_move_down)
-    __arm_cp.8_2                             0x00002584   Number         4  tetris_game.o(.text.tetris_game_move_down)
-    __arm_cp.8_3                             0x00002588   Number         4  tetris_game.o(.text.tetris_game_move_down)
-    [Anonymous Symbol]                       0x0000258c   Section        0  tetris_game.o(.text.tetris_game_move_left)
-    __arm_cp.16_1                            0x000025d4   Number         4  tetris_game.o(.text.tetris_game_move_left)
-    [Anonymous Symbol]                       0x000025d8   Section        0  tetris_game.o(.text.tetris_game_move_right)
-    __arm_cp.17_0                            0x00002620   Number         4  tetris_game.o(.text.tetris_game_move_right)
-    [Anonymous Symbol]                       0x00002624   Section        0  tetris_game.o(.text.tetris_game_prepare_next_shape)
-    [Anonymous Symbol]                       0x00002640   Section        0  tetris_game.o(.text.tetris_game_promote_next_shape)
-    [Anonymous Symbol]                       0x0000264c   Section        0  tetris_game.o(.text.tetris_game_rotate_clockwise)
-    __arm_cp.7_0                             0x000026c8   Number         4  tetris_game.o(.text.tetris_game_rotate_clockwise)
-    [Anonymous Symbol]                       0x000026cc   Section        0  tetris_game.o(.text.tetris_game_save_high_score)
-    __arm_cp.21_0                            0x00002700   Number         4  tetris_game.o(.text.tetris_game_save_high_score)
-    [Anonymous Symbol]                       0x00002704   Section        0  tetris_game.o(.text.tetris_game_spawn_new_tetromino)
-    __arm_cp.2_1                             0x0000273c   Number         4  tetris_game.o(.text.tetris_game_spawn_new_tetromino)
-    [Anonymous Symbol]                       0x00002740   Section        0  tetris_game.o(.text.tetris_game_timer1_set_interval_by_level)
-    [Anonymous Symbol]                       0x00002758   Section        0  tetris_game.o(.text.tetris_game_update_score)
-    __arm_cp.13_0                            0x00002790   Number         4  tetris_game.o(.text.tetris_game_update_score)
-    __arm_cp.13_1                            0x00002794   Number         4  tetris_game.o(.text.tetris_game_update_score)
-    __arm_cp.13_2                            0x00002798   Number         4  tetris_game.o(.text.tetris_game_update_score)
-    __arm_cp.13_3                            0x0000279c   Number         4  tetris_game.o(.text.tetris_game_update_score)
-    [Anonymous Symbol]                       0x000027a0   Section        0  tetris_input.o(.text.tetris_input_get_action)
-    __arm_cp.7_0                             0x000027f8   Number         4  tetris_input.o(.text.tetris_input_get_action)
-    __arm_cp.7_1                             0x000027fc   Number         4  tetris_input.o(.text.tetris_input_get_action)
-    __arm_cp.7_2                             0x00002800   Number         4  tetris_input.o(.text.tetris_input_get_action)
-    __arm_cp.7_3                             0x00002804   Number         4  tetris_input.o(.text.tetris_input_get_action)
-    __arm_cp.7_4                             0x00002808   Number         4  tetris_input.o(.text.tetris_input_get_action)
-    [Anonymous Symbol]                       0x0000280c   Section        0  tetris_states.o(.text.tetris_states_display_time)
-    __arm_cp.1_0                             0x00002844   Number         4  tetris_states.o(.text.tetris_states_display_time)
-    [Anonymous Symbol]                       0x00002848   Section        0  tetris_states.o(.text.tetris_states_draw_game_mode_menu)
-    __arm_cp.10_0                            0x000028dc   Number         4  tetris_states.o(.text.tetris_states_draw_game_mode_menu)
-    __arm_cp.10_1                            0x000028e0   Number         4  tetris_states.o(.text.tetris_states_draw_game_mode_menu)
-    __arm_cp.10_4                            0x00002908   Number         4  tetris_states.o(.text.tetris_states_draw_game_mode_menu)
-    [Anonymous Symbol]                       0x00002934   Section        0  tetris_states.o(.text.tetris_states_game_loop)
-    __arm_cp.2_6                             0x000029cc   Number         4  tetris_states.o(.text.tetris_states_game_loop)
-    [Anonymous Symbol]                       0x000029d0   Section        0  tetris_states.o(.text.tetris_states_get_easy_mode_enabled)
-    [Anonymous Symbol]                       0x000029d8   Section        0  tetris_states.o(.text.tetris_states_handle_ggwp)
-    __arm_cp.8_0                             0x00002a24   Number         4  tetris_states.o(.text.tetris_states_handle_ggwp)
-    __arm_cp.8_1                             0x00002a28   Number         4  tetris_states.o(.text.tetris_states_handle_ggwp)
-    __arm_cp.8_3                             0x00002a44   Number         4  tetris_states.o(.text.tetris_states_handle_ggwp)
-    [Anonymous Symbol]                       0x00002a48   Section        0  tetris_states.o(.text.tetris_states_handle_pause)
-    __arm_cp.7_0                             0x00002ad8   Number         4  tetris_states.o(.text.tetris_states_handle_pause)
-    __arm_cp.7_1                             0x00002adc   Number         4  tetris_states.o(.text.tetris_states_handle_pause)
-    __arm_cp.7_2                             0x00002ae0   Number         4  tetris_states.o(.text.tetris_states_handle_pause)
-    [Anonymous Symbol]                       0x00002b04   Section        0  tetris_states.o(.text.tetris_states_handle_playing)
-    __arm_cp.6_0                             0x00002bc0   Number         4  tetris_states.o(.text.tetris_states_handle_playing)
-    __arm_cp.6_2                             0x00002bc4   Number         4  tetris_states.o(.text.tetris_states_handle_playing)
-    __arm_cp.6_3                             0x00002bc8   Number         4  tetris_states.o(.text.tetris_states_handle_playing)
-    __arm_cp.6_4                             0x00002bcc   Number         4  tetris_states.o(.text.tetris_states_handle_playing)
-    __arm_cp.6_6                             0x00002bd0   Number         4  tetris_states.o(.text.tetris_states_handle_playing)
-    [Anonymous Symbol]                       0x00002bd4   Section        0  tetris_states.o(.text.tetris_states_handle_ready)
-    __arm_cp.5_0                             0x00002c3c   Number         4  tetris_states.o(.text.tetris_states_handle_ready)
-    [Anonymous Symbol]                       0x00002c54   Section        0  tetris_states.o(.text.tetris_states_handle_scoreboard)
-    __arm_cp.9_0                             0x00002c98   Number         4  tetris_states.o(.text.tetris_states_handle_scoreboard)
-    [Anonymous Symbol]                       0x00002cb0   Section        0  tetris_states.o(.text.tetris_states_handle_welcome)
-    __arm_cp.4_0                             0x00002ce4   Number         4  tetris_states.o(.text.tetris_states_handle_welcome)
-    __arm_cp.4_1                             0x00002ce8   Number         4  tetris_states.o(.text.tetris_states_handle_welcome)
-    __arm_cp.4_2                             0x00002cec   Number         4  tetris_states.o(.text.tetris_states_handle_welcome)
-    __arm_cp.4_3                             0x00002cf0   Number         4  tetris_states.o(.text.tetris_states_handle_welcome)
-    [Anonymous Symbol]                       0x00002cf4   Section        0  tetris_states.o(.text.tetris_states_update)
-    __arm_cp.3_0                             0x00002d24   Number         4  tetris_states.o(.text.tetris_states_update)
-    i._is_digit                              0x00002d28   Section        0  __printf_wp.o(i._is_digit)
-    $v0                                      0x00002d36   Number         0  fpinit.o(x$fpl$fpinit)
-    x$fpl$fpinit                             0x00002d36   Section       26  fpinit.o(x$fpl$fpinit)
-    uc_hextab                                0x00002d50   Data          20  _printf_hex_int.o(.constdata)
-    .constdata                               0x00002d50   Section       40  _printf_hex_int.o(.constdata)
-    lc_hextab                                0x00002d64   Data          20  _printf_hex_int.o(.constdata)
-    maptable                                 0x00002d78   Data          17  __printf_flags_ss_wp.o(.constdata)
-    .constdata                               0x00002d78   Section       17  __printf_flags_ss_wp.o(.constdata)
-    [Anonymous Symbol]                       0x00002d8a   Section        0  tetris_game.o(.rodata..Lswitch.table.tetris_game_get_shape_color)
-    [Anonymous Symbol]                       0x0004e5c4   Section        0  tetris_states.o(.rodata.str1.1)
-    [Anonymous Symbol]                       0x0004e5c6   Section        0  retarget.o(.rodata.str1.1)
+    __arm_cp.14_0                            0x00001b20   Number         4  tetris_display.o(.text.tetris_display_border)
+    [Anonymous Symbol]                       0x00001b24   Section        0  tetris_display.o(.text.tetris_display_filled_square)
+    [Anonymous Symbol]                       0x00001b80   Section        0  tetris_display.o(.text.tetris_display_game_status)
+    [Anonymous Symbol]                       0x00001bc4   Section        0  tetris_display.o(.text.tetris_display_picture)
+    [Anonymous Symbol]                       0x00001bf0   Section        0  tetris_display.o(.text.tetris_display_score_level)
+    [Anonymous Symbol]                       0x00001c48   Section        0  tetris_display.o(.text.tetris_display_sidebar_ui)
+    __arm_cp.12_1                            0x00001c8c   Number         4  tetris_display.o(.text.tetris_display_sidebar_ui)
+    [Anonymous Symbol]                       0x00001cb0   Section        0  tetris_display.o(.text.tetris_display_square_border)
+    [Anonymous Symbol]                       0x00001d34   Section        0  tetris_display.o(.text.tetris_display_square_column)
+    [Anonymous Symbol]                       0x00001d5e   Section        0  tetris_display.o(.text.tetris_display_square_row)
+    [Anonymous Symbol]                       0x00001d88   Section        0  tetris_display.o(.text.tetris_display_time)
+    [Anonymous Symbol]                       0x00001dcc   Section        0  tetris_game.o(.text.tetris_game_calculate_ghost_position)
+    __arm_cp.26_0                            0x00001e1c   Number         4  tetris_game.o(.text.tetris_game_calculate_ghost_position)
+    [Anonymous Symbol]                       0x00001e20   Section        0  tetris_game.o(.text.tetris_game_check_and_clear_lines)
+    __arm_cp.12_1                            0x00001fb4   Number         4  tetris_game.o(.text.tetris_game_check_and_clear_lines)
+    __arm_cp.12_2                            0x00001fb8   Number         4  tetris_game.o(.text.tetris_game_check_and_clear_lines)
+    __arm_cp.12_3                            0x00001fbc   Number         4  tetris_game.o(.text.tetris_game_check_and_clear_lines)
+    [Anonymous Symbol]                       0x00001fc0   Section        0  tetris_game.o(.text.tetris_game_check_collision)
+    [Anonymous Symbol]                       0x00002010   Section        0  tetris_game.o(.text.tetris_game_create_tetromino)
+    __arm_cp.3_0                             0x000020d0   Number         4  tetris_game.o(.text.tetris_game_create_tetromino)
+    [Anonymous Symbol]                       0x000020d4   Section        0  tetris_game.o(.text.tetris_game_display_high_scores)
+    __arm_cp.22_1                            0x0000213c   Number         4  tetris_game.o(.text.tetris_game_display_high_scores)
+    [Anonymous Symbol]                       0x00002148   Section        0  tetris_game.o(.text.tetris_game_draw_board)
+    __arm_cp.19_0                            0x00002198   Number         4  tetris_game.o(.text.tetris_game_draw_board)
+    [Anonymous Symbol]                       0x0000219c   Section        0  tetris_game.o(.text.tetris_game_draw_current_shape_rotate)
+    [Anonymous Symbol]                       0x000021c8   Section        0  tetris_game.o(.text.tetris_game_draw_ghost_piece)
+    [Anonymous Symbol]                       0x00002240   Section        0  tetris_game.o(.text.tetris_game_draw_next_shape)
+    [Anonymous Symbol]                       0x00002280   Section        0  tetris_game.o(.text.tetris_game_draw_tetromino)
+    [Anonymous Symbol]                       0x000022c0   Section        0  tetris_game.o(.text.tetris_game_erase_current_shape_rotate)
+    [Anonymous Symbol]                       0x000022fc   Section        0  tetris_game.o(.text.tetris_game_erase_ghost_piece)
+    [Anonymous Symbol]                       0x00002350   Section        0  tetris_game.o(.text.tetris_game_erase_next_shape)
+    [Anonymous Symbol]                       0x00002384   Section        0  tetris_game.o(.text.tetris_game_get_shape_color)
+    __arm_cp.4_0                             0x00002394   Number         4  tetris_game.o(.text.tetris_game_get_shape_color)
+    [Anonymous Symbol]                       0x00002398   Section        0  tetris_game.o(.text.tetris_game_hard_drop)
+    [Anonymous Symbol]                       0x00002420   Section        0  tetris_game.o(.text.tetris_game_init)
+    __arm_cp.0_0                             0x00002488   Number         4  tetris_game.o(.text.tetris_game_init)
+    __arm_cp.0_1                             0x0000248c   Number         4  tetris_game.o(.text.tetris_game_init)
+    __arm_cp.0_2                             0x00002490   Number         4  tetris_game.o(.text.tetris_game_init)
+    [Anonymous Symbol]                       0x00002494   Section        0  tetris_game.o(.text.tetris_game_lock_tetromino_to_board)
+    __arm_cp.11_0                            0x000024dc   Number         4  tetris_game.o(.text.tetris_game_lock_tetromino_to_board)
+    [Anonymous Symbol]                       0x000024e0   Section        0  tetris_game.o(.text.tetris_game_move_down)
+    __arm_cp.8_0                             0x00002590   Number         4  tetris_game.o(.text.tetris_game_move_down)
+    __arm_cp.8_1                             0x00002594   Number         4  tetris_game.o(.text.tetris_game_move_down)
+    __arm_cp.8_2                             0x00002598   Number         4  tetris_game.o(.text.tetris_game_move_down)
+    __arm_cp.8_3                             0x0000259c   Number         4  tetris_game.o(.text.tetris_game_move_down)
+    [Anonymous Symbol]                       0x000025a0   Section        0  tetris_game.o(.text.tetris_game_move_left)
+    __arm_cp.16_1                            0x000025e8   Number         4  tetris_game.o(.text.tetris_game_move_left)
+    [Anonymous Symbol]                       0x000025ec   Section        0  tetris_game.o(.text.tetris_game_move_right)
+    __arm_cp.17_0                            0x00002634   Number         4  tetris_game.o(.text.tetris_game_move_right)
+    [Anonymous Symbol]                       0x00002638   Section        0  tetris_game.o(.text.tetris_game_prepare_next_shape)
+    [Anonymous Symbol]                       0x00002654   Section        0  tetris_game.o(.text.tetris_game_promote_next_shape)
+    [Anonymous Symbol]                       0x00002660   Section        0  tetris_game.o(.text.tetris_game_rotate_clockwise)
+    __arm_cp.7_0                             0x000026dc   Number         4  tetris_game.o(.text.tetris_game_rotate_clockwise)
+    [Anonymous Symbol]                       0x000026e0   Section        0  tetris_game.o(.text.tetris_game_save_high_score)
+    __arm_cp.21_0                            0x00002714   Number         4  tetris_game.o(.text.tetris_game_save_high_score)
+    [Anonymous Symbol]                       0x00002718   Section        0  tetris_game.o(.text.tetris_game_spawn_new_tetromino)
+    __arm_cp.2_1                             0x00002750   Number         4  tetris_game.o(.text.tetris_game_spawn_new_tetromino)
+    [Anonymous Symbol]                       0x00002754   Section        0  tetris_game.o(.text.tetris_game_timer1_set_interval_by_level)
+    [Anonymous Symbol]                       0x0000276c   Section        0  tetris_game.o(.text.tetris_game_update_score)
+    __arm_cp.13_0                            0x000027a4   Number         4  tetris_game.o(.text.tetris_game_update_score)
+    __arm_cp.13_1                            0x000027a8   Number         4  tetris_game.o(.text.tetris_game_update_score)
+    __arm_cp.13_2                            0x000027ac   Number         4  tetris_game.o(.text.tetris_game_update_score)
+    __arm_cp.13_3                            0x000027b0   Number         4  tetris_game.o(.text.tetris_game_update_score)
+    [Anonymous Symbol]                       0x000027b4   Section        0  tetris_input.o(.text.tetris_input_get_action)
+    __arm_cp.7_0                             0x0000280c   Number         4  tetris_input.o(.text.tetris_input_get_action)
+    __arm_cp.7_1                             0x00002810   Number         4  tetris_input.o(.text.tetris_input_get_action)
+    __arm_cp.7_2                             0x00002814   Number         4  tetris_input.o(.text.tetris_input_get_action)
+    __arm_cp.7_3                             0x00002818   Number         4  tetris_input.o(.text.tetris_input_get_action)
+    __arm_cp.7_4                             0x0000281c   Number         4  tetris_input.o(.text.tetris_input_get_action)
+    [Anonymous Symbol]                       0x00002820   Section        0  tetris_states.o(.text.tetris_states_display_time)
+    __arm_cp.1_0                             0x00002858   Number         4  tetris_states.o(.text.tetris_states_display_time)
+    [Anonymous Symbol]                       0x0000285c   Section        0  tetris_states.o(.text.tetris_states_draw_game_mode_menu)
+    __arm_cp.10_0                            0x000028f0   Number         4  tetris_states.o(.text.tetris_states_draw_game_mode_menu)
+    __arm_cp.10_1                            0x000028f4   Number         4  tetris_states.o(.text.tetris_states_draw_game_mode_menu)
+    __arm_cp.10_4                            0x0000291c   Number         4  tetris_states.o(.text.tetris_states_draw_game_mode_menu)
+    [Anonymous Symbol]                       0x00002948   Section        0  tetris_states.o(.text.tetris_states_game_loop)
+    __arm_cp.2_6                             0x000029e0   Number         4  tetris_states.o(.text.tetris_states_game_loop)
+    [Anonymous Symbol]                       0x000029e4   Section        0  tetris_states.o(.text.tetris_states_get_easy_mode_enabled)
+    [Anonymous Symbol]                       0x000029ec   Section        0  tetris_states.o(.text.tetris_states_handle_ggwp)
+    __arm_cp.8_0                             0x00002a38   Number         4  tetris_states.o(.text.tetris_states_handle_ggwp)
+    __arm_cp.8_1                             0x00002a3c   Number         4  tetris_states.o(.text.tetris_states_handle_ggwp)
+    __arm_cp.8_3                             0x00002a58   Number         4  tetris_states.o(.text.tetris_states_handle_ggwp)
+    [Anonymous Symbol]                       0x00002a5c   Section        0  tetris_states.o(.text.tetris_states_handle_pause)
+    __arm_cp.7_0                             0x00002aec   Number         4  tetris_states.o(.text.tetris_states_handle_pause)
+    __arm_cp.7_1                             0x00002af0   Number         4  tetris_states.o(.text.tetris_states_handle_pause)
+    __arm_cp.7_2                             0x00002af4   Number         4  tetris_states.o(.text.tetris_states_handle_pause)
+    [Anonymous Symbol]                       0x00002b18   Section        0  tetris_states.o(.text.tetris_states_handle_playing)
+    __arm_cp.6_0                             0x00002bd4   Number         4  tetris_states.o(.text.tetris_states_handle_playing)
+    __arm_cp.6_2                             0x00002bd8   Number         4  tetris_states.o(.text.tetris_states_handle_playing)
+    __arm_cp.6_3                             0x00002bdc   Number         4  tetris_states.o(.text.tetris_states_handle_playing)
+    __arm_cp.6_4                             0x00002be0   Number         4  tetris_states.o(.text.tetris_states_handle_playing)
+    __arm_cp.6_6                             0x00002be4   Number         4  tetris_states.o(.text.tetris_states_handle_playing)
+    [Anonymous Symbol]                       0x00002be8   Section        0  tetris_states.o(.text.tetris_states_handle_ready)
+    __arm_cp.5_0                             0x00002c50   Number         4  tetris_states.o(.text.tetris_states_handle_ready)
+    [Anonymous Symbol]                       0x00002c68   Section        0  tetris_states.o(.text.tetris_states_handle_scoreboard)
+    __arm_cp.9_0                             0x00002cac   Number         4  tetris_states.o(.text.tetris_states_handle_scoreboard)
+    [Anonymous Symbol]                       0x00002cc4   Section        0  tetris_states.o(.text.tetris_states_handle_welcome)
+    __arm_cp.4_0                             0x00002cf8   Number         4  tetris_states.o(.text.tetris_states_handle_welcome)
+    __arm_cp.4_1                             0x00002cfc   Number         4  tetris_states.o(.text.tetris_states_handle_welcome)
+    __arm_cp.4_2                             0x00002d00   Number         4  tetris_states.o(.text.tetris_states_handle_welcome)
+    __arm_cp.4_3                             0x00002d04   Number         4  tetris_states.o(.text.tetris_states_handle_welcome)
+    [Anonymous Symbol]                       0x00002d08   Section        0  tetris_states.o(.text.tetris_states_update)
+    __arm_cp.3_0                             0x00002d38   Number         4  tetris_states.o(.text.tetris_states_update)
+    i._is_digit                              0x00002d3c   Section        0  __printf_wp.o(i._is_digit)
+    $v0                                      0x00002d4a   Number         0  fpinit.o(x$fpl$fpinit)
+    x$fpl$fpinit                             0x00002d4a   Section       26  fpinit.o(x$fpl$fpinit)
+    uc_hextab                                0x00002d64   Data          20  _printf_hex_int.o(.constdata)
+    .constdata                               0x00002d64   Section       40  _printf_hex_int.o(.constdata)
+    lc_hextab                                0x00002d78   Data          20  _printf_hex_int.o(.constdata)
+    maptable                                 0x00002d8c   Data          17  __printf_flags_ss_wp.o(.constdata)
+    .constdata                               0x00002d8c   Section       17  __printf_flags_ss_wp.o(.constdata)
+    [Anonymous Symbol]                       0x00002d9e   Section        0  tetris_game.o(.rodata..Lswitch.table.tetris_game_get_shape_color)
+    [Anonymous Symbol]                       0x0004e5d8   Section        0  tetris_states.o(.rodata.str1.1)
+    [Anonymous Symbol]                       0x0004e5da   Section        0  retarget.o(.rodata.str1.1)
     [Anonymous Symbol]                       0x20000004   Section        0  system_m480.o(.data..L_MergedGlobals)
     [Anonymous Symbol]                       0x20000030   Section        0  tetris_game.o(.data..L_MergedGlobals)
     .bss                                     0x20000140   Section      228  rand.o(.bss)
@@ -3055,65 +3055,65 @@ Image Symbol Table
     ferror                                   0x00001a57   Thumb Code     6  retarget.o(.text.ferror)
     fputc                                    0x00001a5d   Thumb Code    12  retarget.o(.text.fputc)
     main                                     0x00001a69   Thumb Code    88  main.o(.text.main)
-    tetris_display_border                    0x00001ac9   Thumb Code    84  tetris_display.o(.text.tetris_display_border)
-    tetris_display_filled_square             0x00001b21   Thumb Code    92  tetris_display.o(.text.tetris_display_filled_square)
-    tetris_display_game_status               0x00001b7d   Thumb Code    52  tetris_display.o(.text.tetris_display_game_status)
-    tetris_display_picture                   0x00001bc1   Thumb Code    44  tetris_display.o(.text.tetris_display_picture)
-    tetris_display_score_level               0x00001bed   Thumb Code    80  tetris_display.o(.text.tetris_display_score_level)
-    tetris_display_sidebar_ui                0x00001c45   Thumb Code    52  tetris_display.o(.text.tetris_display_sidebar_ui)
-    tetris_display_square_border             0x00001c9d   Thumb Code   132  tetris_display.o(.text.tetris_display_square_border)
-    tetris_display_square_column             0x00001d21   Thumb Code    42  tetris_display.o(.text.tetris_display_square_column)
-    tetris_display_square_row                0x00001d4b   Thumb Code    42  tetris_display.o(.text.tetris_display_square_row)
-    tetris_display_time                      0x00001d75   Thumb Code    56  tetris_display.o(.text.tetris_display_time)
-    tetris_game_calculate_ghost_position     0x00001db9   Thumb Code    80  tetris_game.o(.text.tetris_game_calculate_ghost_position)
-    tetris_game_check_and_clear_lines        0x00001e0d   Thumb Code   404  tetris_game.o(.text.tetris_game_check_and_clear_lines)
-    tetris_game_check_collision              0x00001fad   Thumb Code    80  tetris_game.o(.text.tetris_game_check_collision)
-    tetris_game_create_tetromino             0x00001ffd   Thumb Code   192  tetris_game.o(.text.tetris_game_create_tetromino)
-    tetris_game_display_high_scores          0x000020c1   Thumb Code    92  tetris_game.o(.text.tetris_game_display_high_scores)
-    tetris_game_draw_board                   0x00002135   Thumb Code    80  tetris_game.o(.text.tetris_game_draw_board)
-    tetris_game_draw_current_shape_rotate    0x00002189   Thumb Code    42  tetris_game.o(.text.tetris_game_draw_current_shape_rotate)
-    tetris_game_draw_ghost_piece             0x000021b5   Thumb Code   120  tetris_game.o(.text.tetris_game_draw_ghost_piece)
-    tetris_game_draw_next_shape              0x0000222d   Thumb Code    64  tetris_game.o(.text.tetris_game_draw_next_shape)
-    tetris_game_draw_tetromino               0x0000226d   Thumb Code    64  tetris_game.o(.text.tetris_game_draw_tetromino)
-    tetris_game_erase_current_shape_rotate   0x000022ad   Thumb Code    60  tetris_game.o(.text.tetris_game_erase_current_shape_rotate)
-    tetris_game_erase_ghost_piece            0x000022e9   Thumb Code    84  tetris_game.o(.text.tetris_game_erase_ghost_piece)
-    tetris_game_erase_next_shape             0x0000233d   Thumb Code    52  tetris_game.o(.text.tetris_game_erase_next_shape)
-    tetris_game_get_shape_color              0x00002371   Thumb Code    16  tetris_game.o(.text.tetris_game_get_shape_color)
-    tetris_game_hard_drop                    0x00002385   Thumb Code   136  tetris_game.o(.text.tetris_game_hard_drop)
-    tetris_game_init                         0x0000240d   Thumb Code   104  tetris_game.o(.text.tetris_game_init)
-    tetris_game_lock_tetromino_to_board      0x00002481   Thumb Code    72  tetris_game.o(.text.tetris_game_lock_tetromino_to_board)
-    tetris_game_move_down                    0x000024cd   Thumb Code   176  tetris_game.o(.text.tetris_game_move_down)
-    tetris_game_move_left                    0x0000258d   Thumb Code    72  tetris_game.o(.text.tetris_game_move_left)
-    tetris_game_move_right                   0x000025d9   Thumb Code    72  tetris_game.o(.text.tetris_game_move_right)
-    tetris_game_prepare_next_shape           0x00002625   Thumb Code    28  tetris_game.o(.text.tetris_game_prepare_next_shape)
-    tetris_game_promote_next_shape           0x00002641   Thumb Code    12  tetris_game.o(.text.tetris_game_promote_next_shape)
-    tetris_game_rotate_clockwise             0x0000264d   Thumb Code   124  tetris_game.o(.text.tetris_game_rotate_clockwise)
-    tetris_game_save_high_score              0x000026cd   Thumb Code    52  tetris_game.o(.text.tetris_game_save_high_score)
-    tetris_game_spawn_new_tetromino          0x00002705   Thumb Code    56  tetris_game.o(.text.tetris_game_spawn_new_tetromino)
-    tetris_game_timer1_set_interval_by_level 0x00002741   Thumb Code    24  tetris_game.o(.text.tetris_game_timer1_set_interval_by_level)
-    tetris_game_update_score                 0x00002759   Thumb Code    56  tetris_game.o(.text.tetris_game_update_score)
-    tetris_input_get_action                  0x000027a1   Thumb Code    88  tetris_input.o(.text.tetris_input_get_action)
-    tetris_states_display_time               0x0000280d   Thumb Code    56  tetris_states.o(.text.tetris_states_display_time)
-    tetris_states_draw_game_mode_menu        0x00002849   Thumb Code   148  tetris_states.o(.text.tetris_states_draw_game_mode_menu)
-    tetris_states_game_loop                  0x00002935   Thumb Code   152  tetris_states.o(.text.tetris_states_game_loop)
-    tetris_states_get_easy_mode_enabled      0x000029d1   Thumb Code     8  tetris_states.o(.text.tetris_states_get_easy_mode_enabled)
-    tetris_states_handle_ggwp                0x000029d9   Thumb Code    76  tetris_states.o(.text.tetris_states_handle_ggwp)
-    tetris_states_handle_pause               0x00002a49   Thumb Code   144  tetris_states.o(.text.tetris_states_handle_pause)
-    tetris_states_handle_playing             0x00002b05   Thumb Code   188  tetris_states.o(.text.tetris_states_handle_playing)
-    tetris_states_handle_ready               0x00002bd5   Thumb Code   104  tetris_states.o(.text.tetris_states_handle_ready)
-    tetris_states_handle_scoreboard          0x00002c55   Thumb Code    68  tetris_states.o(.text.tetris_states_handle_scoreboard)
-    tetris_states_handle_welcome             0x00002cb1   Thumb Code    52  tetris_states.o(.text.tetris_states_handle_welcome)
-    tetris_states_update                     0x00002cf5   Thumb Code    48  tetris_states.o(.text.tetris_states_update)
-    _is_digit                                0x00002d29   Thumb Code    14  __printf_wp.o(i._is_digit)
-    _fp_init                                 0x00002d37   Thumb Code    26  fpinit.o(x$fpl$fpinit)
-    __fplib_config_fpu_vfp                   0x00002d4f   Thumb Code     0  fpinit.o(x$fpl$fpinit)
-    __fplib_config_pureend_doubles           0x00002d4f   Thumb Code     0  fpinit.o(x$fpl$fpinit)
-    Font8x16                                 0x00002d98   Data        2048  image.o(.rodata.Font8x16)
-    WelcomeScreen                            0x00003598   Data       153600  tetris_images.o(.rodata.WelcomeScreen)
-    backgroundScreenPlay                     0x00028d98   Data       153600  tetris_images.o(.rodata.backgroundScreenPlay)
-    level_cmp                                0x0004e598   Data          44  tetris_game.o(.rodata.level_cmp)
-    Region$$Table$$Base                      0x0004e64c   Number         0  anon$$obj.o(Region$$Table)
-    Region$$Table$$Limit                     0x0004e66c   Number         0  anon$$obj.o(Region$$Table)
+    tetris_display_border                    0x00001ac9   Thumb Code    88  tetris_display.o(.text.tetris_display_border)
+    tetris_display_filled_square             0x00001b25   Thumb Code    92  tetris_display.o(.text.tetris_display_filled_square)
+    tetris_display_game_status               0x00001b81   Thumb Code    52  tetris_display.o(.text.tetris_display_game_status)
+    tetris_display_picture                   0x00001bc5   Thumb Code    44  tetris_display.o(.text.tetris_display_picture)
+    tetris_display_score_level               0x00001bf1   Thumb Code    80  tetris_display.o(.text.tetris_display_score_level)
+    tetris_display_sidebar_ui                0x00001c49   Thumb Code    60  tetris_display.o(.text.tetris_display_sidebar_ui)
+    tetris_display_square_border             0x00001cb1   Thumb Code   132  tetris_display.o(.text.tetris_display_square_border)
+    tetris_display_square_column             0x00001d35   Thumb Code    42  tetris_display.o(.text.tetris_display_square_column)
+    tetris_display_square_row                0x00001d5f   Thumb Code    42  tetris_display.o(.text.tetris_display_square_row)
+    tetris_display_time                      0x00001d89   Thumb Code    56  tetris_display.o(.text.tetris_display_time)
+    tetris_game_calculate_ghost_position     0x00001dcd   Thumb Code    80  tetris_game.o(.text.tetris_game_calculate_ghost_position)
+    tetris_game_check_and_clear_lines        0x00001e21   Thumb Code   404  tetris_game.o(.text.tetris_game_check_and_clear_lines)
+    tetris_game_check_collision              0x00001fc1   Thumb Code    80  tetris_game.o(.text.tetris_game_check_collision)
+    tetris_game_create_tetromino             0x00002011   Thumb Code   192  tetris_game.o(.text.tetris_game_create_tetromino)
+    tetris_game_display_high_scores          0x000020d5   Thumb Code    92  tetris_game.o(.text.tetris_game_display_high_scores)
+    tetris_game_draw_board                   0x00002149   Thumb Code    80  tetris_game.o(.text.tetris_game_draw_board)
+    tetris_game_draw_current_shape_rotate    0x0000219d   Thumb Code    42  tetris_game.o(.text.tetris_game_draw_current_shape_rotate)
+    tetris_game_draw_ghost_piece             0x000021c9   Thumb Code   120  tetris_game.o(.text.tetris_game_draw_ghost_piece)
+    tetris_game_draw_next_shape              0x00002241   Thumb Code    64  tetris_game.o(.text.tetris_game_draw_next_shape)
+    tetris_game_draw_tetromino               0x00002281   Thumb Code    64  tetris_game.o(.text.tetris_game_draw_tetromino)
+    tetris_game_erase_current_shape_rotate   0x000022c1   Thumb Code    60  tetris_game.o(.text.tetris_game_erase_current_shape_rotate)
+    tetris_game_erase_ghost_piece            0x000022fd   Thumb Code    84  tetris_game.o(.text.tetris_game_erase_ghost_piece)
+    tetris_game_erase_next_shape             0x00002351   Thumb Code    52  tetris_game.o(.text.tetris_game_erase_next_shape)
+    tetris_game_get_shape_color              0x00002385   Thumb Code    16  tetris_game.o(.text.tetris_game_get_shape_color)
+    tetris_game_hard_drop                    0x00002399   Thumb Code   136  tetris_game.o(.text.tetris_game_hard_drop)
+    tetris_game_init                         0x00002421   Thumb Code   104  tetris_game.o(.text.tetris_game_init)
+    tetris_game_lock_tetromino_to_board      0x00002495   Thumb Code    72  tetris_game.o(.text.tetris_game_lock_tetromino_to_board)
+    tetris_game_move_down                    0x000024e1   Thumb Code   176  tetris_game.o(.text.tetris_game_move_down)
+    tetris_game_move_left                    0x000025a1   Thumb Code    72  tetris_game.o(.text.tetris_game_move_left)
+    tetris_game_move_right                   0x000025ed   Thumb Code    72  tetris_game.o(.text.tetris_game_move_right)
+    tetris_game_prepare_next_shape           0x00002639   Thumb Code    28  tetris_game.o(.text.tetris_game_prepare_next_shape)
+    tetris_game_promote_next_shape           0x00002655   Thumb Code    12  tetris_game.o(.text.tetris_game_promote_next_shape)
+    tetris_game_rotate_clockwise             0x00002661   Thumb Code   124  tetris_game.o(.text.tetris_game_rotate_clockwise)
+    tetris_game_save_high_score              0x000026e1   Thumb Code    52  tetris_game.o(.text.tetris_game_save_high_score)
+    tetris_game_spawn_new_tetromino          0x00002719   Thumb Code    56  tetris_game.o(.text.tetris_game_spawn_new_tetromino)
+    tetris_game_timer1_set_interval_by_level 0x00002755   Thumb Code    24  tetris_game.o(.text.tetris_game_timer1_set_interval_by_level)
+    tetris_game_update_score                 0x0000276d   Thumb Code    56  tetris_game.o(.text.tetris_game_update_score)
+    tetris_input_get_action                  0x000027b5   Thumb Code    88  tetris_input.o(.text.tetris_input_get_action)
+    tetris_states_display_time               0x00002821   Thumb Code    56  tetris_states.o(.text.tetris_states_display_time)
+    tetris_states_draw_game_mode_menu        0x0000285d   Thumb Code   148  tetris_states.o(.text.tetris_states_draw_game_mode_menu)
+    tetris_states_game_loop                  0x00002949   Thumb Code   152  tetris_states.o(.text.tetris_states_game_loop)
+    tetris_states_get_easy_mode_enabled      0x000029e5   Thumb Code     8  tetris_states.o(.text.tetris_states_get_easy_mode_enabled)
+    tetris_states_handle_ggwp                0x000029ed   Thumb Code    76  tetris_states.o(.text.tetris_states_handle_ggwp)
+    tetris_states_handle_pause               0x00002a5d   Thumb Code   144  tetris_states.o(.text.tetris_states_handle_pause)
+    tetris_states_handle_playing             0x00002b19   Thumb Code   188  tetris_states.o(.text.tetris_states_handle_playing)
+    tetris_states_handle_ready               0x00002be9   Thumb Code   104  tetris_states.o(.text.tetris_states_handle_ready)
+    tetris_states_handle_scoreboard          0x00002c69   Thumb Code    68  tetris_states.o(.text.tetris_states_handle_scoreboard)
+    tetris_states_handle_welcome             0x00002cc5   Thumb Code    52  tetris_states.o(.text.tetris_states_handle_welcome)
+    tetris_states_update                     0x00002d09   Thumb Code    48  tetris_states.o(.text.tetris_states_update)
+    _is_digit                                0x00002d3d   Thumb Code    14  __printf_wp.o(i._is_digit)
+    _fp_init                                 0x00002d4b   Thumb Code    26  fpinit.o(x$fpl$fpinit)
+    __fplib_config_fpu_vfp                   0x00002d63   Thumb Code     0  fpinit.o(x$fpl$fpinit)
+    __fplib_config_pureend_doubles           0x00002d63   Thumb Code     0  fpinit.o(x$fpl$fpinit)
+    Font8x16                                 0x00002dac   Data        2048  image.o(.rodata.Font8x16)
+    WelcomeScreen                            0x000035ac   Data       153600  tetris_images.o(.rodata.WelcomeScreen)
+    backgroundScreenPlay                     0x00028dac   Data       153600  tetris_images.o(.rodata.backgroundScreenPlay)
+    level_cmp                                0x0004e5ac   Data          44  tetris_game.o(.rodata.level_cmp)
+    Region$$Table$$Base                      0x0004e660   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x0004e680   Number         0  anon$$obj.o(Region$$Table)
     __ARM_use_no_argv                        0x20000000   Data           4  main.o(.ARM.use_no_argv)
     SystemCoreClock                          0x20000004   Data           4  system_m480.o(.data..L_MergedGlobals)
     CyclesPerUs                              0x20000008   Data           4  system_m480.o(.data..L_MergedGlobals)
@@ -3162,9 +3162,9 @@ Memory Map of the image
 
   Image Entry point : 0x000001f5
 
-  Load Region LR_IROM1 (Base: 0x00000000, Size: 0x0004e7b0, Max: 0x00080000, ABSOLUTE, COMPRESSED[0x0004e6c8])
+  Load Region LR_IROM1 (Base: 0x00000000, Size: 0x0004e7c0, Max: 0x00080000, ABSOLUTE, COMPRESSED[0x0004e6d8])
 
-    Execution Region ER_IROM1 (Exec base: 0x00000000, Load base: 0x00000000, Size: 0x0004e66c, Max: 0x00080000, ABSOLUTE)
+    Execution Region ER_IROM1 (Exec base: 0x00000000, Load base: 0x00000000, Size: 0x0004e680, Max: 0x00080000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
@@ -3294,11 +3294,11 @@ Memory Map of the image
     0x000012b8   0x000012b8   0x0000000a   Code   RO          299    .text.OUTLINED_FUNCTION_14  tetris_game.o
     0x000012c2   0x000012c2   0x0000000e   Code   RO          301    .text.OUTLINED_FUNCTION_15  tetris_game.o
     0x000012d0   0x000012d0   0x0000000a   Code   RO          126    .text.OUTLINED_FUNCTION_2  main.o
-    0x000012da   0x000012da   0x0000000a   Code   RO          193    .text.OUTLINED_FUNCTION_2  tetris_display.o
-    0x000012e4   0x000012e4   0x0000000e   Code   RO          275    .text.OUTLINED_FUNCTION_2  tetris_game.o
-    0x000012f2   0x000012f2   0x00000016   Code   RO          379    .text.OUTLINED_FUNCTION_2  tetris_states.o
-    0x00001308   0x00001308   0x00000006   Code   RO          128    .text.OUTLINED_FUNCTION_3  main.o
-    0x0000130e   0x0000130e   0x00000008   Code   RO          195    .text.OUTLINED_FUNCTION_3  tetris_display.o
+    0x000012da   0x000012da   0x00000008   Code   RO          193    .text.OUTLINED_FUNCTION_2  tetris_display.o
+    0x000012e2   0x000012e2   0x0000000e   Code   RO          275    .text.OUTLINED_FUNCTION_2  tetris_game.o
+    0x000012f0   0x000012f0   0x00000016   Code   RO          379    .text.OUTLINED_FUNCTION_2  tetris_states.o
+    0x00001306   0x00001306   0x00000006   Code   RO          128    .text.OUTLINED_FUNCTION_3  main.o
+    0x0000130c   0x0000130c   0x0000000a   Code   RO          195    .text.OUTLINED_FUNCTION_3  tetris_display.o
     0x00001316   0x00001316   0x0000000a   Code   RO          277    .text.OUTLINED_FUNCTION_3  tetris_game.o
     0x00001320   0x00001320   0x00000016   Code   RO          381    .text.OUTLINED_FUNCTION_3  tetris_states.o
     0x00001336   0x00001336   0x00000010   Code   RO          130    .text.OUTLINED_FUNCTION_4  main.o
@@ -3338,73 +3338,73 @@ Memory Map of the image
     0x00001a56   0x00001a56   0x00000006   Code   RO          543    .text.ferror        retarget.o
     0x00001a5c   0x00001a5c   0x0000000c   Code   RO          539    .text.fputc         retarget.o
     0x00001a68   0x00001a68   0x00000060   Code   RO          120    .text.main          main.o
-    0x00001ac8   0x00001ac8   0x00000058   Code   RO          183    .text.tetris_display_border  tetris_display.o
-    0x00001b20   0x00001b20   0x0000005c   Code   RO          157    .text.tetris_display_filled_square  tetris_display.o
-    0x00001b7c   0x00001b7c   0x00000044   Code   RO          181    .text.tetris_display_game_status  tetris_display.o
-    0x00001bc0   0x00001bc0   0x0000002c   Code   RO          155    .text.tetris_display_picture  tetris_display.o
-    0x00001bec   0x00001bec   0x00000058   Code   RO          187    .text.tetris_display_score_level  tetris_display.o
-    0x00001c44   0x00001c44   0x00000058   Code   RO          179    .text.tetris_display_sidebar_ui  tetris_display.o
-    0x00001c9c   0x00001c9c   0x00000084   Code   RO          159    .text.tetris_display_square_border  tetris_display.o
-    0x00001d20   0x00001d20   0x0000002a   Code   RO          163    .text.tetris_display_square_column  tetris_display.o
-    0x00001d4a   0x00001d4a   0x0000002a   Code   RO          161    .text.tetris_display_square_row  tetris_display.o
-    0x00001d74   0x00001d74   0x00000044   Code   RO          185    .text.tetris_display_time  tetris_display.o
-    0x00001db8   0x00001db8   0x00000054   Code   RO          265    .text.tetris_game_calculate_ghost_position  tetris_game.o
-    0x00001e0c   0x00001e0c   0x000001a0   Code   RO          237    .text.tetris_game_check_and_clear_lines  tetris_game.o
-    0x00001fac   0x00001fac   0x00000050   Code   RO          225    .text.tetris_game_check_collision  tetris_game.o
-    0x00001ffc   0x00001ffc   0x000000c4   Code   RO          219    .text.tetris_game_create_tetromino  tetris_game.o
-    0x000020c0   0x000020c0   0x00000074   Code   RO          257    .text.tetris_game_display_high_scores  tetris_game.o
-    0x00002134   0x00002134   0x00000054   Code   RO          251    .text.tetris_game_draw_board  tetris_game.o
-    0x00002188   0x00002188   0x0000002a   Code   RO          233    .text.tetris_game_draw_current_shape_rotate  tetris_game.o
-    0x000021b2   0x000021b2   0x00000002   PAD
-    0x000021b4   0x000021b4   0x00000078   Code   RO          267    .text.tetris_game_draw_ghost_piece  tetris_game.o
-    0x0000222c   0x0000222c   0x00000040   Code   RO          243    .text.tetris_game_draw_next_shape  tetris_game.o
-    0x0000226c   0x0000226c   0x00000040   Code   RO          259    .text.tetris_game_draw_tetromino  tetris_game.o
-    0x000022ac   0x000022ac   0x0000003c   Code   RO          231    .text.tetris_game_erase_current_shape_rotate  tetris_game.o
-    0x000022e8   0x000022e8   0x00000054   Code   RO          269    .text.tetris_game_erase_ghost_piece  tetris_game.o
-    0x0000233c   0x0000233c   0x00000034   Code   RO          241    .text.tetris_game_erase_next_shape  tetris_game.o
-    0x00002370   0x00002370   0x00000014   Code   RO          221    .text.tetris_game_get_shape_color  tetris_game.o
-    0x00002384   0x00002384   0x00000088   Code   RO          249    .text.tetris_game_hard_drop  tetris_game.o
-    0x0000240c   0x0000240c   0x00000074   Code   RO          213    .text.tetris_game_init  tetris_game.o
-    0x00002480   0x00002480   0x0000004c   Code   RO          235    .text.tetris_game_lock_tetromino_to_board  tetris_game.o
-    0x000024cc   0x000024cc   0x000000c0   Code   RO          229    .text.tetris_game_move_down  tetris_game.o
-    0x0000258c   0x0000258c   0x0000004c   Code   RO          245    .text.tetris_game_move_left  tetris_game.o
-    0x000025d8   0x000025d8   0x0000004c   Code   RO          247    .text.tetris_game_move_right  tetris_game.o
-    0x00002624   0x00002624   0x0000001c   Code   RO          215    .text.tetris_game_prepare_next_shape  tetris_game.o
-    0x00002640   0x00002640   0x0000000c   Code   RO          223    .text.tetris_game_promote_next_shape  tetris_game.o
-    0x0000264c   0x0000264c   0x00000080   Code   RO          227    .text.tetris_game_rotate_clockwise  tetris_game.o
-    0x000026cc   0x000026cc   0x00000038   Code   RO          255    .text.tetris_game_save_high_score  tetris_game.o
-    0x00002704   0x00002704   0x0000003c   Code   RO          217    .text.tetris_game_spawn_new_tetromino  tetris_game.o
-    0x00002740   0x00002740   0x00000018   Code   RO          253    .text.tetris_game_timer1_set_interval_by_level  tetris_game.o
-    0x00002758   0x00002758   0x00000048   Code   RO          239    .text.tetris_game_update_score  tetris_game.o
-    0x000027a0   0x000027a0   0x0000006c   Code   RO          340    .text.tetris_input_get_action  tetris_input.o
-    0x0000280c   0x0000280c   0x0000003c   Code   RO          353    .text.tetris_states_display_time  tetris_states.o
-    0x00002848   0x00002848   0x000000ec   Code   RO          371    .text.tetris_states_draw_game_mode_menu  tetris_states.o
-    0x00002934   0x00002934   0x0000009c   Code   RO          355    .text.tetris_states_game_loop  tetris_states.o
-    0x000029d0   0x000029d0   0x00000008   Code   RO          373    .text.tetris_states_get_easy_mode_enabled  tetris_states.o
-    0x000029d8   0x000029d8   0x00000070   Code   RO          367    .text.tetris_states_handle_ggwp  tetris_states.o
-    0x00002a48   0x00002a48   0x000000bc   Code   RO          365    .text.tetris_states_handle_pause  tetris_states.o
-    0x00002b04   0x00002b04   0x000000d0   Code   RO          363    .text.tetris_states_handle_playing  tetris_states.o
-    0x00002bd4   0x00002bd4   0x00000080   Code   RO          361    .text.tetris_states_handle_ready  tetris_states.o
-    0x00002c54   0x00002c54   0x0000005c   Code   RO          369    .text.tetris_states_handle_scoreboard  tetris_states.o
-    0x00002cb0   0x00002cb0   0x00000044   Code   RO          359    .text.tetris_states_handle_welcome  tetris_states.o
-    0x00002cf4   0x00002cf4   0x00000034   Code   RO          357    .text.tetris_states_update  tetris_states.o
-    0x00002d28   0x00002d28   0x0000000e   Code   RO          712    i._is_digit         c_w.l(__printf_wp.o)
-    0x00002d36   0x00002d36   0x0000001a   Code   RO          843    x$fpl$fpinit        fz_wm.l(fpinit.o)
-    0x00002d50   0x00002d50   0x00000028   Data   RO          685    .constdata          c_w.l(_printf_hex_int.o)
-    0x00002d78   0x00002d78   0x00000011   Data   RO          720    .constdata          c_w.l(__printf_flags_ss_wp.o)
-    0x00002d89   0x00002d89   0x00000001   PAD
-    0x00002d8a   0x00002d8a   0x0000000e   Data   RO          308    .rodata..Lswitch.table.tetris_game_get_shape_color  tetris_game.o
-    0x00002d98   0x00002d98   0x00000800   Data   RO           66    .rodata.Font8x16    image.o
-    0x00003598   0x00003598   0x00025800   Data   RO          319    .rodata.WelcomeScreen  tetris_images.o
-    0x00028d98   0x00028d98   0x00025800   Data   RO          320    .rodata.backgroundScreenPlay  tetris_images.o
-    0x0004e598   0x0004e598   0x0000002c   Data   RO          306    .rodata.level_cmp   tetris_game.o
-    0x0004e5c4   0x0004e5c4   0x00000002   Data   RO          389    .rodata.str1.1      tetris_states.o
-    0x0004e5c6   0x0004e5c6   0x00000083   Data   RO          547    .rodata.str1.1      retarget.o
-    0x0004e649   0x0004e649   0x00000003   PAD
-    0x0004e64c   0x0004e64c   0x00000020   Data   RO          930    Region$$Table       anon$$obj.o
+    0x00001ac8   0x00001ac8   0x0000005c   Code   RO          183    .text.tetris_display_border  tetris_display.o
+    0x00001b24   0x00001b24   0x0000005c   Code   RO          157    .text.tetris_display_filled_square  tetris_display.o
+    0x00001b80   0x00001b80   0x00000044   Code   RO          181    .text.tetris_display_game_status  tetris_display.o
+    0x00001bc4   0x00001bc4   0x0000002c   Code   RO          155    .text.tetris_display_picture  tetris_display.o
+    0x00001bf0   0x00001bf0   0x00000058   Code   RO          187    .text.tetris_display_score_level  tetris_display.o
+    0x00001c48   0x00001c48   0x00000068   Code   RO          179    .text.tetris_display_sidebar_ui  tetris_display.o
+    0x00001cb0   0x00001cb0   0x00000084   Code   RO          159    .text.tetris_display_square_border  tetris_display.o
+    0x00001d34   0x00001d34   0x0000002a   Code   RO          163    .text.tetris_display_square_column  tetris_display.o
+    0x00001d5e   0x00001d5e   0x0000002a   Code   RO          161    .text.tetris_display_square_row  tetris_display.o
+    0x00001d88   0x00001d88   0x00000044   Code   RO          185    .text.tetris_display_time  tetris_display.o
+    0x00001dcc   0x00001dcc   0x00000054   Code   RO          265    .text.tetris_game_calculate_ghost_position  tetris_game.o
+    0x00001e20   0x00001e20   0x000001a0   Code   RO          237    .text.tetris_game_check_and_clear_lines  tetris_game.o
+    0x00001fc0   0x00001fc0   0x00000050   Code   RO          225    .text.tetris_game_check_collision  tetris_game.o
+    0x00002010   0x00002010   0x000000c4   Code   RO          219    .text.tetris_game_create_tetromino  tetris_game.o
+    0x000020d4   0x000020d4   0x00000074   Code   RO          257    .text.tetris_game_display_high_scores  tetris_game.o
+    0x00002148   0x00002148   0x00000054   Code   RO          251    .text.tetris_game_draw_board  tetris_game.o
+    0x0000219c   0x0000219c   0x0000002a   Code   RO          233    .text.tetris_game_draw_current_shape_rotate  tetris_game.o
+    0x000021c6   0x000021c6   0x00000002   PAD
+    0x000021c8   0x000021c8   0x00000078   Code   RO          267    .text.tetris_game_draw_ghost_piece  tetris_game.o
+    0x00002240   0x00002240   0x00000040   Code   RO          243    .text.tetris_game_draw_next_shape  tetris_game.o
+    0x00002280   0x00002280   0x00000040   Code   RO          259    .text.tetris_game_draw_tetromino  tetris_game.o
+    0x000022c0   0x000022c0   0x0000003c   Code   RO          231    .text.tetris_game_erase_current_shape_rotate  tetris_game.o
+    0x000022fc   0x000022fc   0x00000054   Code   RO          269    .text.tetris_game_erase_ghost_piece  tetris_game.o
+    0x00002350   0x00002350   0x00000034   Code   RO          241    .text.tetris_game_erase_next_shape  tetris_game.o
+    0x00002384   0x00002384   0x00000014   Code   RO          221    .text.tetris_game_get_shape_color  tetris_game.o
+    0x00002398   0x00002398   0x00000088   Code   RO          249    .text.tetris_game_hard_drop  tetris_game.o
+    0x00002420   0x00002420   0x00000074   Code   RO          213    .text.tetris_game_init  tetris_game.o
+    0x00002494   0x00002494   0x0000004c   Code   RO          235    .text.tetris_game_lock_tetromino_to_board  tetris_game.o
+    0x000024e0   0x000024e0   0x000000c0   Code   RO          229    .text.tetris_game_move_down  tetris_game.o
+    0x000025a0   0x000025a0   0x0000004c   Code   RO          245    .text.tetris_game_move_left  tetris_game.o
+    0x000025ec   0x000025ec   0x0000004c   Code   RO          247    .text.tetris_game_move_right  tetris_game.o
+    0x00002638   0x00002638   0x0000001c   Code   RO          215    .text.tetris_game_prepare_next_shape  tetris_game.o
+    0x00002654   0x00002654   0x0000000c   Code   RO          223    .text.tetris_game_promote_next_shape  tetris_game.o
+    0x00002660   0x00002660   0x00000080   Code   RO          227    .text.tetris_game_rotate_clockwise  tetris_game.o
+    0x000026e0   0x000026e0   0x00000038   Code   RO          255    .text.tetris_game_save_high_score  tetris_game.o
+    0x00002718   0x00002718   0x0000003c   Code   RO          217    .text.tetris_game_spawn_new_tetromino  tetris_game.o
+    0x00002754   0x00002754   0x00000018   Code   RO          253    .text.tetris_game_timer1_set_interval_by_level  tetris_game.o
+    0x0000276c   0x0000276c   0x00000048   Code   RO          239    .text.tetris_game_update_score  tetris_game.o
+    0x000027b4   0x000027b4   0x0000006c   Code   RO          340    .text.tetris_input_get_action  tetris_input.o
+    0x00002820   0x00002820   0x0000003c   Code   RO          353    .text.tetris_states_display_time  tetris_states.o
+    0x0000285c   0x0000285c   0x000000ec   Code   RO          371    .text.tetris_states_draw_game_mode_menu  tetris_states.o
+    0x00002948   0x00002948   0x0000009c   Code   RO          355    .text.tetris_states_game_loop  tetris_states.o
+    0x000029e4   0x000029e4   0x00000008   Code   RO          373    .text.tetris_states_get_easy_mode_enabled  tetris_states.o
+    0x000029ec   0x000029ec   0x00000070   Code   RO          367    .text.tetris_states_handle_ggwp  tetris_states.o
+    0x00002a5c   0x00002a5c   0x000000bc   Code   RO          365    .text.tetris_states_handle_pause  tetris_states.o
+    0x00002b18   0x00002b18   0x000000d0   Code   RO          363    .text.tetris_states_handle_playing  tetris_states.o
+    0x00002be8   0x00002be8   0x00000080   Code   RO          361    .text.tetris_states_handle_ready  tetris_states.o
+    0x00002c68   0x00002c68   0x0000005c   Code   RO          369    .text.tetris_states_handle_scoreboard  tetris_states.o
+    0x00002cc4   0x00002cc4   0x00000044   Code   RO          359    .text.tetris_states_handle_welcome  tetris_states.o
+    0x00002d08   0x00002d08   0x00000034   Code   RO          357    .text.tetris_states_update  tetris_states.o
+    0x00002d3c   0x00002d3c   0x0000000e   Code   RO          712    i._is_digit         c_w.l(__printf_wp.o)
+    0x00002d4a   0x00002d4a   0x0000001a   Code   RO          843    x$fpl$fpinit        fz_wm.l(fpinit.o)
+    0x00002d64   0x00002d64   0x00000028   Data   RO          685    .constdata          c_w.l(_printf_hex_int.o)
+    0x00002d8c   0x00002d8c   0x00000011   Data   RO          720    .constdata          c_w.l(__printf_flags_ss_wp.o)
+    0x00002d9d   0x00002d9d   0x00000001   PAD
+    0x00002d9e   0x00002d9e   0x0000000e   Data   RO          308    .rodata..Lswitch.table.tetris_game_get_shape_color  tetris_game.o
+    0x00002dac   0x00002dac   0x00000800   Data   RO           66    .rodata.Font8x16    image.o
+    0x000035ac   0x000035ac   0x00025800   Data   RO          319    .rodata.WelcomeScreen  tetris_images.o
+    0x00028dac   0x00028dac   0x00025800   Data   RO          320    .rodata.backgroundScreenPlay  tetris_images.o
+    0x0004e5ac   0x0004e5ac   0x0000002c   Data   RO          306    .rodata.level_cmp   tetris_game.o
+    0x0004e5d8   0x0004e5d8   0x00000002   Data   RO          389    .rodata.str1.1      tetris_states.o
+    0x0004e5da   0x0004e5da   0x00000083   Data   RO          547    .rodata.str1.1      retarget.o
+    0x0004e65d   0x0004e65d   0x00000003   PAD
+    0x0004e660   0x0004e660   0x00000020   Data   RO          930    Region$$Table       anon$$obj.o
 
 
-    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x0004e670, Size: 0x00001370, Max: 0x00028000, ABSOLUTE, COMPRESSED[0x00000058])
+    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x0004e680, Size: 0x00001370, Max: 0x00028000, ABSOLUTE, COMPRESSED[0x00000058])
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
@@ -3447,21 +3447,21 @@ Image component sizes
 
         28          0          0          0          0      13225   clk.o
        100         12          0          0          4       2636   eadc.o
-       934         92          0          0          6      13863   ebi_lcd_module.o
+       934         92          0          0          6      13855   ebi_lcd_module.o
         52          0          0          0          0       2181   gpio.o
          0          0       2048          0          0        474   image.o
-      2114        176          0          4         14       9348   main.o
+      2114        176          0          4         14       9366   main.o
        454        176        131          0         84       4393   retarget.o
        152         44        500          0       2304        996   startup_m480.o
        104         20          0         44          0       4298   system_m480.o
-       830         76          0          0          0       7501   tetris_display.o
-      2722        128         58        268       1896      14947   tetris_game.o
+       850         84          0          0          0       7527   tetris_display.o
+      2722        128         58        268       1896      14933   tetris_game.o
          0          0     307200          0          0        555   tetris_images.o
        108         20          0          0          0       2119   tetris_input.o
-      1426        278          2          0         11       5668   tetris_states.o
+      1426        278          2          0         11       5666   tetris_states.o
 
     ----------------------------------------------------------------------
-      9032       1022     309974        316       4336      82204   Object Totals
+      9052       1030     309974        316       4336      82224   Object Totals
          0          0         32          0          0          0   (incl. Generated)
          8          0          3          0         17          0   (incl. Padding)
 
@@ -3535,15 +3535,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-     11100       1100     310032        316       4660      83236   Grand Totals
-     11100       1100     310032         88       4660      83236   ELF Image Totals (compressed)
-     11100       1100     310032         88          0          0   ROM Totals
+     11120       1108     310032        316       4660      83256   Grand Totals
+     11120       1108     310032         88       4660      83256   ELF Image Totals (compressed)
+     11120       1108     310032         88          0          0   ROM Totals
 
 ==============================================================================
 
-    Total RO  Size (Code + RO Data)               321132 ( 313.61kB)
+    Total RO  Size (Code + RO Data)               321152 ( 313.62kB)
     Total RW  Size (RW Data + ZI Data)              4976 (   4.86kB)
-    Total ROM Size (Code + RO Data + RW Data)     321220 ( 313.69kB)
+    Total ROM Size (Code + RO Data + RW Data)     321240 ( 313.71kB)
 
 ==============================================================================
 
