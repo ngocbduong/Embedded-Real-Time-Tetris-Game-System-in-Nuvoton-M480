@@ -346,36 +346,3 @@ Input_Action tetris_input_get_action(void) {
     return INPUT_NONE;
 }
 
-/**************************************************************************/ /**
- * @brief    Enhanced input processing with continuous mode support (Legacy)
- * @details  Extended input processing function that previously supported
- *           continuous input modes for auto-repeat functionality. Now
- *           maintained for API compatibility while internally using
- *           single-press interrupt-driven processing.
- *
- * @param[in] continuous_mode_enabled  Legacy parameter (ignored)
- *                                    Previously enabled auto-repeat functionality
- *
- * @return   Input_Action enum representing the detected user action
- *
- * @par Legacy Support:
- * - Parameter maintained for backward compatibility
- * - Continuous mode no longer supported with interrupt-based input
- * - All processing uses single-press semantics
- * - Redirects to standard tetris_input_get_action()
- *
- * @par Migration Notes:
- * - Interrupt-based input provides superior responsiveness
- * - Hardware debouncing eliminates need for software filtering
- * - Single-press semantics prevent unintended rapid-fire actions
- * - Consider using standard tetris_input_get_action() for new code
- *
- * @deprecated Continuous mode functionality removed in favor of
- *            interrupt-driven single-press processing for improved
- *            reliability and deterministic behavior.
- ******************************************************************************/
-Input_Action tetris_input_get_action_with_mode(uint8_t continuous_mode_enabled) {
-    // Continuous mode is no longer supported with interrupt-based input
-    // Parameter kept for compatibility, but always uses single-press mode
-    return tetris_input_get_action();
-}

@@ -56,23 +56,6 @@
 #define MAX_LEVEL 10
 #define MAX_HIGH_SCORES 5
 
-/*==============================================================================
- * COLOR SYSTEM - STANDARD TETRIS PALETTE
- *
- * @note RGB565 color definitions following classic Tetris color conventions.
- *       Each piece type has a distinctive color for visual identification.
- *       Colors optimized for LCD display characteristics.
- *============================================================================*/
-#define BACKGROUND_COLOR 0x18e5  // Match welcome screen background
-
-// Standard Tetris Colors (RGB565 format)
-#define COLOR_CYAN    0x07FF  // I-piece - Light blue/cyan
-#define COLOR_BLUE    0x001F  // J-piece - Dark blue
-#define COLOR_ORANGE  0xFC00  // L-piece - Orange
-#define COLOR_YELLOW  0xFFE0  // O-piece - Yellow
-#define COLOR_GREEN   0x07E0  // S-piece - Green
-#define COLOR_PURPLE  0xF81F  // T-piece - Purple/Magenta
-#define COLOR_RED     0xF800  // Z-piece - Red
 
 
 /*==============================================================================
@@ -82,7 +65,6 @@
  *       standard pieces and potential extensions for enhanced gameplay.
  *============================================================================*/
 #define TOTAL_SHAPES 7
-#define STANDARD_SHAPES 7
 
 /*==============================================================================
  * CORE DATA STRUCTURES

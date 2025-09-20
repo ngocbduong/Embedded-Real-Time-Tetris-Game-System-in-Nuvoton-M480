@@ -140,13 +140,5 @@ uint8_t tetris_input_is_sw1_pressed(void);
 
 uint8_t tetris_input_is_sw3_pressed(void);
 
-/*==============================================================================
- * LEGACY API COMPATIBILITY FUNCTIONS
- *
- * @note Maintained for backward compatibility with existing code that
- *       may depend on previous API versions. New implementations should
- *       prefer the standard input processing functions.
- *============================================================================*/
-Input_Action tetris_input_get_action_with_mode(uint8_t continuous_mode_enabled);
 
 #endif

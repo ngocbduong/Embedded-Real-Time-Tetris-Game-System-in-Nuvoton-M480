@@ -373,11 +373,7 @@ uint16_t tetris_game_get_shape_color(int shapeIndex) {
  * @note Enhanced from Sample/KEIL/gameLogic.c with mode-based selection
  */
 void tetris_game_prepare_next_shape() {
-    if (tetris_states_get_easy_mode_enabled()) {
         nextShapeIndex = rand() % TOTAL_SHAPES; // Choose from all shapes including special
-    } else {
-        nextShapeIndex = rand() % STANDARD_SHAPES; // Choose only from standard shapes
-    }
 }
 
 /**

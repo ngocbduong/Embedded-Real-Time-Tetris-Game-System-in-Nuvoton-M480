@@ -30,7 +30,321 @@ Project File Date:  09/19/2025
 <h2>Output:</h2>
 *** Using Compiler 'V6.22', folder: 'C:\Users\admin\AppData\Local\Keil_v5\ARM\ARMCLANG\Bin'
 Rebuild target 'A3'
+tetris_display.c(25): warning: In file included from...
+.\tetris_display.h(82): warning: 'C_WHITE' macro redefined [-Wmacro-redefined]
+   82 | #define C_WHITE     0xcebe  // Text - Primary text, soft white with lavender tint
+      |         ^
+.\EBI_LCD_Module.h(47): note: previous definition is here
+   47 | #define C_WHITE     0xFFFF
+      |         ^
+tetris_display.c(25): warning: In file included from...
+.\tetris_display.h(83): warning: 'C_BLACK' macro redefined [-Wmacro-redefined]
+   83 | #define C_BLACK     0x18e5  // Match background - unified background color
+      |         ^
+.\EBI_LCD_Module.h(48): note: previous definition is here
+   48 | #define C_BLACK     0x0000
+      |         ^
+tetris_display.c(25): warning: In file included from...
+.\tetris_display.h(84): warning: 'C_BLUE' macro redefined [-Wmacro-redefined]
+   84 | #define C_BLUE      0x8dbf  // Blue - Primary blue accent
+      |         ^
+.\EBI_LCD_Module.h(49): note: previous definition is here
+   49 | #define C_BLUE      0x001F
+      |         ^
+tetris_display.c(25): warning: In file included from...
+.\tetris_display.h(85): warning: 'C_BLUE2' macro redefined [-Wmacro-redefined]
+   85 | #define C_BLUE2     0x8dbf  // Blue - Primary blue accent
+      |         ^
+.\EBI_LCD_Module.h(50): note: previous definition is here
+   50 | #define C_BLUE2     0x051F
+      |         ^
+tetris_display.c(25): warning: In file included from...
+.\tetris_display.h(86): warning: 'C_RED' macro redefined [-Wmacro-redefined]
+   86 | #define C_RED       0xf455  // Red - For errors, warnings, strong highlights
+      |         ^
+.\EBI_LCD_Module.h(51): note: previous definition is here
+   51 | #define C_RED       0xF800
+      |         ^
+tetris_display.c(25): warning: In file included from...
+.\tetris_display.h(87): warning: 'C_MAGENTA' macro redefined [-Wmacro-redefined]
+   87 | #define C_MAGENTA   0xf61c  // Pink - Sweet pink, standout accents
+      |         ^
+.\EBI_LCD_Module.h(52): note: previous definition is here
+   52 | #define C_MAGENTA   0xF81F
+      |         ^
+tetris_display.c(25): warning: In file included from...
+.\tetris_display.h(88): warning: 'C_GREEN' macro redefined [-Wmacro-redefined]
+   88 | #define C_GREEN     0xa714  // Green - Calming green, success indicators
+      |         ^
+.\EBI_LCD_Module.h(53): note: previous definition is here
+   53 | #define C_GREEN     0x07E0
+      |         ^
+tetris_display.c(25): warning: In file included from...
+.\tetris_display.h(89): warning: 'C_CYAN' macro redefined [-Wmacro-redefined]
+   89 | #define C_CYAN      0x8efd  // Sky - Bright cyan, airy feel
+      |         ^
+.\EBI_LCD_Module.h(54): note: previous definition is here
+   54 | #define C_CYAN      0x7FFF
+      |         ^
+tetris_display.c(25): warning: In file included from...
+.\tetris_display.h(90): warning: 'C_YELLOW' macro redefined [-Wmacro-redefined]
+   90 | #define C_YELLOW    0xff15  // Yellow - Gentle yellow, warnings/annotations
+      |         ^
+.\EBI_LCD_Module.h(55): note: previous definition is here
+   55 | #define C_YELLOW    0xFFE0
+      |         ^
+tetris_display.c(288): warning: format specifies type 'unsigned long' but the argument has type 'uint32_t' (aka 'unsigned int') [-Wformat]
+  288 |     sprintf(buffer, "%lu", high_score);
+      |                      ~~~   ^~~~~~~~~~
+      |                      %u
+tetris_display.c(493): warning: format specifies type 'unsigned long' but the argument has type 'uint32_t' (aka 'unsigned int') [-Wformat]
+  493 |     sprintf(buffer, "%lu", score);
+      |                      ~~~   ^~~~~
+      |                      %u
+11 warnings generated.
+compiling tetris_display.c...
 assembling startup_M480.s...
+Library/StdDriver/src/eadc.c(9): warning: In file included from...
+./Library/Device/Nuvoton/M480/Include\NuMicro.h(12): warning: In file included from...
+./Library/Device/Nuvoton/M480/Include\M480.h(691): warning: In file included from...
+./Library/StdDriver/inc\opa.h(153): warning: unused parameter 'u32ClockSel' [-Wunused-parameter]
+  153 |                                         uint32_t u32ClockSel,
+      |                                                  ^
+1 warning generated.
+compiling eadc.c...
+main.c(22): warning: In file included from...
+./Library/Device/Nuvoton/M480/Include\NuMicro.h(12): warning: In file included from...
+./Library/Device/Nuvoton/M480/Include\M480.h(691): warning: In file included from...
+./Library/StdDriver/inc\opa.h(153): warning: unused parameter 'u32ClockSel' [-Wunused-parameter]
+  153 |                                         uint32_t u32ClockSel,
+      |                                                  ^
+main.c(25): warning: In file included from...
+.\tetris_states.h(49): warning: In file included from...
+.\tetris_game.h(34): warning: In file included from...
+.\tetris_display.h(82): warning: 'C_WHITE' macro redefined [-Wmacro-redefined]
+   82 | #define C_WHITE     0xcebe  // Text - Primary text, soft white with lavender tint
+      |         ^
+.\EBI_LCD_Module.h(47): note: previous definition is here
+   47 | #define C_WHITE     0xFFFF
+      |         ^
+main.c(25): warning: In file included from...
+.\tetris_states.h(49): warning: In file included from...
+.\tetris_game.h(34): warning: In file included from...
+.\tetris_display.h(83): warning: 'C_BLACK' macro redefined [-Wmacro-redefined]
+   83 | #define C_BLACK     0x18e5  // Match background - unified background color
+      |         ^
+.\EBI_LCD_Module.h(48): note: previous definition is here
+   48 | #define C_BLACK     0x0000
+      |         ^
+main.c(25): warning: In file included from...
+.\tetris_states.h(49): warning: In file included from...
+.\tetris_game.h(34): warning: In file included from...
+.\tetris_display.h(84): warning: 'C_BLUE' macro redefined [-Wmacro-redefined]
+   84 | #define C_BLUE      0x8dbf  // Blue - Primary blue accent
+      |         ^
+.\EBI_LCD_Module.h(49): note: previous definition is here
+   49 | #define C_BLUE      0x001F
+      |         ^
+main.c(25): warning: In file included from...
+.\tetris_states.h(49): warning: In file included from...
+.\tetris_game.h(34): warning: In file included from...
+.\tetris_display.h(85): warning: 'C_BLUE2' macro redefined [-Wmacro-redefined]
+   85 | #define C_BLUE2     0x8dbf  // Blue - Primary blue accent
+      |         ^
+.\EBI_LCD_Module.h(50): note: previous definition is here
+   50 | #define C_BLUE2     0x051F
+      |         ^
+main.c(25): warning: In file included from...
+.\tetris_states.h(49): warning: In file included from...
+.\tetris_game.h(34): warning: In file included from...
+.\tetris_display.h(86): warning: 'C_RED' macro redefined [-Wmacro-redefined]
+   86 | #define C_RED       0xf455  // Red - For errors, warnings, strong highlights
+      |         ^
+.\EBI_LCD_Module.h(51): note: previous definition is here
+   51 | #define C_RED       0xF800
+      |         ^
+main.c(25): warning: In file included from...
+.\tetris_states.h(49): warning: In file included from...
+.\tetris_game.h(34): warning: In file included from...
+.\tetris_display.h(87): warning: 'C_MAGENTA' macro redefined [-Wmacro-redefined]
+   87 | #define C_MAGENTA   0xf61c  // Pink - Sweet pink, standout accents
+      |         ^
+.\EBI_LCD_Module.h(52): note: previous definition is here
+   52 | #define C_MAGENTA   0xF81F
+      |         ^
+main.c(25): warning: In file included from...
+.\tetris_states.h(49): warning: In file included from...
+.\tetris_game.h(34): warning: In file included from...
+.\tetris_display.h(88): warning: 'C_GREEN' macro redefined [-Wmacro-redefined]
+   88 | #define C_GREEN     0xa714  // Green - Calming green, success indicators
+      |         ^
+.\EBI_LCD_Module.h(53): note: previous definition is here
+   53 | #define C_GREEN     0x07E0
+      |         ^
+main.c(25): warning: In file included from...
+.\tetris_states.h(49): warning: In file included from...
+.\tetris_game.h(34): warning: In file included from...
+.\tetris_display.h(89): warning: 'C_CYAN' macro redefined [-Wmacro-redefined]
+   89 | #define C_CYAN      0x8efd  // Sky - Bright cyan, airy feel
+      |         ^
+.\EBI_LCD_Module.h(54): note: previous definition is here
+   54 | #define C_CYAN      0x7FFF
+      |         ^
+main.c(25): warning: In file included from...
+.\tetris_states.h(49): warning: In file included from...
+.\tetris_game.h(34): warning: In file included from...
+.\tetris_display.h(90): warning: 'C_YELLOW' macro redefined [-Wmacro-redefined]
+   90 | #define C_YELLOW    0xff15  // Yellow - Gentle yellow, warnings/annotations
+      |         ^
+.\EBI_LCD_Module.h(55): note: previous definition is here
+   55 | #define C_YELLOW    0xFFE0
+      |         ^
+main.c(48): warning: 'DEBOUNCE_DELAY_MS' macro redefined [-Wmacro-redefined]
+   48 | #define DEBOUNCE_DELAY_MS 250   //Debounce delay time (REDUCED for better sensitivity)
+      |         ^
+.\tetris_input.h(56): note: previous definition is here
+   56 | #define DEBOUNCE_DELAY_MS 300  // Aggressive debouncing to prevent double signals from noisy joystick
+      |         ^
+11 warnings generated.
+compiling main.c...
+Library/StdDriver/src/ebi.c(9): warning: In file included from...
+./Library/Device/Nuvoton/M480/Include\NuMicro.h(12): warning: In file included from...
+./Library/Device/Nuvoton/M480/Include\M480.h(691): warning: In file included from...
+./Library/StdDriver/inc\opa.h(153): warning: unused parameter 'u32ClockSel' [-Wunused-parameter]
+  153 |                                         uint32_t u32ClockSel,
+      |                                                  ^
+1 warning generated.
+compiling ebi.c...
+image_16x32.c(20): warning: In file included from...
+./Library/Device/Nuvoton/M480/Include\NuMicro.h(12): warning: In file included from...
+./Library/Device/Nuvoton/M480/Include\M480.h(691): warning: In file included from...
+./Library/StdDriver/inc\opa.h(153): warning: unused parameter 'u32ClockSel' [-Wunused-parameter]
+  153 |                                         uint32_t u32ClockSel,
+      |                                                  ^
+1 warning generated.
+compiling image_16x32.c...
+tetris_states.c(36): warning: In file included from...
+.\tetris_states.h(49): warning: In file included from...
+.\tetris_game.h(34): warning: In file included from...
+.\tetris_display.h(82): warning: 'C_WHITE' macro redefined [-Wmacro-redefined]
+   82 | #define C_WHITE     0xcebe  // Text - Primary text, soft white with lavender tint
+      |         ^
+.\EBI_LCD_Module.h(47): note: previous definition is here
+   47 | #define C_WHITE     0xFFFF
+      |         ^
+tetris_states.c(36): warning: In file included from...
+.\tetris_states.h(49): warning: In file included from...
+.\tetris_game.h(34): warning: In file included from...
+.\tetris_display.h(83): warning: 'C_BLACK' macro redefined [-Wmacro-redefined]
+   83 | #define C_BLACK     0x18e5  // Match background - unified background color
+      |         ^
+.\EBI_LCD_Module.h(48): note: previous definition is here
+   48 | #define C_BLACK     0x0000
+      |         ^
+tetris_states.c(36): warning: In file included from...
+.\tetris_states.h(49): warning: In file included from...
+.\tetris_game.h(34): warning: In file included from...
+.\tetris_display.h(84): warning: 'C_BLUE' macro redefined [-Wmacro-redefined]
+   84 | #define C_BLUE      0x8dbf  // Blue - Primary blue accent
+      |         ^
+.\EBI_LCD_Module.h(49): note: previous definition is here
+   49 | #define C_BLUE      0x001F
+      |         ^
+tetris_states.c(36): warning: In file included from...
+.\tetris_states.h(49): warning: In file included from...
+.\tetris_game.h(34): warning: In file included from...
+.\tetris_display.h(85): warning: 'C_BLUE2' macro redefined [-Wmacro-redefined]
+   85 | #define C_BLUE2     0x8dbf  // Blue - Primary blue accent
+      |         ^
+.\EBI_LCD_Module.h(50): note: previous definition is here
+   50 | #define C_BLUE2     0x051F
+      |         ^
+tetris_states.c(36): warning: In file included from...
+.\tetris_states.h(49): warning: In file included from...
+.\tetris_game.h(34): warning: In file included from...
+.\tetris_display.h(86): warning: 'C_RED' macro redefined [-Wmacro-redefined]
+   86 | #define C_RED       0xf455  // Red - For errors, warnings, strong highlights
+      |         ^
+.\EBI_LCD_Module.h(51): note: previous definition is here
+   51 | #define C_RED       0xF800
+      |         ^
+tetris_states.c(36): warning: In file included from...
+.\tetris_states.h(49): warning: In file included from...
+.\tetris_game.h(34): warning: In file included from...
+.\tetris_display.h(87): warning: 'C_MAGENTA' macro redefined [-Wmacro-redefined]
+   87 | #define C_MAGENTA   0xf61c  // Pink - Sweet pink, standout accents
+      |         ^
+.\EBI_LCD_Module.h(52): note: previous definition is here
+   52 | #define C_MAGENTA   0xF81F
+      |         ^
+tetris_states.c(36): warning: In file included from...
+.\tetris_states.h(49): warning: In file included from...
+.\tetris_game.h(34): warning: In file included from...
+.\tetris_display.h(88): warning: 'C_GREEN' macro redefined [-Wmacro-redefined]
+   88 | #define C_GREEN     0xa714  // Green - Calming green, success indicators
+      |         ^
+.\EBI_LCD_Module.h(53): note: previous definition is here
+   53 | #define C_GREEN     0x07E0
+      |         ^
+tetris_states.c(36): warning: In file included from...
+.\tetris_states.h(49): warning: In file included from...
+.\tetris_game.h(34): warning: In file included from...
+.\tetris_display.h(89): warning: 'C_CYAN' macro redefined [-Wmacro-redefined]
+   89 | #define C_CYAN      0x8efd  // Sky - Bright cyan, airy feel
+      |         ^
+.\EBI_LCD_Module.h(54): note: previous definition is here
+   54 | #define C_CYAN      0x7FFF
+      |         ^
+tetris_states.c(36): warning: In file included from...
+.\tetris_states.h(49): warning: In file included from...
+.\tetris_game.h(34): warning: In file included from...
+.\tetris_display.h(90): warning: 'C_YELLOW' macro redefined [-Wmacro-redefined]
+   90 | #define C_YELLOW    0xff15  // Yellow - Gentle yellow, warnings/annotations
+      |         ^
+.\EBI_LCD_Module.h(55): note: previous definition is here
+   55 | #define C_YELLOW    0xFFE0
+      |         ^
+tetris_states.c(36): warning: In file included from...
+.\tetris_states.h(51): warning: In file included from...
+.\tetris_input.h(46): warning: In file included from...
+./Library/Device/Nuvoton/M480/Include\NuMicro.h(12): warning: In file included from...
+./Library/Device/Nuvoton/M480/Include\M480.h(691): warning: In file included from...
+./Library/StdDriver/inc\opa.h(153): warning: unused parameter 'u32ClockSel' [-Wunused-parameter]
+  153 |                                         uint32_t u32ClockSel,
+      |                                                  ^
+tetris_states.c(87): warning: unused variable 'last_auto_drop_time' [-Wunused-variable]
+   87 | static uint32_t last_auto_drop_time = 0; // For tetromino auto-drop timing
+      |                 ^~~~~~~~~~~~~~~~~~~
+11 warnings generated.
+compiling tetris_states.c...
+EBI_LCD_Module.c(16): warning: In file included from...
+./Library/Device/Nuvoton/M480/Include\NuMicro.h(12): warning: In file included from...
+./Library/Device/Nuvoton/M480/Include\M480.h(691): warning: In file included from...
+./Library/StdDriver/inc\opa.h(153): warning: unused parameter 'u32ClockSel' [-Wunused-parameter]
+  153 |                                         uint32_t u32ClockSel,
+      |                                                  ^
+1 warning generated.
+compiling EBI_LCD_Module.c...
+Library/Device/Nuvoton/M480/Source/system_M480.c(10): warning: In file included from...
+./Library/Device/Nuvoton/M480/Include\NuMicro.h(12): warning: In file included from...
+./Library/Device/Nuvoton/M480/Include\M480.h(691): warning: In file included from...
+./Library/StdDriver/inc\opa.h(153): warning: unused parameter 'u32ClockSel' [-Wunused-parameter]
+  153 |                                         uint32_t u32ClockSel,
+      |                                                  ^
+1 warning generated.
+compiling system_M480.c...
+tetris_input.c(35): warning: In file included from...
+.\tetris_input.h(46): warning: In file included from...
+./Library/Device/Nuvoton/M480/Include\NuMicro.h(12): warning: In file included from...
+./Library/Device/Nuvoton/M480/Include\M480.h(691): warning: In file included from...
+./Library/StdDriver/inc\opa.h(153): warning: unused parameter 'u32ClockSel' [-Wunused-parameter]
+  153 |                                         uint32_t u32ClockSel,
+      |                                                  ^
+tetris_input.c(377): warning: unused parameter 'continuous_mode_enabled' [-Wunused-parameter]
+  377 | Input_Action tetris_input_get_action_with_mode(uint8_t continuous_mode_enabled) {
+      |                                                        ^
+2 warnings generated.
+compiling tetris_input.c...
 Library/StdDriver/src/gpio.c(10): warning: In file included from...
 ./Library/Device/Nuvoton/M480/Include\NuMicro.h(12): warning: In file included from...
 ./Library/Device/Nuvoton/M480/Include\M480.h(691): warning: In file included from...
@@ -47,553 +361,85 @@ image.c(19): warning: In file included from...
       |                                                  ^
 1 warning generated.
 compiling image.c...
-tetris_input.c(35): warning: In file included from...
-.\tetris_input.h(46): warning: In file included from...
-./Library/Device/Nuvoton/M480/Include\NuMicro.h(12): warning: In file included from...
-./Library/Device/Nuvoton/M480/Include\M480.h(691): warning: In file included from...
-./Library/StdDriver/inc\opa.h(153): warning: unused parameter 'u32ClockSel' [-Wunused-parameter]
-  153 |                                         uint32_t u32ClockSel,
-      |                                                  ^
-tetris_input.c(377): warning: unused parameter 'continuous_mode_enabled' [-Wunused-parameter]
-  377 | Input_Action tetris_input_get_action_with_mode(uint8_t continuous_mode_enabled) {
-      |                                                        ^
-2 warnings generated.
-compiling tetris_input.c...
-Library/Device/Nuvoton/M480/Source/system_M480.c(10): warning: In file included from...
+Library/StdDriver/src/clk.c(10): warning: In file included from...
 ./Library/Device/Nuvoton/M480/Include\NuMicro.h(12): warning: In file included from...
 ./Library/Device/Nuvoton/M480/Include\M480.h(691): warning: In file included from...
 ./Library/StdDriver/inc\opa.h(153): warning: unused parameter 'u32ClockSel' [-Wunused-parameter]
   153 |                                         uint32_t u32ClockSel,
       |                                                  ^
 1 warning generated.
-compiling system_M480.c...
-tetris_display.c(25): warning: In file included from...
-.\tetris_display.h(77): warning: 'C_WHITE' macro redefined [-Wmacro-redefined]
-   77 | #define C_WHITE     0xcebe  // Text - Primary text, soft white with lavender tint
-      |         ^
-.\EBI_LCD_Module.h(47): note: previous definition is here
-   47 | #define C_WHITE     0xFFFF
-      |         ^
-tetris_display.c(25): warning: In file included from...
-.\tetris_display.h(78): warning: 'C_BLACK' macro redefined [-Wmacro-redefined]
-   78 | #define C_BLACK     0x18e5  // Match background - unified background color
-      |         ^
-.\EBI_LCD_Module.h(48): note: previous definition is here
-   48 | #define C_BLACK     0x0000
-      |         ^
-tetris_display.c(25): warning: In file included from...
-.\tetris_display.h(79): warning: 'C_BLUE' macro redefined [-Wmacro-redefined]
-   79 | #define C_BLUE      0x8dbf  // Blue - Primary blue accent
-      |         ^
-.\EBI_LCD_Module.h(49): note: previous definition is here
-   49 | #define C_BLUE      0x001F
-      |         ^
-tetris_display.c(25): warning: In file included from...
-.\tetris_display.h(80): warning: 'C_BLUE2' macro redefined [-Wmacro-redefined]
-   80 | #define C_BLUE2     0x8dbf  // Blue - Primary blue accent
-      |         ^
-.\EBI_LCD_Module.h(50): note: previous definition is here
-   50 | #define C_BLUE2     0x051F
-      |         ^
-tetris_display.c(25): warning: In file included from...
-.\tetris_display.h(81): warning: 'C_RED' macro redefined [-Wmacro-redefined]
-   81 | #define C_RED       0xf455  // Red - For errors, warnings, strong highlights
-      |         ^
-.\EBI_LCD_Module.h(51): note: previous definition is here
-   51 | #define C_RED       0xF800
-      |         ^
-tetris_display.c(25): warning: In file included from...
-.\tetris_display.h(82): warning: 'C_MAGENTA' macro redefined [-Wmacro-redefined]
-   82 | #define C_MAGENTA   0xf61c  // Pink - Sweet pink, standout accents
-      |         ^
-.\EBI_LCD_Module.h(52): note: previous definition is here
-   52 | #define C_MAGENTA   0xF81F
-      |         ^
-tetris_display.c(25): warning: In file included from...
-.\tetris_display.h(83): warning: 'C_GREEN' macro redefined [-Wmacro-redefined]
-   83 | #define C_GREEN     0xa714  // Green - Calming green, success indicators
-      |         ^
-.\EBI_LCD_Module.h(53): note: previous definition is here
-   53 | #define C_GREEN     0x07E0
-      |         ^
-tetris_display.c(25): warning: In file included from...
-.\tetris_display.h(84): warning: 'C_CYAN' macro redefined [-Wmacro-redefined]
-   84 | #define C_CYAN      0x8efd  // Sky - Bright cyan, airy feel
-      |         ^
-.\EBI_LCD_Module.h(54): note: previous definition is here
-   54 | #define C_CYAN      0x7FFF
-      |         ^
-tetris_display.c(25): warning: In file included from...
-.\tetris_display.h(85): warning: 'C_YELLOW' macro redefined [-Wmacro-redefined]
-   85 | #define C_YELLOW    0xff15  // Yellow - Gentle yellow, warnings/annotations
-      |         ^
-.\EBI_LCD_Module.h(55): note: previous definition is here
-   55 | #define C_YELLOW    0xFFE0
-      |         ^
-tetris_display.c(517): warning: format specifies type 'unsigned long' but the argument has type 'uint32_t' (aka 'unsigned int') [-Wformat]
-  517 |     sprintf(buffer, "%lu", high_score);
-      |                      ~~~   ^~~~~~~~~~
-      |                      %u
-tetris_display.c(722): warning: format specifies type 'unsigned long' but the argument has type 'uint32_t' (aka 'unsigned int') [-Wformat]
-  722 |     sprintf(buffer, "%lu", score);
-      |                      ~~~   ^~~~~
-      |                      %u
-11 warnings generated.
-compiling tetris_display.c...
-Library/StdDriver/src/eadc.c(9): warning: In file included from...
-./Library/Device/Nuvoton/M480/Include\NuMicro.h(12): warning: In file included from...
-./Library/Device/Nuvoton/M480/Include\M480.h(691): warning: In file included from...
-./Library/StdDriver/inc\opa.h(153): warning: unused parameter 'u32ClockSel' [-Wunused-parameter]
-  153 |                                         uint32_t u32ClockSel,
-      |                                                  ^
-1 warning generated.
-compiling eadc.c...
-image_16x32.c(20): warning: In file included from...
-./Library/Device/Nuvoton/M480/Include\NuMicro.h(12): warning: In file included from...
-./Library/Device/Nuvoton/M480/Include\M480.h(691): warning: In file included from...
-./Library/StdDriver/inc\opa.h(153): warning: unused parameter 'u32ClockSel' [-Wunused-parameter]
-  153 |                                         uint32_t u32ClockSel,
-      |                                                  ^
-1 warning generated.
-compiling image_16x32.c...
-Library/StdDriver/src/ebi.c(9): warning: In file included from...
-./Library/Device/Nuvoton/M480/Include\NuMicro.h(12): warning: In file included from...
-./Library/Device/Nuvoton/M480/Include\M480.h(691): warning: In file included from...
-./Library/StdDriver/inc\opa.h(153): warning: unused parameter 'u32ClockSel' [-Wunused-parameter]
-  153 |                                         uint32_t u32ClockSel,
-      |                                                  ^
-1 warning generated.
-compiling ebi.c...
-main.c(22): warning: In file included from...
-./Library/Device/Nuvoton/M480/Include\NuMicro.h(12): warning: In file included from...
-./Library/Device/Nuvoton/M480/Include\M480.h(691): warning: In file included from...
-./Library/StdDriver/inc\opa.h(153): warning: unused parameter 'u32ClockSel' [-Wunused-parameter]
-  153 |                                         uint32_t u32ClockSel,
-      |                                                  ^
-main.c(25): warning: In file included from...
-.\tetris_states.h(49): warning: In file included from...
-.\tetris_game.h(34): warning: In file included from...
-.\tetris_display.h(77): warning: 'C_WHITE' macro redefined [-Wmacro-redefined]
-   77 | #define C_WHITE     0xcebe  // Text - Primary text, soft white with lavender tint
-      |         ^
-.\EBI_LCD_Module.h(47): note: previous definition is here
-   47 | #define C_WHITE     0xFFFF
-      |         ^
-main.c(25): warning: In file included from...
-.\tetris_states.h(49): warning: In file included from...
-.\tetris_game.h(34): warning: In file included from...
-.\tetris_display.h(78): warning: 'C_BLACK' macro redefined [-Wmacro-redefined]
-   78 | #define C_BLACK     0x18e5  // Match background - unified background color
-      |         ^
-.\EBI_LCD_Module.h(48): note: previous definition is here
-   48 | #define C_BLACK     0x0000
-      |         ^
-main.c(25): warning: In file included from...
-.\tetris_states.h(49): warning: In file included from...
-.\tetris_game.h(34): warning: In file included from...
-.\tetris_display.h(79): warning: 'C_BLUE' macro redefined [-Wmacro-redefined]
-   79 | #define C_BLUE      0x8dbf  // Blue - Primary blue accent
-      |         ^
-.\EBI_LCD_Module.h(49): note: previous definition is here
-   49 | #define C_BLUE      0x001F
-      |         ^
-main.c(25): warning: In file included from...
-.\tetris_states.h(49): warning: In file included from...
-.\tetris_game.h(34): warning: In file included from...
-.\tetris_display.h(80): warning: 'C_BLUE2' macro redefined [-Wmacro-redefined]
-   80 | #define C_BLUE2     0x8dbf  // Blue - Primary blue accent
-      |         ^
-.\EBI_LCD_Module.h(50): note: previous definition is here
-   50 | #define C_BLUE2     0x051F
-      |         ^
-main.c(25): warning: In file included from...
-.\tetris_states.h(49): warning: In file included from...
-.\tetris_game.h(34): warning: In file included from...
-.\tetris_display.h(81): warning: 'C_RED' macro redefined [-Wmacro-redefined]
-   81 | #define C_RED       0xf455  // Red - For errors, warnings, strong highlights
-      |         ^
-.\EBI_LCD_Module.h(51): note: previous definition is here
-   51 | #define C_RED       0xF800
-      |         ^
-main.c(25): warning: In file included from...
-.\tetris_states.h(49): warning: In file included from...
-.\tetris_game.h(34): warning: In file included from...
-.\tetris_display.h(82): warning: 'C_MAGENTA' macro redefined [-Wmacro-redefined]
-   82 | #define C_MAGENTA   0xf61c  // Pink - Sweet pink, standout accents
-      |         ^
-.\EBI_LCD_Module.h(52): note: previous definition is here
-   52 | #define C_MAGENTA   0xF81F
-      |         ^
-main.c(25): warning: In file included from...
-.\tetris_states.h(49): warning: In file included from...
-.\tetris_game.h(34): warning: In file included from...
-.\tetris_display.h(83): warning: 'C_GREEN' macro redefined [-Wmacro-redefined]
-   83 | #define C_GREEN     0xa714  // Green - Calming green, success indicators
-      |         ^
-.\EBI_LCD_Module.h(53): note: previous definition is here
-   53 | #define C_GREEN     0x07E0
-      |         ^
-main.c(25): warning: In file included from...
-.\tetris_states.h(49): warning: In file included from...
-.\tetris_game.h(34): warning: In file included from...
-.\tetris_display.h(84): warning: 'C_CYAN' macro redefined [-Wmacro-redefined]
-   84 | #define C_CYAN      0x8efd  // Sky - Bright cyan, airy feel
-      |         ^
-.\EBI_LCD_Module.h(54): note: previous definition is here
-   54 | #define C_CYAN      0x7FFF
-      |         ^
-main.c(25): warning: In file included from...
-.\tetris_states.h(49): warning: In file included from...
-.\tetris_game.h(34): warning: In file included from...
-.\tetris_display.h(85): warning: 'C_YELLOW' macro redefined [-Wmacro-redefined]
-   85 | #define C_YELLOW    0xff15  // Yellow - Gentle yellow, warnings/annotations
-      |         ^
-.\EBI_LCD_Module.h(55): note: previous definition is here
-   55 | #define C_YELLOW    0xFFE0
-      |         ^
-main.c(25): warning: In file included from...
-.\tetris_states.h(49): warning: In file included from...
-.\tetris_game.h(69): warning: 'COLOR_CYAN' macro redefined [-Wmacro-redefined]
-   69 | #define COLOR_CYAN    0x07FF  // I-piece - Light blue/cyan
-      |         ^
-.\tetris_display.h(108): note: previous definition is here
-  108 | #define COLOR_CYAN    0x8efd  // I shape - Sky - Bright cyan, airy feel
-      |         ^
-main.c(25): warning: In file included from...
-.\tetris_states.h(49): warning: In file included from...
-.\tetris_game.h(70): warning: 'COLOR_BLUE' macro redefined [-Wmacro-redefined]
-   70 | #define COLOR_BLUE    0x001F  // J-piece - Dark blue
-      |         ^
-.\tetris_display.h(109): note: previous definition is here
-  109 | #define COLOR_BLUE    0x8dbf  // J shape - Blue - Primary blue accent  
-      |         ^
-main.c(25): warning: In file included from...
-.\tetris_states.h(49): warning: In file included from...
-.\tetris_game.h(71): warning: 'COLOR_ORANGE' macro redefined [-Wmacro-redefined]
-   71 | #define COLOR_ORANGE  0xFC00  // L-piece - Orange
-      |         ^
-.\tetris_display.h(110): note: previous definition is here
-  110 | #define COLOR_ORANGE  0xfd90  // L shape - Peach - Warm orange highlight
-      |         ^
-main.c(25): warning: In file included from...
-.\tetris_states.h(49): warning: In file included from...
-.\tetris_game.h(72): warning: 'COLOR_YELLOW' macro redefined [-Wmacro-redefined]
-   72 | #define COLOR_YELLOW  0xFFE0  // O-piece - Yellow
-      |         ^
-.\tetris_display.h(111): note: previous definition is here
-  111 | #define COLOR_YELLOW  0xff15  // O shape - Yellow - Gentle yellow
-      |         ^
-main.c(25): warning: In file included from...
-.\tetris_states.h(49): warning: In file included from...
-.\tetris_game.h(73): warning: 'COLOR_GREEN' macro redefined [-Wmacro-redefined]
-   73 | #define COLOR_GREEN   0x07E0  // S-piece - Green
-      |         ^
-.\tetris_display.h(112): note: previous definition is here
-  112 | #define COLOR_GREEN   0xa714  // S shape - Green - Calming green
-      |         ^
-main.c(25): warning: In file included from...
-.\tetris_states.h(49): warning: In file included from...
-.\tetris_game.h(74): warning: 'COLOR_PURPLE' macro redefined [-Wmacro-redefined]
-   74 | #define COLOR_PURPLE  0xF81F  // T-piece - Purple/Magenta
-      |         ^
-.\tetris_display.h(113): note: previous definition is here
-  113 | #define COLOR_PURPLE  0xcd3e  // T shape - Mauve - Pinkish purple, signature flavor
-      |         ^
-main.c(25): warning: In file included from...
-.\tetris_states.h(49): warning: In file included from...
-.\tetris_game.h(75): warning: 'COLOR_RED' macro redefined [-Wmacro-redefined]
-   75 | #define COLOR_RED     0xF800  // Z-piece - Red
-      |         ^
-.\tetris_display.h(114): note: previous definition is here
-  114 | #define COLOR_RED     0xf455  // Z shape - Red - Strong highlights
-      |         ^
-main.c(48): warning: 'DEBOUNCE_DELAY_MS' macro redefined [-Wmacro-redefined]
-   48 | #define DEBOUNCE_DELAY_MS 250   //Debounce delay time (REDUCED for better sensitivity)
-      |         ^
-.\tetris_input.h(56): note: previous definition is here
-   56 | #define DEBOUNCE_DELAY_MS 300  // Aggressive debouncing to prevent double signals from noisy joystick
-      |         ^
-18 warnings generated.
-compiling main.c...
-EBI_LCD_Module.c(16): warning: In file included from...
-./Library/Device/Nuvoton/M480/Include\NuMicro.h(12): warning: In file included from...
-./Library/Device/Nuvoton/M480/Include\M480.h(691): warning: In file included from...
-./Library/StdDriver/inc\opa.h(153): warning: unused parameter 'u32ClockSel' [-Wunused-parameter]
-  153 |                                         uint32_t u32ClockSel,
-      |                                                  ^
-1 warning generated.
-compiling EBI_LCD_Module.c...
-tetris_states.c(36): warning: In file included from...
-.\tetris_states.h(49): warning: In file included from...
-.\tetris_game.h(34): warning: In file included from...
-.\tetris_display.h(77): warning: 'C_WHITE' macro redefined [-Wmacro-redefined]
-   77 | #define C_WHITE     0xcebe  // Text - Primary text, soft white with lavender tint
-      |         ^
-.\EBI_LCD_Module.h(47): note: previous definition is here
-   47 | #define C_WHITE     0xFFFF
-      |         ^
-tetris_states.c(36): warning: In file included from...
-.\tetris_states.h(49): warning: In file included from...
-.\tetris_game.h(34): warning: In file included from...
-.\tetris_display.h(78): warning: 'C_BLACK' macro redefined [-Wmacro-redefined]
-   78 | #define C_BLACK     0x18e5  // Match background - unified background color
-      |         ^
-.\EBI_LCD_Module.h(48): note: previous definition is here
-   48 | #define C_BLACK     0x0000
-      |         ^
-tetris_states.c(36): warning: In file included from...
-.\tetris_states.h(49): warning: In file included from...
-.\tetris_game.h(34): warning: In file included from...
-.\tetris_display.h(79): warning: 'C_BLUE' macro redefined [-Wmacro-redefined]
-   79 | #define C_BLUE      0x8dbf  // Blue - Primary blue accent
-      |         ^
-.\EBI_LCD_Module.h(49): note: previous definition is here
-   49 | #define C_BLUE      0x001F
-      |         ^
-tetris_states.c(36): warning: In file included from...
-.\tetris_states.h(49): warning: In file included from...
-.\tetris_game.h(34): warning: In file included from...
-.\tetris_display.h(80): warning: 'C_BLUE2' macro redefined [-Wmacro-redefined]
-   80 | #define C_BLUE2     0x8dbf  // Blue - Primary blue accent
-      |         ^
-.\EBI_LCD_Module.h(50): note: previous definition is here
-   50 | #define C_BLUE2     0x051F
-      |         ^
-tetris_states.c(36): warning: In file included from...
-.\tetris_states.h(49): warning: In file included from...
-.\tetris_game.h(34): warning: In file included from...
-.\tetris_display.h(81): warning: 'C_RED' macro redefined [-Wmacro-redefined]
-   81 | #define C_RED       0xf455  // Red - For errors, warnings, strong highlights
-      |         ^
-.\EBI_LCD_Module.h(51): note: previous definition is here
-   51 | #define C_RED       0xF800
-      |         ^
-tetris_states.c(36): warning: In file included from...
-.\tetris_states.h(49): warning: In file included from...
-.\tetris_game.h(34): warning: In file included from...
-.\tetris_display.h(82): warning: 'C_MAGENTA' macro redefined [-Wmacro-redefined]
-   82 | #define C_MAGENTA   0xf61c  // Pink - Sweet pink, standout accents
-      |         ^
-.\EBI_LCD_Module.h(52): note: previous definition is here
-   52 | #define C_MAGENTA   0xF81F
-      |         ^
-tetris_states.c(36): warning: In file included from...
-.\tetris_states.h(49): warning: In file included from...
-.\tetris_game.h(34): warning: In file included from...
-.\tetris_display.h(83): warning: 'C_GREEN' macro redefined [-Wmacro-redefined]
-   83 | #define C_GREEN     0xa714  // Green - Calming green, success indicators
-      |         ^
-.\EBI_LCD_Module.h(53): note: previous definition is here
-   53 | #define C_GREEN     0x07E0
-      |         ^
-tetris_states.c(36): warning: In file included from...
-.\tetris_states.h(49): warning: In file included from...
-.\tetris_game.h(34): warning: In file included from...
-.\tetris_display.h(84): warning: 'C_CYAN' macro redefined [-Wmacro-redefined]
-   84 | #define C_CYAN      0x8efd  // Sky - Bright cyan, airy feel
-      |         ^
-.\EBI_LCD_Module.h(54): note: previous definition is here
-   54 | #define C_CYAN      0x7FFF
-      |         ^
-tetris_states.c(36): warning: In file included from...
-.\tetris_states.h(49): warning: In file included from...
-.\tetris_game.h(34): warning: In file included from...
-.\tetris_display.h(85): warning: 'C_YELLOW' macro redefined [-Wmacro-redefined]
-   85 | #define C_YELLOW    0xff15  // Yellow - Gentle yellow, warnings/annotations
-      |         ^
-.\EBI_LCD_Module.h(55): note: previous definition is here
-   55 | #define C_YELLOW    0xFFE0
-      |         ^
-tetris_states.c(36): warning: In file included from...
-.\tetris_states.h(49): warning: In file included from...
-.\tetris_game.h(69): warning: 'COLOR_CYAN' macro redefined [-Wmacro-redefined]
-   69 | #define COLOR_CYAN    0x07FF  // I-piece - Light blue/cyan
-      |         ^
-.\tetris_display.h(108): note: previous definition is here
-  108 | #define COLOR_CYAN    0x8efd  // I shape - Sky - Bright cyan, airy feel
-      |         ^
-tetris_states.c(36): warning: In file included from...
-.\tetris_states.h(49): warning: In file included from...
-.\tetris_game.h(70): warning: 'COLOR_BLUE' macro redefined [-Wmacro-redefined]
-   70 | #define COLOR_BLUE    0x001F  // J-piece - Dark blue
-      |         ^
-.\tetris_display.h(109): note: previous definition is here
-  109 | #define COLOR_BLUE    0x8dbf  // J shape - Blue - Primary blue accent  
-      |         ^
-tetris_states.c(36): warning: In file included from...
-.\tetris_states.h(49): warning: In file included from...
-.\tetris_game.h(71): warning: 'COLOR_ORANGE' macro redefined [-Wmacro-redefined]
-   71 | #define COLOR_ORANGE  0xFC00  // L-piece - Orange
-      |         ^
-.\tetris_display.h(110): note: previous definition is here
-  110 | #define COLOR_ORANGE  0xfd90  // L shape - Peach - Warm orange highlight
-      |         ^
-tetris_states.c(36): warning: In file included from...
-.\tetris_states.h(49): warning: In file included from...
-.\tetris_game.h(72): warning: 'COLOR_YELLOW' macro redefined [-Wmacro-redefined]
-   72 | #define COLOR_YELLOW  0xFFE0  // O-piece - Yellow
-      |         ^
-.\tetris_display.h(111): note: previous definition is here
-  111 | #define COLOR_YELLOW  0xff15  // O shape - Yellow - Gentle yellow
-      |         ^
-tetris_states.c(36): warning: In file included from...
-.\tetris_states.h(49): warning: In file included from...
-.\tetris_game.h(73): warning: 'COLOR_GREEN' macro redefined [-Wmacro-redefined]
-   73 | #define COLOR_GREEN   0x07E0  // S-piece - Green
-      |         ^
-.\tetris_display.h(112): note: previous definition is here
-  112 | #define COLOR_GREEN   0xa714  // S shape - Green - Calming green
-      |         ^
-tetris_states.c(36): warning: In file included from...
-.\tetris_states.h(49): warning: In file included from...
-.\tetris_game.h(74): warning: 'COLOR_PURPLE' macro redefined [-Wmacro-redefined]
-   74 | #define COLOR_PURPLE  0xF81F  // T-piece - Purple/Magenta
-      |         ^
-.\tetris_display.h(113): note: previous definition is here
-  113 | #define COLOR_PURPLE  0xcd3e  // T shape - Mauve - Pinkish purple, signature flavor
-      |         ^
-tetris_states.c(36): warning: In file included from...
-.\tetris_states.h(49): warning: In file included from...
-.\tetris_game.h(75): warning: 'COLOR_RED' macro redefined [-Wmacro-redefined]
-   75 | #define COLOR_RED     0xF800  // Z-piece - Red
-      |         ^
-.\tetris_display.h(114): note: previous definition is here
-  114 | #define COLOR_RED     0xf455  // Z shape - Red - Strong highlights
-      |         ^
-tetris_states.c(36): warning: In file included from...
-.\tetris_states.h(51): warning: In file included from...
-.\tetris_input.h(46): warning: In file included from...
-./Library/Device/Nuvoton/M480/Include\NuMicro.h(12): warning: In file included from...
-./Library/Device/Nuvoton/M480/Include\M480.h(691): warning: In file included from...
-./Library/StdDriver/inc\opa.h(153): warning: unused parameter 'u32ClockSel' [-Wunused-parameter]
-  153 |                                         uint32_t u32ClockSel,
-      |                                                  ^
-tetris_states.c(87): warning: unused variable 'last_auto_drop_time' [-Wunused-variable]
-   87 | static uint32_t last_auto_drop_time = 0; // For tetromino auto-drop timing
-      |                 ^~~~~~~~~~~~~~~~~~~
-18 warnings generated.
-compiling tetris_states.c...
-compiling tetris_images.c...
+compiling clk.c...
 tetris_game.c(30): warning: In file included from...
 .\tetris_game.h(34): warning: In file included from...
-.\tetris_display.h(77): warning: 'C_WHITE' macro redefined [-Wmacro-redefined]
-   77 | #define C_WHITE     0xcebe  // Text - Primary text, soft white with lavender tint
+.\tetris_display.h(82): warning: 'C_WHITE' macro redefined [-Wmacro-redefined]
+   82 | #define C_WHITE     0xcebe  // Text - Primary text, soft white with lavender tint
       |         ^
 .\EBI_LCD_Module.h(47): note: previous definition is here
    47 | #define C_WHITE     0xFFFF
       |         ^
 tetris_game.c(30): warning: In file included from...
 .\tetris_game.h(34): warning: In file included from...
-.\tetris_display.h(78): warning: 'C_BLACK' macro redefined [-Wmacro-redefined]
-   78 | #define C_BLACK     0x18e5  // Match background - unified background color
+.\tetris_display.h(83): warning: 'C_BLACK' macro redefined [-Wmacro-redefined]
+   83 | #define C_BLACK     0x18e5  // Match background - unified background color
       |         ^
 .\EBI_LCD_Module.h(48): note: previous definition is here
    48 | #define C_BLACK     0x0000
       |         ^
 tetris_game.c(30): warning: In file included from...
 .\tetris_game.h(34): warning: In file included from...
-.\tetris_display.h(79): warning: 'C_BLUE' macro redefined [-Wmacro-redefined]
-   79 | #define C_BLUE      0x8dbf  // Blue - Primary blue accent
+.\tetris_display.h(84): warning: 'C_BLUE' macro redefined [-Wmacro-redefined]
+   84 | #define C_BLUE      0x8dbf  // Blue - Primary blue accent
       |         ^
 .\EBI_LCD_Module.h(49): note: previous definition is here
    49 | #define C_BLUE      0x001F
       |         ^
 tetris_game.c(30): warning: In file included from...
 .\tetris_game.h(34): warning: In file included from...
-.\tetris_display.h(80): warning: 'C_BLUE2' macro redefined [-Wmacro-redefined]
-   80 | #define C_BLUE2     0x8dbf  // Blue - Primary blue accent
+.\tetris_display.h(85): warning: 'C_BLUE2' macro redefined [-Wmacro-redefined]
+   85 | #define C_BLUE2     0x8dbf  // Blue - Primary blue accent
       |         ^
 .\EBI_LCD_Module.h(50): note: previous definition is here
    50 | #define C_BLUE2     0x051F
       |         ^
 tetris_game.c(30): warning: In file included from...
 .\tetris_game.h(34): warning: In file included from...
-.\tetris_display.h(81): warning: 'C_RED' macro redefined [-Wmacro-redefined]
-   81 | #define C_RED       0xf455  // Red - For errors, warnings, strong highlights
+.\tetris_display.h(86): warning: 'C_RED' macro redefined [-Wmacro-redefined]
+   86 | #define C_RED       0xf455  // Red - For errors, warnings, strong highlights
       |         ^
 .\EBI_LCD_Module.h(51): note: previous definition is here
    51 | #define C_RED       0xF800
       |         ^
 tetris_game.c(30): warning: In file included from...
 .\tetris_game.h(34): warning: In file included from...
-.\tetris_display.h(82): warning: 'C_MAGENTA' macro redefined [-Wmacro-redefined]
-   82 | #define C_MAGENTA   0xf61c  // Pink - Sweet pink, standout accents
+.\tetris_display.h(87): warning: 'C_MAGENTA' macro redefined [-Wmacro-redefined]
+   87 | #define C_MAGENTA   0xf61c  // Pink - Sweet pink, standout accents
       |         ^
 .\EBI_LCD_Module.h(52): note: previous definition is here
    52 | #define C_MAGENTA   0xF81F
       |         ^
 tetris_game.c(30): warning: In file included from...
 .\tetris_game.h(34): warning: In file included from...
-.\tetris_display.h(83): warning: 'C_GREEN' macro redefined [-Wmacro-redefined]
-   83 | #define C_GREEN     0xa714  // Green - Calming green, success indicators
+.\tetris_display.h(88): warning: 'C_GREEN' macro redefined [-Wmacro-redefined]
+   88 | #define C_GREEN     0xa714  // Green - Calming green, success indicators
       |         ^
 .\EBI_LCD_Module.h(53): note: previous definition is here
    53 | #define C_GREEN     0x07E0
       |         ^
 tetris_game.c(30): warning: In file included from...
 .\tetris_game.h(34): warning: In file included from...
-.\tetris_display.h(84): warning: 'C_CYAN' macro redefined [-Wmacro-redefined]
-   84 | #define C_CYAN      0x8efd  // Sky - Bright cyan, airy feel
+.\tetris_display.h(89): warning: 'C_CYAN' macro redefined [-Wmacro-redefined]
+   89 | #define C_CYAN      0x8efd  // Sky - Bright cyan, airy feel
       |         ^
 .\EBI_LCD_Module.h(54): note: previous definition is here
    54 | #define C_CYAN      0x7FFF
       |         ^
 tetris_game.c(30): warning: In file included from...
 .\tetris_game.h(34): warning: In file included from...
-.\tetris_display.h(85): warning: 'C_YELLOW' macro redefined [-Wmacro-redefined]
-   85 | #define C_YELLOW    0xff15  // Yellow - Gentle yellow, warnings/annotations
+.\tetris_display.h(90): warning: 'C_YELLOW' macro redefined [-Wmacro-redefined]
+   90 | #define C_YELLOW    0xff15  // Yellow - Gentle yellow, warnings/annotations
       |         ^
 .\EBI_LCD_Module.h(55): note: previous definition is here
    55 | #define C_YELLOW    0xFFE0
-      |         ^
-tetris_game.c(30): warning: In file included from...
-.\tetris_game.h(69): warning: 'COLOR_CYAN' macro redefined [-Wmacro-redefined]
-   69 | #define COLOR_CYAN    0x07FF  // I-piece - Light blue/cyan
-      |         ^
-.\tetris_display.h(108): note: previous definition is here
-  108 | #define COLOR_CYAN    0x8efd  // I shape - Sky - Bright cyan, airy feel
-      |         ^
-tetris_game.c(30): warning: In file included from...
-.\tetris_game.h(70): warning: 'COLOR_BLUE' macro redefined [-Wmacro-redefined]
-   70 | #define COLOR_BLUE    0x001F  // J-piece - Dark blue
-      |         ^
-.\tetris_display.h(109): note: previous definition is here
-  109 | #define COLOR_BLUE    0x8dbf  // J shape - Blue - Primary blue accent  
-      |         ^
-tetris_game.c(30): warning: In file included from...
-.\tetris_game.h(71): warning: 'COLOR_ORANGE' macro redefined [-Wmacro-redefined]
-   71 | #define COLOR_ORANGE  0xFC00  // L-piece - Orange
-      |         ^
-.\tetris_display.h(110): note: previous definition is here
-  110 | #define COLOR_ORANGE  0xfd90  // L shape - Peach - Warm orange highlight
-      |         ^
-tetris_game.c(30): warning: In file included from...
-.\tetris_game.h(72): warning: 'COLOR_YELLOW' macro redefined [-Wmacro-redefined]
-   72 | #define COLOR_YELLOW  0xFFE0  // O-piece - Yellow
-      |         ^
-.\tetris_display.h(111): note: previous definition is here
-  111 | #define COLOR_YELLOW  0xff15  // O shape - Yellow - Gentle yellow
-      |         ^
-tetris_game.c(30): warning: In file included from...
-.\tetris_game.h(73): warning: 'COLOR_GREEN' macro redefined [-Wmacro-redefined]
-   73 | #define COLOR_GREEN   0x07E0  // S-piece - Green
-      |         ^
-.\tetris_display.h(112): note: previous definition is here
-  112 | #define COLOR_GREEN   0xa714  // S shape - Green - Calming green
-      |         ^
-tetris_game.c(30): warning: In file included from...
-.\tetris_game.h(74): warning: 'COLOR_PURPLE' macro redefined [-Wmacro-redefined]
-   74 | #define COLOR_PURPLE  0xF81F  // T-piece - Purple/Magenta
-      |         ^
-.\tetris_display.h(113): note: previous definition is here
-  113 | #define COLOR_PURPLE  0xcd3e  // T shape - Mauve - Pinkish purple, signature flavor
-      |         ^
-tetris_game.c(30): warning: In file included from...
-.\tetris_game.h(75): warning: 'COLOR_RED' macro redefined [-Wmacro-redefined]
-   75 | #define COLOR_RED     0xF800  // Z-piece - Red
-      |         ^
-.\tetris_display.h(114): note: previous definition is here
-  114 | #define COLOR_RED     0xf455  // Z shape - Red - Strong highlights
       |         ^
 tetris_game.c(32): warning: In file included from...
 .\tetris_states.h(51): warning: In file included from...
@@ -603,37 +449,38 @@ tetris_game.c(32): warning: In file included from...
 ./Library/StdDriver/inc\opa.h(153): warning: unused parameter 'u32ClockSel' [-Wunused-parameter]
   153 |                                         uint32_t u32ClockSel,
       |                                                  ^
-tetris_game.c(1083): warning: unused parameter 'borderColor' [-Wunused-parameter]
- 1083 | void tetris_game_erase_current_shape(int x, int y, uint16_t borderColor, Tetromino *currentTetromino) {
+tetris_game.c(1079): warning: unused parameter 'borderColor' [-Wunused-parameter]
+ 1079 | void tetris_game_erase_current_shape(int x, int y, uint16_t borderColor, Tetromino *currentTetromino) {
       |                                                             ^
-tetris_game.c(1095): warning: unused parameter 'x' [-Wunused-parameter]
- 1095 | void tetris_game_draw_current_shape_rotate(int x, int y, uint16_t borderColor, Tetromino *currentTetromino) {
+tetris_game.c(1091): warning: unused parameter 'x' [-Wunused-parameter]
+ 1091 | void tetris_game_draw_current_shape_rotate(int x, int y, uint16_t borderColor, Tetromino *currentTetromino) {
       |                                                ^
-tetris_game.c(1095): warning: unused parameter 'y' [-Wunused-parameter]
- 1095 | void tetris_game_draw_current_shape_rotate(int x, int y, uint16_t borderColor, Tetromino *currentTetromino) {
+tetris_game.c(1091): warning: unused parameter 'y' [-Wunused-parameter]
+ 1091 | void tetris_game_draw_current_shape_rotate(int x, int y, uint16_t borderColor, Tetromino *currentTetromino) {
       |                                                       ^
-tetris_game.c(1106): warning: unused parameter 'x' [-Wunused-parameter]
- 1106 | void tetris_game_erase_current_shape_rotate(int x, int y, uint16_t borderColor, Tetromino *currentTetromino) {
+tetris_game.c(1102): warning: unused parameter 'x' [-Wunused-parameter]
+ 1102 | void tetris_game_erase_current_shape_rotate(int x, int y, uint16_t borderColor, Tetromino *currentTetromino) {
       |                                                 ^
-tetris_game.c(1106): warning: unused parameter 'y' [-Wunused-parameter]
- 1106 | void tetris_game_erase_current_shape_rotate(int x, int y, uint16_t borderColor, Tetromino *currentTetromino) {
+tetris_game.c(1102): warning: unused parameter 'y' [-Wunused-parameter]
+ 1102 | void tetris_game_erase_current_shape_rotate(int x, int y, uint16_t borderColor, Tetromino *currentTetromino) {
       |                                                        ^
-tetris_game.c(1106): warning: unused parameter 'borderColor' [-Wunused-parameter]
- 1106 | void tetris_game_erase_current_shape_rotate(int x, int y, uint16_t borderColor, Tetromino *currentTetromino) {
+tetris_game.c(1102): warning: unused parameter 'borderColor' [-Wunused-parameter]
+ 1102 | void tetris_game_erase_current_shape_rotate(int x, int y, uint16_t borderColor, Tetromino *currentTetromino) {
       |                                                                    ^
-tetris_game.c(1128): warning: unused parameter 'borderColor' [-Wunused-parameter]
- 1128 | void tetris_game_erase_next_shape(int x, int y, uint16_t borderColor, Tetromino *nextTetromino) {
+tetris_game.c(1124): warning: unused parameter 'borderColor' [-Wunused-parameter]
+ 1124 | void tetris_game_erase_next_shape(int x, int y, uint16_t borderColor, Tetromino *nextTetromino) {
       |                                                          ^
-24 warnings generated.
+17 warnings generated.
 compiling tetris_game.c...
-Library/StdDriver/src/clk.c(10): warning: In file included from...
+compiling tetris_images.c...
+Library/StdDriver/src/sys.c(10): warning: In file included from...
 ./Library/Device/Nuvoton/M480/Include\NuMicro.h(12): warning: In file included from...
 ./Library/Device/Nuvoton/M480/Include\M480.h(691): warning: In file included from...
 ./Library/StdDriver/inc\opa.h(153): warning: unused parameter 'u32ClockSel' [-Wunused-parameter]
   153 |                                         uint32_t u32ClockSel,
       |                                                  ^
 1 warning generated.
-compiling clk.c...
+compiling sys.c...
 Library/StdDriver/src/retarget.c(12): warning: In file included from...
 ./Library/Device/Nuvoton/M480/Include\NuMicro.h(12): warning: In file included from...
 ./Library/Device/Nuvoton/M480/Include\M480.h(691): warning: In file included from...
@@ -659,14 +506,6 @@ Library/StdDriver/src/retarget.c(295): note: initialize the variable 'inst' to s
       |                               = 0
 3 warnings generated.
 compiling retarget.c...
-Library/StdDriver/src/sys.c(10): warning: In file included from...
-./Library/Device/Nuvoton/M480/Include\NuMicro.h(12): warning: In file included from...
-./Library/Device/Nuvoton/M480/Include\M480.h(691): warning: In file included from...
-./Library/StdDriver/inc\opa.h(153): warning: unused parameter 'u32ClockSel' [-Wunused-parameter]
-  153 |                                         uint32_t u32ClockSel,
-      |                                                  ^
-1 warning generated.
-compiling sys.c...
 Library/StdDriver/src/timer.c(8): warning: In file included from...
 ./Library/Device/Nuvoton/M480/Include\NuMicro.h(12): warning: In file included from...
 ./Library/Device/Nuvoton/M480/Include\M480.h(691): warning: In file included from...
@@ -690,9 +529,9 @@ Library/StdDriver/src/uart.c(11): warning: In file included from...
 1 warning generated.
 compiling uart.c...
 linking...
-Program Size: Code=11212 RO-data=310036 RW-data=316 ZI-data=4660  
-".\Objects\A3.axf" - 0 Error(s), 89 Warning(s).
-Build Time Elapsed:  00:00:04
+Program Size: Code=11204 RO-data=310036 RW-data=316 ZI-data=4660  
+".\Objects\A3.axf" - 0 Error(s), 68 Warning(s).
+Build Time Elapsed:  00:00:02
 </pre>
 </body>
 </html>
