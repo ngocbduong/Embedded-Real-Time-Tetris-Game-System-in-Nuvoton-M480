@@ -131,7 +131,7 @@ Tetromino shapes[TOTAL_SHAPES] = {
     {{{0, 1}, {1, 1}, {2, 1}, {2, 0}}, COLOR_ORANGE, 4}, // 2: L
     {{{0, 0}, {1, 0}, {0, 1}, {1, 1}}, COLOR_YELLOW, 4}, // 3: O (no rotation)
     {{{1, 0}, {2, 0}, {0, 1}, {1, 1}}, COLOR_GREEN, 4}, // 4: S
-    {{{0, 0}, {1, 0}, {2, 0}, {1, 1}}, COLOR_PURPLE, 4}, // 5: T
+    {{{0, 1}, {1, 0}, {1, 1}, {2, 1}}, COLOR_PURPLE, 4}, // 5: T
     {{{0, 0}, {1, 0}, {1, 1}, {2, 1}}, COLOR_RED, 4}, // 6: Z
 };
 
@@ -291,15 +291,15 @@ Tetromino tetris_game_create_tetromino(int shapeIndex, uint16_t pixelX, uint16_t
             t.blocks[3].y = pixelY + SQUARE_SIZE;
             break;
 
-        case 5: // T-shape
+        case 5: // T-shape - corrected to match reference image
             t.blocks[0].x = pixelX + 0 * SQUARE_SIZE;
-            t.blocks[0].y = pixelY;
+            t.blocks[0].y = pixelY + SQUARE_SIZE;  // Bottom row
             t.blocks[1].x = pixelX + 1 * SQUARE_SIZE;
-            t.blocks[1].y = pixelY;
-            t.blocks[2].x = pixelX + 2 * SQUARE_SIZE;
-            t.blocks[2].y = pixelY;
-            t.blocks[3].x = pixelX + 1 * SQUARE_SIZE;
-            t.blocks[3].y = pixelY + SQUARE_SIZE;
+            t.blocks[1].y = pixelY;                // Top center (stem)
+            t.blocks[2].x = pixelX + 1 * SQUARE_SIZE;
+            t.blocks[2].y = pixelY + SQUARE_SIZE;  // Bottom center
+            t.blocks[3].x = pixelX + 2 * SQUARE_SIZE;
+            t.blocks[3].y = pixelY + SQUARE_SIZE;  // Bottom right
             break;
 
         case 6: // Z-shape
