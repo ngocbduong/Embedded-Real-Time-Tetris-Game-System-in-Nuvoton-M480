@@ -38,7 +38,7 @@ typedef enum {
     PAUSE,
     GGWP,
     SCOREBOARD,
-    EASTER_EGG_MENU
+    HIGHSCORE
 } Game_State;
 
 /*==============================================================================

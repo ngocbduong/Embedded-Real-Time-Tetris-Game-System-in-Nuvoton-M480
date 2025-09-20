@@ -252,6 +252,17 @@ void tetris_states_game_loop(void) {
             // Vertical separator - mauve fill, unified background outline
 
             tetris_display_score_level(score, level);
+
+            // Update high score display during gameplay
+            uint32_t currentHighScore = tetris_game_get_highest_score();
+            if (score > currentHighScore) {
+                // Current score is higher - show it as the new high score
+                tetris_display_high_score(score);
+            } else {
+                // Show the stored high score
+                tetris_display_high_score(currentHighScore);
+            }
+
             tetris_game_draw_ghost_piece(); // Draw ghost piece before current piece
             tetris_game_draw_tetromino(currentTetromino, COLOR_BACKGROUND);
             tetris_game_draw_next_shape(175, 45, COLOR_BACKGROUND, &nextTetromino);
@@ -492,6 +503,13 @@ void tetris_states_handle_playing(void) {
         // Show "PLAY" status
         tetris_display_game_status(1); // 1 = playing
 
+        // Display initial high score in sidebar
+        uint32_t currentHighScore = tetris_game_get_highest_score();
+        if (score > currentHighScore) {
+            // Update high score display to show current score as new high score
+            tetris_display_high_score(score);
+        }
+
         // Ensure time is displayed immediately when starting
         tetris_display_time(minutes, seconds);
 
@@ -615,6 +633,10 @@ void tetris_states_handle_pause(void) {
 
         // Redraw the current time to ensure it's visible after border redraw
         tetris_display_time(minutes, seconds);
+
+        // Redraw high score after resuming
+        uint32_t currentHighScore = tetris_game_get_highest_score();
+        tetris_display_high_score(currentHighScore);
 
         // Resume timers
         TIMER0->CTL |= (1 << 30);

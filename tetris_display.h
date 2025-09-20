@@ -232,6 +232,12 @@ void tetris_display_score_level(uint32_t score, uint8_t level);
 
 void tetris_display_game_status(uint8_t is_playing); // Dynamic PLAY/PAUSE display
 
+/**
+ * @brief High Score Display Function
+ * @param[in] high_score Current highest score value to display
+ */
+void tetris_display_high_score(uint32_t high_score);
+
 #endif /* TETRIS_DISPLAY_H */
 
 /*** (C) COPYRIGHT 2016 Nuvoton Technology Corp. ***/

@@ -473,23 +473,54 @@ void tetris_display_sidebar_ui(void) {
     // Title: "NEXT"
     LCD_PutString(sidebarX, 25, (uint8_t *) "NEXT", COLOR_WHITE, COLOR_BACKGROUND);
 
-    // "Group02" - added above SCORE with adjusted positioning for visual balance
-    lineY = 95;  // Positioned 25 pixels above SCORE for compact grouping
-    LCD_PutString(170, lineY, (uint8_t *) "Group02", COLOR_WHITE, COLOR_BACKGROUND);
+    // "HIGH SCORE" - display highest score achieved
+    lineY = 88;
+    LCD_PutString(168, lineY, (uint8_t *) "H-SCORE", COLOR_WHITE, COLOR_BACKGROUND);
 
     // "SCORE"
-    lineY = 120;  // Moved down from original 80 to accommodate Group02 label
+    lineY = 130;  // Moved down from original 80 to accommodate Group02 label
     LCD_PutString(sidebarX, lineY, (uint8_t *) "SCORE", COLOR_WHITE, COLOR_BACKGROUND);
 
     // "TIME"
-    lineY = 170;  // Moved down from original 130, maintains 50px spacing from SCORE
+    lineY = 180;  // Moved down from original 130, maintains 50px spacing from SCORE
     LCD_PutString(sidebarX, lineY, (uint8_t *) "TIME", COLOR_WHITE, COLOR_BACKGROUND);
 
     // "LEVEL"
-    lineY = 220;  // Moved down from original 180, maintains 50px spacing from TIME
+    lineY = 230;  // Moved down from original 180, maintains 50px spacing from TIME
     LCD_PutString(sidebarX, lineY, (uint8_t *) "LEVEL", COLOR_WHITE, COLOR_BACKGROUND);
 
     // Note: RESTART removed, PAUSE/PLAY text is now handled by tetris_display_game_status()
+}
+
+/**
+ * @brief High Score Display Function
+ * @details Updates the high score display with the current highest score value.
+ *          Positioned below the "H-SCORE" label in the sidebar with consistent
+ *          formatting matching other sidebar elements.
+ *
+ * @param[in] high_score    Current highest score value
+ *
+ * @par Display Characteristics:
+ * - Variable-width numeric display (supports up to 10 digits)
+ * - White text on transparent background for consistency
+ * - Positioned directly below "H-SCORE" label
+ * - Decimal format with no thousands separators
+ *
+ * @par Position Specifications:
+ * - X Position: 175 pixels (aligned with other sidebar elements)
+ * - Y Position: 108 pixels (20 pixels below H-SCORE label at Y=88)
+ * - Clear Area: 50×15 pixels (consistent with score display sizing)
+ */
+void tetris_display_high_score(uint32_t high_score) {
+    uint16_t sidebarX = 175;  // Consistent with other sidebar elements
+    char buffer[16];
+    sprintf(buffer, "%lu", high_score);
+
+    // Clear high score area first to prevent text overlap - consistent sizing
+    LCD_BlankArea(sidebarX, 108, 50, 15, COLOR_BACKGROUND);  // Same 50×15 as score display
+
+    // Display the high score value - consistent positioning
+    LCD_PutString(sidebarX, 108, (uint8_t *) buffer, COLOR_WHITE, COLOR_BACKGROUND);
 }
 
 
@@ -633,7 +664,7 @@ void tetris_display_time(uint8_t min, uint8_t sec) {
     char buffer[6];
     sprintf(buffer, "%02d:%02d", min, sec);
 
-    lineY = 190;  // Positioned 40 pixels lower than original (150) to accommodate Group02
+    lineY = 200;  // Positioned 40 pixels lower than original (150) to accommodate Group02
 
     // Clear the time display area first to prevent text overlap
     LCD_BlankArea(sidebarX, lineY, 35, 15, COLOR_BACKGROUND); // Clear background for time
@@ -690,12 +721,12 @@ void tetris_display_score_level(uint32_t score, uint8_t level) {
     // Draw Score
     sprintf(buffer, "%lu", score);
     // Clear score area first to prevent text overlap
-    LCD_BlankArea(sidebarX, 140, 50, 15, COLOR_BACKGROUND);  // Moved from 100 to 140 (+40) for Group02
-    LCD_PutString(sidebarX, 140, (uint8_t *) buffer, COLOR_WHITE, COLOR_BACKGROUND);  // Moved from 100 to 140 (+40) for Group02
+    LCD_BlankArea(sidebarX, 150, 50, 15, COLOR_BACKGROUND);  // Moved from 100 to 140 (+40) for Group02
+    LCD_PutString(sidebarX, 150, (uint8_t *) buffer, COLOR_WHITE, COLOR_BACKGROUND);  // Moved from 100 to 140 (+40) for Group02
 
     // Draw Level
     sprintf(buffer, "%u", level);
     // Clear level area first to prevent text overlap
-    LCD_BlankArea(sidebarX, 240, 30, 15, COLOR_BACKGROUND);  // Moved from 200 to 240 (+40) for Group02
-    LCD_PutString(sidebarX, 240, (uint8_t *) buffer, COLOR_WHITE, COLOR_BACKGROUND);  // Moved from 200 to 240 (+40) for Group02
+    LCD_BlankArea(sidebarX, 250, 30, 15, COLOR_BACKGROUND);  // Moved from 200 to 240 (+40) for Group02
+    LCD_PutString(sidebarX, 250, (uint8_t *) buffer, COLOR_WHITE, COLOR_BACKGROUND);  // Moved from 200 to 240 (+40) for Group02
 }

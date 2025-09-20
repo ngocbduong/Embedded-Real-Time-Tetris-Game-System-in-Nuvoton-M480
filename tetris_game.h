@@ -267,6 +267,13 @@ void tetris_game_draw_ghost_piece(void);
 
 void tetris_game_erase_ghost_piece(void);
 
+/**
+ * @brief Get current highest score
+ * @return Highest score value
+ */
+uint32_t tetris_game_get_highest_score(void);
+
+
 #endif
 
 /*==============================================================================

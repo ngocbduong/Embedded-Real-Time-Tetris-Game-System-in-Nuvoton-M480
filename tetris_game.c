@@ -1256,5 +1256,23 @@ void tetris_game_erase_ghost_piece(void) {
 }
 
 /*==============================================================================
+ * HIGH SCORE RETRIEVAL FUNCTION
+ *============================================================================*/
+
+/**
+ * @brief    Get current highest score from high score table
+ * @details  Returns the top score from the high score array for display
+ *           in the sidebar during gameplay.
+ *
+ * @return   Highest score value (0 if no scores recorded)
+ *
+ * @par Usage: Called by display functions to show current high score
+ * @par Thread Safety: Read-only access to global highScores array
+ */
+uint32_t tetris_game_get_highest_score(void) {
+    return highScores[0]; // First element is always the highest due to insertion sort
+}
+
+/*==============================================================================
  * END OF TETRIS GAME CORE LOGIC IMPLEMENTATION
  *============================================================================*/
