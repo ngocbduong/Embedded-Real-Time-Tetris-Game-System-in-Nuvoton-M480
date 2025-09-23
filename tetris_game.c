@@ -1270,5 +1270,5 @@ uint32_t tetris_game_get_highest_score(void) {
 }
 
 /*==============================================================================
- * END OF TETRIS GAME CORE LOGIC IMPLEMENTATION
+ * END OF TETRIS GAME MODULE IMPLEMENTATION
  *============================================================================*/

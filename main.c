@@ -34,7 +34,7 @@
  * @brief Hardware clock source and stability flag definitions
  * @{
  */
-#define HXTSTB 1 << 0     // HXT Clock Sourse Stable Flag
+#define HXTSTB 1 << 0           // HXT Clock Sourse Stable Flag
 #define PLLSTB 1<<2				// Internal PLL Clock Source Stable Flag
 #define HXTEN  1<<0				// HXT Enable Bit, write 1 to enable
 
@@ -191,9 +191,9 @@ void SYS_Init(void) {
     CLK->PLLCTL &= (~(1 << 16)); // PLL is in normal mode
 
     /* PLL Frequency Calculation:
-     * FIN = 12MHz, FOUT = 192MHz
+     * FIN = 12MHz, FOUT = 96MHz
      * Formula: FOUT = FIN × (FBDIV+2) / ((INDIV+1) × 2^OUTDIV)
-     * 192 = 12 × 32 / (2 × 2) → FBDIV=30, INDIV=1, OUTDIV=1 */
+     * 96 = 12 × 32 / (2 × 2) → FBDIV=30, INDIV=1, OUTDIV=1 */
     CLK->PLLCTL |= (1 << 9); // INDIV
     CLK->PLLCTL |= (30 << 0); // FBDIV
     CLK->PLLCTL |= (0b11 << 14); // OUTDIV
@@ -207,7 +207,7 @@ void SYS_Init(void) {
 
     // Set HCLK Divider to 0
     CLK->CLKDIV0 &= (~(0x0F << 0)); // Clear current settings for HCLKDIV
-    CLK->CLKDIV0 |= (0x00 << 0); // Set new value
+    CLK->CLKDIV0 |= (0x00 << 0); // Set new value, actually we not really need to set it as 0 because we already cleared it
 
     /* Set peripheral clocks to HCLK/2 = 96MHz */
     // Set both PCLK0 and PCLK1 as HCLK/2
@@ -289,77 +289,6 @@ void SYS_Init(void) {
     /* Set PD.2 and PD.3 multi-function pins for UART0 RXD, TXD */
     SYS->GPD_MFPL &= ~(SYS_GPD_MFPL_PD2MFP_Msk | SYS_GPD_MFPL_PD3MFP_Msk);
     SYS->GPD_MFPL |= (SYS_GPD_MFPL_PD2MFP_UART0_RXD | SYS_GPD_MFPL_PD3MFP_UART0_TXD);
-
-    SYS_LockReg();
-}
-
-/**
- * @brief Legacy Joystick Initialization Function
- * @details This function is maintained for compatibility with existing code
- *          but is no longer required since joystick configuration is now
- *          handled directly in the interrupt setup functions.
- *
- * @deprecated Use Joystick_Interrupt_Setup() for new implementations
- */
-void Joystick_Init(void) {
-    // Function body intentionally empty - configuration moved to interrupt setup
-    // Maintained for backward compatibility with existing code modules
-}
-
-/**
- * @brief UART0 Communication Interface Configuration
- * @details Configures UART0 for 115200 baud, 8-N-1 serial communication.
- *          Uses alternative pin assignment (PB.12/PB.13) for flexibility
- *          in board layout design.
- *
- * @par Communication Parameters:
- * - Baud Rate: 115200 bps (calculated using Mode 1 formula)
- * - Data Bits: 8
- * - Parity: None
- * - Stop Bits: 1
- * - Flow Control: None
- *
- * @par Baud Rate Calculation:
- * ```
- * Baud Rate = UART_CLK / [(EDIVM1 + 1) × (BRD + 2)]
- *           = 12,000,000 / [13 × 8] = 115,384.6 bps
- * ```
- *
- * @note Pin assignment uses PB.12 (RX) and PB.13 (TX) with MFP6 selection
- */
-void UART0_Config(void) {
-    SYS_UnlockReg();
-    // Pin configuration
-    // PB.12 (RX) --> Input ; PB.13 (TX) --> output
-    PB->MODE &= ~(0b11 << 24); // PB.12 as input
-    PB->MODE &= ~(0b11 << 26); // clear setting PB.13
-    PB->MODE |= (0b01 << 26); // PB.13 as output push-pull mode
-
-    // Set GPB Multi-function pins for UART0 RXD and TXD
-    SYS->GPB_MFPH &= ~((0xF << 16) | (0xF << 20)); // Clear current settings PB.12 -> [19:16]; PB.13 [23:20]
-    SYS->GPB_MFPH |= ((6 << 16) | (6 << 20)); // UART0 - MFP6
-
-    /* Init UART to 115200-8n1 for print message */
-    // UART 0 operation configuration
-    UART0->LINE |= (0b11 << 0); // 8 data bit
-    UART0->LINE &= ~(1 << 2); // One stop bit
-    UART0->LINE &= ~(1 << 3); // No parity bit
-
-    UART0->FIFO |= ((1 << 1) // Clear RX FIFO
-                    | (1 << 2)); // Clear TX FIFO
-    UART0->FIFO &= ~(0xF << 16); // FIFO Trigger level is 1 byte
-
-    // Baud rate config: Mode 1 - 115200 bps - Page 1191 - TRM
-    UART0->BAUD &= ~((0b11 << 28) | (0xF << 24) | (0xFFFF << 0)); // clear the current bits
-    UART0->BAUD |= ((0b10 << 28) // set to mode 1
-                    | (12 << 24) // set the extra divider EDIVM1 = 12
-                    | 6); // BRD = 6
-
-    /* Calucation backward the Baud rate to check
-    Baud Rate = UART_CLK / [ (EDIVM1 + 1) × (BRD + 2) ]
-              = 12,000,000 / [13 × 8]
-              = 12,000,000 / 104
-              = 115,384.6 bps */
 
     SYS_LockReg();
 }
@@ -488,9 +417,6 @@ void Timer0_Init(void) {
     // The behavior selection in periodic mode is Enabled.
     TIMER0->CTL |= (1 << 20);
 
-    // // Enable TM0 interrupt flag TIF
-    // TIMER0->CTL |=  (1 << 29);
-
     // Configure Interrupt
     // Enable TM0 interrupt flag TIF
     TIMER0->CTL |= (1 << 29);
@@ -531,7 +457,7 @@ void TMR0_IRQHandler(void) {
     if (TIMER0->INTSTS & (1 << 0)) {
         TIMER0->INTSTS = (1 << 0); // Clear Timer 0 overflow flag
 
-        //		PD->DOUT ^= (1 << 10);
+//        		PD->DOUT ^= (1 << 10);
 
         /* Set Timer0_flag = 1 */
         Timer0_flag = 1;
@@ -609,7 +535,7 @@ void TMR1_IRQHandler(void) {
     // Clear Timer 1 overflow flag
     TIMER1->INTSTS = (1 << 0);
 
-    //    PB->DOUT ^= (1 << 2);  // Toggle PB.2 (Debug pin)
+//        PB->DOUT ^= (1 << 2);  // Toggle PB.2 (Debug pin)
 
     // Set flag for tetris_states to handle auto-drop
     Timer1_flag = 1;
@@ -1008,8 +934,6 @@ void GPC_IRQHandler(void) {
 int32_t main(void) {
     /*=== Hardware Subsystem Initialization ===*/
     SYS_Init();
-    Joystick_Init();
-    UART0_Config();
     EBI_Config();
     ILI9341_Initial();
     PB->DOUT |= (1 << 7); //turn on LCD backlight
