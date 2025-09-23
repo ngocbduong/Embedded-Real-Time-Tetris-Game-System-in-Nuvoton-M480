@@ -53,6 +53,24 @@ extern volatile uint8_t Timer1_flag;
 extern volatile uint32_t millis;
 extern volatile Game_State current_state;
 
+// External spawn delay variables from tetris_game.c
+extern volatile uint8_t spawn_pending;
+extern volatile uint32_t spawn_release_time;
+
+// External game functions from tetris_game.c
+extern void tetris_game_promote_next_shape(void);
+extern void tetris_game_erase_next_shape(int x, int y, uint16_t borderColor, Tetromino* nextTetromino);
+extern void tetris_game_draw_next_shape(int x, int y, uint16_t borderColor, Tetromino* nextTetromino);
+extern Tetromino tetris_game_create_tetromino(int shapeIndex, uint16_t pixelX, uint16_t pixelY, uint16_t color);
+extern uint16_t tetris_game_get_shape_color(int shapeIndex);
+extern int tetris_game_check_collision(Tetromino *t);
+
+// External game state variables from tetris_game.c
+extern Tetromino nextTetromino;
+extern Tetromino currentTetromino;
+extern int currentShapeIndex;
+extern int currentX, currentY;
+
 /*==============================================================================
  * GAME MODE CONFIGURATION VARIABLES
  *
@@ -262,10 +280,12 @@ void tetris_states_game_loop(void) {
                 // Show the stored high score
                 tetris_display_high_score(currentHighScore);
             }
+            if (!spawn_pending){
+                tetris_game_draw_ghost_piece(); // Draw ghost piece before current piece
+                tetris_game_draw_tetromino(currentTetromino, COLOR_BACKGROUND);
+                tetris_game_draw_next_shape(175, 45, COLOR_BACKGROUND, &nextTetromino);
+            }
 
-            tetris_game_draw_ghost_piece(); // Draw ghost piece before current piece
-            tetris_game_draw_tetromino(currentTetromino, COLOR_BACKGROUND);
-            tetris_game_draw_next_shape(175, 45, COLOR_BACKGROUND, &nextTetromino);
         }
     } else {
         initialized_states[PLAYING] = 0; // Reset UI when leaving PLAYING state
@@ -521,6 +541,36 @@ void tetris_states_handle_playing(void) {
 
     // Run the main game loop (drawing, updates)
     tetris_states_game_loop();
+
+    // === SPAWN DELAY SYSTEM ===
+    // Handle spawn delay mechanism - check if delayed spawn should be released
+    if (spawn_pending) {
+        // Use signed subtraction to handle uint32_t wraparound safely
+        if ((int32_t)(millis - spawn_release_time) >= 0) {
+            // Time to spawn the next piece - perform promotion and spawn
+            tetris_game_erase_next_shape(175, 45, COLOR_BACKGROUND, &nextTetromino);
+            tetris_game_promote_next_shape();
+            tetris_game_draw_next_shape(175, 45, COLOR_BACKGROUND, &nextTetromino);
+            
+            // Set new piece position
+            currentX = SPAWN_X;
+            currentY = SPAWN_Y;
+            currentTetromino = tetris_game_create_tetromino(currentShapeIndex, currentX, currentY,
+                                                           tetris_game_get_shape_color(currentShapeIndex));
+
+            // Check spawn collision immediately after spawning (game over detection)
+            if (tetris_game_check_collision(&currentTetromino)) {
+                // The new piece immediately collides, so game is over
+                current_state = GGWP;
+                TIMER0->CTL &= ~(1 << 30); // Stop timers
+                TIMER1->CTL &= ~(1 << 30);
+            }
+            
+            // Clear spawn pending flag and force redraw
+            spawn_pending = 0;
+            needsRedraw = 1;
+        }
+    }
 
     // Handle Timer1 auto-drop (reused from Sample project TMR1_IRQHandler logic)
     if (Timer1_flag) {

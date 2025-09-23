@@ -3,11 +3,11 @@
 <title>Static Call Graph - [.\Objects\A3.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image .\Objects\A3.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 6220000: Last Updated: Tue Sep 23 12:33:35 2025
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 6220000: Last Updated: Tue Sep 23 16:46:03 2025
 <BR><P>
 <H3>Maximum Stack Usage =        300 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
-__rt_entry_main &rArr; main &rArr; tetris_states_update &rArr; tetris_states_handle_playing &rArr; tetris_game_move_down &rArr; OUTLINED_FUNCTION_6 &rArr; tetris_game_draw_next_shape &rArr; tetris_game_draw_tetromino &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
+__rt_entry_main &rArr; main &rArr; tetris_states_update &rArr; tetris_states_handle_playing &rArr; tetris_states_game_loop &rArr; tetris_game_draw_next_shape &rArr; tetris_game_draw_tetromino &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
 <P>
 <H3>
 Mutually Recursive functions
@@ -75,7 +75,7 @@ Function Pointers
  <LI><a href="#[1c]">GPC_IRQHandler</a> from main.o(.text.GPC_IRQHandler) referenced from startup_m480.o(RESET)
  <LI><a href="#[1d]">GPD_IRQHandler</a> from startup_m480.o(.text) referenced from startup_m480.o(RESET)
  <LI><a href="#[1e]">GPE_IRQHandler</a> from startup_m480.o(.text) referenced from startup_m480.o(RESET)
- <LI><a href="#[1f]">GPF_IRQHandler</a> from main.o(.text.GPF_IRQHandler) referenced from startup_m480.o(RESET)
+ <LI><a href="#[1f]">GPF_IRQHandler</a> from startup_m480.o(.text) referenced from startup_m480.o(RESET)
  <LI><a href="#[4e]">GPG_IRQHandler</a> from main.o(.text.GPG_IRQHandler) referenced from startup_m480.o(RESET)
  <LI><a href="#[5d]">GPH_IRQHandler</a> from startup_m480.o(.text) referenced from startup_m480.o(RESET)
  <LI><a href="#[71]">GPIO_SetMode</a> from gpio.o(.text.GPIO_SetMode) referenced from main.o(.text.SYS_Init)
@@ -162,17 +162,17 @@ Global Symbols
 <BR><BR>[Calls]<UL><LI><a href="#[75]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__rt_entry
 </UL>
 
-<P><STRONG><a name="[117]"></a>__scatterload_rt2_thumb_only</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, __scatter.o(!!!scatter), UNUSED)
+<P><STRONG><a name="[113]"></a>__scatterload_rt2_thumb_only</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, __scatter.o(!!!scatter), UNUSED)
 
-<P><STRONG><a name="[118]"></a>__scatterload_loop</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, __scatter.o(!!!scatter), UNUSED)
+<P><STRONG><a name="[114]"></a>__scatterload_loop</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, __scatter.o(!!!scatter), UNUSED)
 
-<P><STRONG><a name="[119]"></a>__decompress</STRONG> (Thumb, 90 bytes, Stack size unknown bytes, __dczerorl2.o(!!dczerorl2), UNUSED)
+<P><STRONG><a name="[115]"></a>__decompress</STRONG> (Thumb, 90 bytes, Stack size unknown bytes, __dczerorl2.o(!!dczerorl2), UNUSED)
 
-<P><STRONG><a name="[11a]"></a>__decompress1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, __dczerorl2.o(!!dczerorl2), UNUSED)
+<P><STRONG><a name="[116]"></a>__decompress1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, __dczerorl2.o(!!dczerorl2), UNUSED)
 
-<P><STRONG><a name="[11b]"></a>__scatterload_null</STRONG> (Thumb, 2 bytes, Stack size unknown bytes, __scatter.o(!!handler_null), UNUSED)
+<P><STRONG><a name="[117]"></a>__scatterload_null</STRONG> (Thumb, 2 bytes, Stack size unknown bytes, __scatter.o(!!handler_null), UNUSED)
 
-<P><STRONG><a name="[11c]"></a>__scatterload_zeroinit</STRONG> (Thumb, 28 bytes, Stack size unknown bytes, __scatter_zi.o(!!handler_zi), UNUSED)
+<P><STRONG><a name="[118]"></a>__scatterload_zeroinit</STRONG> (Thumb, 28 bytes, Stack size unknown bytes, __scatter_zi.o(!!handler_zi), UNUSED)
 
 <P><STRONG><a name="[77]"></a>_printf_d</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, _printf_d.o(.ARM.Collect$$_printf_percent$$00000009))
 <BR><BR>[Stack]<UL><LI>Max Depth = 72 + Unknown Stack Size
@@ -206,7 +206,7 @@ Global Symbols
 <BR>[Calls]<UL><LI><a href="#[7d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_printf_string
 </UL>
 
-<P><STRONG><a name="[11d]"></a>_printf_percent_end</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, _printf_percent_end.o(.ARM.Collect$$_printf_percent$$00000017))
+<P><STRONG><a name="[119]"></a>_printf_percent_end</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, _printf_percent_end.o(.ARM.Collect$$_printf_percent$$00000017))
 
 <P><STRONG><a name="[85]"></a>__rt_lib_init</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit.o(.ARM.Collect$$libinit$$00000000))
 <BR><BR>[Called By]<UL><LI><a href="#[84]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__rt_entry_li
@@ -216,9 +216,9 @@ Global Symbols
 <BR><BR>[Calls]<UL><LI><a href="#[7f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_fp_init
 </UL>
 
-<P><STRONG><a name="[11e]"></a>__rt_lib_init_heap_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$0000000C))
+<P><STRONG><a name="[11a]"></a>__rt_lib_init_heap_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$0000000C))
 
-<P><STRONG><a name="[11f]"></a>__rt_lib_init_preinit_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$00000006))
+<P><STRONG><a name="[11b]"></a>__rt_lib_init_preinit_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$00000006))
 
 <P><STRONG><a name="[80]"></a>__rt_lib_init_rand_2</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$0000000F))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8 + Unknown Stack Size
@@ -227,68 +227,68 @@ Global Symbols
 <BR>[Calls]<UL><LI><a href="#[81]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_rand_init
 </UL>
 
-<P><STRONG><a name="[120]"></a>__rt_lib_init_relocate_pie_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$00000004))
+<P><STRONG><a name="[11c]"></a>__rt_lib_init_relocate_pie_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$00000004))
 
-<P><STRONG><a name="[121]"></a>__rt_lib_init_user_alloc_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$0000000E))
+<P><STRONG><a name="[11d]"></a>__rt_lib_init_user_alloc_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$0000000E))
 
-<P><STRONG><a name="[122]"></a>__rt_lib_init_alloca_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$00000030))
+<P><STRONG><a name="[11e]"></a>__rt_lib_init_alloca_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$00000030))
 
-<P><STRONG><a name="[123]"></a>__rt_lib_init_argv_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$0000002E))
+<P><STRONG><a name="[11f]"></a>__rt_lib_init_argv_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$0000002E))
 
-<P><STRONG><a name="[124]"></a>__rt_lib_init_atexit_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$0000001D))
+<P><STRONG><a name="[120]"></a>__rt_lib_init_atexit_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$0000001D))
 
-<P><STRONG><a name="[125]"></a>__rt_lib_init_clock_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$00000023))
+<P><STRONG><a name="[121]"></a>__rt_lib_init_clock_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$00000023))
 
-<P><STRONG><a name="[126]"></a>__rt_lib_init_cpp_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$00000034))
+<P><STRONG><a name="[122]"></a>__rt_lib_init_cpp_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$00000034))
 
-<P><STRONG><a name="[127]"></a>__rt_lib_init_exceptions_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$00000032))
+<P><STRONG><a name="[123]"></a>__rt_lib_init_exceptions_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$00000032))
 
-<P><STRONG><a name="[128]"></a>__rt_lib_init_fp_trap_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$00000021))
+<P><STRONG><a name="[124]"></a>__rt_lib_init_fp_trap_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$00000021))
 
-<P><STRONG><a name="[129]"></a>__rt_lib_init_getenv_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$00000025))
+<P><STRONG><a name="[125]"></a>__rt_lib_init_getenv_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$00000025))
 
-<P><STRONG><a name="[12a]"></a>__rt_lib_init_lc_collate_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$00000013))
+<P><STRONG><a name="[126]"></a>__rt_lib_init_lc_collate_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$00000013))
 
-<P><STRONG><a name="[12b]"></a>__rt_lib_init_lc_ctype_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$00000015))
+<P><STRONG><a name="[127]"></a>__rt_lib_init_lc_ctype_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$00000015))
 
-<P><STRONG><a name="[12c]"></a>__rt_lib_init_lc_monetary_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$00000017))
+<P><STRONG><a name="[128]"></a>__rt_lib_init_lc_monetary_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$00000017))
 
-<P><STRONG><a name="[12d]"></a>__rt_lib_init_lc_numeric_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$00000019))
+<P><STRONG><a name="[129]"></a>__rt_lib_init_lc_numeric_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$00000019))
 
-<P><STRONG><a name="[12e]"></a>__rt_lib_init_lc_time_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$0000001B))
+<P><STRONG><a name="[12a]"></a>__rt_lib_init_lc_time_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$0000001B))
 
-<P><STRONG><a name="[12f]"></a>__rt_lib_init_rand_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$00000010))
+<P><STRONG><a name="[12b]"></a>__rt_lib_init_rand_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$00000010))
 
-<P><STRONG><a name="[130]"></a>__rt_lib_init_return</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$00000035))
+<P><STRONG><a name="[12c]"></a>__rt_lib_init_return</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$00000035))
 
-<P><STRONG><a name="[131]"></a>__rt_lib_init_signal_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$0000001F))
+<P><STRONG><a name="[12d]"></a>__rt_lib_init_signal_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$0000001F))
 
-<P><STRONG><a name="[132]"></a>__rt_lib_init_stdio_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$00000027))
+<P><STRONG><a name="[12e]"></a>__rt_lib_init_stdio_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libinit2.o(.ARM.Collect$$libinit$$00000027))
 
 <P><STRONG><a name="[8a]"></a>__rt_lib_shutdown</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libshutdown.o(.ARM.Collect$$libshutdown$$00000000))
 <BR><BR>[Called By]<UL><LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__rt_exit_ls
 </UL>
 
-<P><STRONG><a name="[133]"></a>__rt_lib_shutdown_cpp_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libshutdown2.o(.ARM.Collect$$libshutdown$$00000002))
+<P><STRONG><a name="[12f]"></a>__rt_lib_shutdown_cpp_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libshutdown2.o(.ARM.Collect$$libshutdown$$00000002))
 
-<P><STRONG><a name="[134]"></a>__rt_lib_shutdown_fp_trap_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libshutdown2.o(.ARM.Collect$$libshutdown$$00000007))
+<P><STRONG><a name="[130]"></a>__rt_lib_shutdown_fp_trap_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libshutdown2.o(.ARM.Collect$$libshutdown$$00000007))
 
-<P><STRONG><a name="[135]"></a>__rt_lib_shutdown_heap_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libshutdown2.o(.ARM.Collect$$libshutdown$$0000000F))
+<P><STRONG><a name="[131]"></a>__rt_lib_shutdown_heap_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libshutdown2.o(.ARM.Collect$$libshutdown$$0000000F))
 
-<P><STRONG><a name="[136]"></a>__rt_lib_shutdown_return</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libshutdown2.o(.ARM.Collect$$libshutdown$$00000010))
+<P><STRONG><a name="[132]"></a>__rt_lib_shutdown_return</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libshutdown2.o(.ARM.Collect$$libshutdown$$00000010))
 
-<P><STRONG><a name="[137]"></a>__rt_lib_shutdown_signal_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libshutdown2.o(.ARM.Collect$$libshutdown$$0000000A))
+<P><STRONG><a name="[133]"></a>__rt_lib_shutdown_signal_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libshutdown2.o(.ARM.Collect$$libshutdown$$0000000A))
 
-<P><STRONG><a name="[138]"></a>__rt_lib_shutdown_stdio_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libshutdown2.o(.ARM.Collect$$libshutdown$$00000004))
+<P><STRONG><a name="[134]"></a>__rt_lib_shutdown_stdio_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libshutdown2.o(.ARM.Collect$$libshutdown$$00000004))
 
-<P><STRONG><a name="[139]"></a>__rt_lib_shutdown_user_alloc_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libshutdown2.o(.ARM.Collect$$libshutdown$$0000000C))
+<P><STRONG><a name="[135]"></a>__rt_lib_shutdown_user_alloc_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, libshutdown2.o(.ARM.Collect$$libshutdown$$0000000C))
 
 <P><STRONG><a name="[75]"></a>__rt_entry</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, __rtentry.o(.ARM.Collect$$rtentry$$00000000))
 <BR><BR>[Called By]<UL><LI><a href="#[76]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__scatterload_rt2
 <LI><a href="#[6b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__main
 </UL>
 
-<P><STRONG><a name="[13a]"></a>__rt_entry_presh_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, __rtentry2.o(.ARM.Collect$$rtentry$$00000002))
+<P><STRONG><a name="[136]"></a>__rt_entry_presh_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, __rtentry2.o(.ARM.Collect$$rtentry$$00000002))
 
 <P><STRONG><a name="[82]"></a>__rt_entry_sh</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, __rtentry4.o(.ARM.Collect$$rtentry$$00000004))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8 + Unknown Stack Size
@@ -301,17 +301,17 @@ Global Symbols
 <BR><BR>[Calls]<UL><LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__rt_lib_init
 </UL>
 
-<P><STRONG><a name="[13b]"></a>__rt_entry_postsh_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, __rtentry2.o(.ARM.Collect$$rtentry$$00000009))
+<P><STRONG><a name="[137]"></a>__rt_entry_postsh_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, __rtentry2.o(.ARM.Collect$$rtentry$$00000009))
 
 <P><STRONG><a name="[86]"></a>__rt_entry_main</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, __rtentry2.o(.ARM.Collect$$rtentry$$0000000D))
 <BR><BR>[Stack]<UL><LI>Max Depth = 300 + Unknown Stack Size
-<LI>Call Chain = __rt_entry_main &rArr; main &rArr; tetris_states_update &rArr; tetris_states_handle_playing &rArr; tetris_game_move_down &rArr; OUTLINED_FUNCTION_6 &rArr; tetris_game_draw_next_shape &rArr; tetris_game_draw_tetromino &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
+<LI>Call Chain = __rt_entry_main &rArr; main &rArr; tetris_states_update &rArr; tetris_states_handle_playing &rArr; tetris_states_game_loop &rArr; tetris_game_draw_next_shape &rArr; tetris_game_draw_tetromino &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
 </UL>
 <BR>[Calls]<UL><LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 <LI><a href="#[88]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;exit
 </UL>
 
-<P><STRONG><a name="[13c]"></a>__rt_entry_postli_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, __rtentry2.o(.ARM.Collect$$rtentry$$0000000C))
+<P><STRONG><a name="[138]"></a>__rt_entry_postli_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, __rtentry2.o(.ARM.Collect$$rtentry$$0000000C))
 
 <P><STRONG><a name="[a1]"></a>__rt_exit</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, rtexit.o(.ARM.Collect$$rtexit$$00000000))
 <BR><BR>[Called By]<UL><LI><a href="#[88]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;exit
@@ -321,14 +321,14 @@ Global Symbols
 <BR><BR>[Calls]<UL><LI><a href="#[8a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__rt_lib_shutdown
 </UL>
 
-<P><STRONG><a name="[13d]"></a>__rt_exit_prels_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, rtexit2.o(.ARM.Collect$$rtexit$$00000002))
+<P><STRONG><a name="[139]"></a>__rt_exit_prels_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, rtexit2.o(.ARM.Collect$$rtexit$$00000002))
 
 <P><STRONG><a name="[8b]"></a>__rt_exit_exit</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, rtexit2.o(.ARM.Collect$$rtexit$$00000004))
 <BR><BR>[Calls]<UL><LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_sys_exit
 </UL>
 
-<P><STRONG><a name="[103]"></a>rand</STRONG> (Thumb, 48 bytes, Stack size 0 bytes, rand.o(.emb_text))
-<BR><BR>[Called By]<UL><LI><a href="#[fe]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_prepare_next_shape
+<P><STRONG><a name="[fe]"></a>rand</STRONG> (Thumb, 48 bytes, Stack size 0 bytes, rand.o(.emb_text))
+<BR><BR>[Called By]<UL><LI><a href="#[f9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_prepare_next_shape
 </UL>
 
 <P><STRONG><a name="[0]"></a>Reset_Handler</STRONG> (Thumb, 64 bytes, Stack size 0 bytes, startup_m480.o(.text))
@@ -519,6 +519,9 @@ Global Symbols
 <P><STRONG><a name="[1e]"></a>GPE_IRQHandler</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, startup_m480.o(.text))
 <BR>[Address Reference Count : 1]<UL><LI> startup_m480.o(RESET)
 </UL>
+<P><STRONG><a name="[1f]"></a>GPF_IRQHandler</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, startup_m480.o(.text))
+<BR>[Address Reference Count : 1]<UL><LI> startup_m480.o(RESET)
+</UL>
 <P><STRONG><a name="[5d]"></a>GPH_IRQHandler</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, startup_m480.o(.text))
 <BR>[Address Reference Count : 1]<UL><LI> startup_m480.o(RESET)
 </UL>
@@ -655,7 +658,7 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__user_setup_stackheap
 </UL>
 
-<P><STRONG><a name="[13e]"></a>__use_no_semihosting</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, use_no_semi_2.o(.text), UNUSED)
+<P><STRONG><a name="[13a]"></a>__use_no_semihosting</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, use_no_semi_2.o(.text), UNUSED)
 
 <P><STRONG><a name="[8d]"></a>__2printf</STRONG> (Thumb, 20 bytes, Stack size 24 bytes, noretval__2printf.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 144 + Unknown Stack Size
@@ -673,10 +676,10 @@ Global Symbols
 <BR>[Calls]<UL><LI><a href="#[6d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_sputc
 <LI><a href="#[90]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_printf_char_common
 </UL>
-<BR>[Called By]<UL><LI><a href="#[ef]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_display_high_scores
-<LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_score_level
-<LI><a href="#[c4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_time
-<LI><a href="#[e5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_high_score
+<BR>[Called By]<UL><LI><a href="#[e8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_display_high_scores
+<LI><a href="#[de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_score_level
+<LI><a href="#[e1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_time
+<LI><a href="#[dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_high_score
 </UL>
 
 <P><STRONG><a name="[92]"></a>_printf_pre_padding</STRONG> (Thumb, 44 bytes, Stack size 16 bytes, _printf_pad.o(.text))
@@ -719,7 +722,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[7a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_printf_x
 </UL>
 
-<P><STRONG><a name="[13f]"></a>_printf_longlong_hex</STRONG> (Thumb, 0 bytes, Stack size 16 bytes, _printf_hex_int.o(.text), UNUSED)
+<P><STRONG><a name="[13b]"></a>_printf_longlong_hex</STRONG> (Thumb, 0 bytes, Stack size 16 bytes, _printf_hex_int.o(.text), UNUSED)
 
 <P><STRONG><a name="[95]"></a>__printf</STRONG> (Thumb, 388 bytes, Stack size 40 bytes, __printf_flags_ss_wp.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 40 + Unknown Stack Size
@@ -743,7 +746,7 @@ Global Symbols
 <P><STRONG><a name="[99]"></a>srand</STRONG> (Thumb, 42 bytes, Stack size 8 bytes, rand.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = srand
 </UL>
-<BR>[Called By]<UL><LI><a href="#[fa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_init
+<BR>[Called By]<UL><LI><a href="#[f5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_init
 <LI><a href="#[81]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_rand_init
 </UL>
 
@@ -755,41 +758,43 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[80]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__rt_lib_init_rand_2
 </UL>
 
-<P><STRONG><a name="[b5]"></a>__aeabi_memcpy</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rt_memcpy_v6.o(.text))
-<BR><BR>[Called By]<UL><LI><a href="#[f1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_ghost_piece
-<LI><a href="#[e9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_calculate_ghost_position
-<LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_hard_drop
-<LI><a href="#[ff]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_spawn_new_tetromino
-<LI><a href="#[b6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_10
-<LI><a href="#[b4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_1
-<LI><a href="#[bc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_2
+<P><STRONG><a name="[bb]"></a>__aeabi_memcpy</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rt_memcpy_v6.o(.text))
+<BR><BR>[Called By]<UL><LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
+<LI><a href="#[ea]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_ghost_piece
+<LI><a href="#[e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_calculate_ghost_position
+<LI><a href="#[f1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_hard_drop
+<LI><a href="#[fb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_down
+<LI><a href="#[fa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_spawn_new_tetromino
+<LI><a href="#[ba]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_3
+<LI><a href="#[c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_5
+<LI><a href="#[c5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_8
 </UL>
 
 <P><STRONG><a name="[9a]"></a>__rt_memcpy</STRONG> (Thumb, 138 bytes, Stack size 0 bytes, rt_memcpy_v6.o(.text), UNUSED)
 <BR><BR>[Calls]<UL><LI><a href="#[9b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy4
 </UL>
 
-<P><STRONG><a name="[140]"></a>_memcpy_lastbytes</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, rt_memcpy_v6.o(.text), UNUSED)
+<P><STRONG><a name="[13c]"></a>_memcpy_lastbytes</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, rt_memcpy_v6.o(.text), UNUSED)
 
-<P><STRONG><a name="[fd]"></a>__aeabi_memclr4</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, rt_memclr_w.o(.text))
-<BR><BR>[Called By]<UL><LI><a href="#[fa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_init
+<P><STRONG><a name="[f8]"></a>__aeabi_memclr4</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, rt_memclr_w.o(.text))
+<BR><BR>[Called By]<UL><LI><a href="#[f5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_init
 </UL>
 
-<P><STRONG><a name="[141]"></a>__aeabi_memclr8</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, rt_memclr_w.o(.text), UNUSED)
+<P><STRONG><a name="[13d]"></a>__aeabi_memclr8</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, rt_memclr_w.o(.text), UNUSED)
 
-<P><STRONG><a name="[142]"></a>__rt_memclr_w</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, rt_memclr_w.o(.text), UNUSED)
+<P><STRONG><a name="[13e]"></a>__rt_memclr_w</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, rt_memclr_w.o(.text), UNUSED)
 
-<P><STRONG><a name="[143]"></a>_memset_w</STRONG> (Thumb, 74 bytes, Stack size 4 bytes, rt_memclr_w.o(.text), UNUSED)
+<P><STRONG><a name="[13f]"></a>_memset_w</STRONG> (Thumb, 74 bytes, Stack size 4 bytes, rt_memclr_w.o(.text), UNUSED)
 
-<P><STRONG><a name="[144]"></a>__use_two_region_memory</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, heapauxi.o(.text), UNUSED)
+<P><STRONG><a name="[140]"></a>__use_two_region_memory</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, heapauxi.o(.text), UNUSED)
 
-<P><STRONG><a name="[145]"></a>__rt_heap_escrow$2region</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, heapauxi.o(.text), UNUSED)
+<P><STRONG><a name="[141]"></a>__rt_heap_escrow$2region</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, heapauxi.o(.text), UNUSED)
 
-<P><STRONG><a name="[146]"></a>__rt_heap_expand$2region</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, heapauxi.o(.text), UNUSED)
+<P><STRONG><a name="[142]"></a>__rt_heap_expand$2region</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, heapauxi.o(.text), UNUSED)
 
-<P><STRONG><a name="[147]"></a>__I$use$semihosting</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, use_no_semi.o(.text), UNUSED)
+<P><STRONG><a name="[143]"></a>__I$use$semihosting</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, use_no_semi.o(.text), UNUSED)
 
-<P><STRONG><a name="[148]"></a>__use_no_semihosting_swi</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, use_no_semi.o(.text), UNUSED)
+<P><STRONG><a name="[144]"></a>__use_no_semihosting_swi</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, use_no_semi.o(.text), UNUSED)
 
 <P><STRONG><a name="[94]"></a>_printf_int_common</STRONG> (Thumb, 178 bytes, Stack size 32 bytes, _printf_intcommon.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 48<LI>Call Chain = _printf_int_common &rArr; _printf_post_padding
@@ -851,11 +856,11 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__rt_memcpy
 </UL>
 
-<P><STRONG><a name="[149]"></a>__aeabi_memcpy8</STRONG> (Thumb, 0 bytes, Stack size 8 bytes, rt_memcpy_w.o(.text), UNUSED)
+<P><STRONG><a name="[145]"></a>__aeabi_memcpy8</STRONG> (Thumb, 0 bytes, Stack size 8 bytes, rt_memcpy_w.o(.text), UNUSED)
 
-<P><STRONG><a name="[14a]"></a>__rt_memcpy_w</STRONG> (Thumb, 100 bytes, Stack size 8 bytes, rt_memcpy_w.o(.text), UNUSED)
+<P><STRONG><a name="[146]"></a>__rt_memcpy_w</STRONG> (Thumb, 100 bytes, Stack size 8 bytes, rt_memcpy_w.o(.text), UNUSED)
 
-<P><STRONG><a name="[14b]"></a>_memcpy_lastbytes_aligned</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, rt_memcpy_w.o(.text), UNUSED)
+<P><STRONG><a name="[147]"></a>_memcpy_lastbytes_aligned</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, rt_memcpy_w.o(.text), UNUSED)
 
 <P><STRONG><a name="[83]"></a>__user_setup_stackheap</STRONG> (Thumb, 74 bytes, Stack size 8 bytes, sys_stackheap_outer.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = __user_setup_stackheap
@@ -875,16 +880,16 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[86]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__rt_entry_main
 </UL>
 
-<P><STRONG><a name="[14c]"></a>__user_libspace</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, libspace.o(.text), UNUSED)
+<P><STRONG><a name="[148]"></a>__user_libspace</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, libspace.o(.text), UNUSED)
 
 <P><STRONG><a name="[9f]"></a>__user_perproc_libspace</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, libspace.o(.text))
 <BR><BR>[Called By]<UL><LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__user_setup_stackheap
 </UL>
 
-<P><STRONG><a name="[14d]"></a>__user_perthread_libspace</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, libspace.o(.text), UNUSED)
+<P><STRONG><a name="[149]"></a>__user_perthread_libspace</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, libspace.o(.text), UNUSED)
 
-<P><STRONG><a name="[fb]"></a>CLK_EnableModuleClock</STRONG> (Thumb, 28 bytes, Stack size 0 bytes, clk.o(.text.CLK_EnableModuleClock))
-<BR><BR>[Called By]<UL><LI><a href="#[fa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_init
+<P><STRONG><a name="[f6]"></a>CLK_EnableModuleClock</STRONG> (Thumb, 28 bytes, Stack size 0 bytes, clk.o(.text.CLK_EnableModuleClock))
+<BR><BR>[Called By]<UL><LI><a href="#[f5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_init
 </UL>
 
 <P><STRONG><a name="[a2]"></a>Debug_Pin_Setup</STRONG> (Thumb, 208 bytes, Stack size 8 bytes, main.o(.text.Debug_Pin_Setup))
@@ -904,11 +909,11 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[a6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_0
 </UL>
-<BR>[Called By]<UL><LI><a href="#[fa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_init
+<BR>[Called By]<UL><LI><a href="#[f5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_init
 </UL>
 
-<P><STRONG><a name="[fc]"></a>EADC_Open</STRONG> (Thumb, 48 bytes, Stack size 0 bytes, eadc.o(.text.EADC_Open))
-<BR><BR>[Called By]<UL><LI><a href="#[fa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_init
+<P><STRONG><a name="[f7]"></a>EADC_Open</STRONG> (Thumb, 48 bytes, Stack size 0 bytes, eadc.o(.text.EADC_Open))
+<BR><BR>[Called By]<UL><LI><a href="#[f5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_init
 </UL>
 
 <P><STRONG><a name="[a7]"></a>EBI_Config</STRONG> (Thumb, 52 bytes, Stack size 8 bytes, main.o(.text.EBI_Config))
@@ -927,11 +932,6 @@ Global Symbols
 </UL>
 <P><STRONG><a name="[1c]"></a>GPC_IRQHandler</STRONG> (Thumb, 100 bytes, Stack size 8 bytes, main.o(.text.GPC_IRQHandler))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = GPC_IRQHandler
-</UL>
-<BR>[Address Reference Count : 1]<UL><LI> startup_m480.o(RESET)
-</UL>
-<P><STRONG><a name="[1f]"></a>GPF_IRQHandler</STRONG> (Thumb, 56 bytes, Stack size 4 bytes, main.o(.text.GPF_IRQHandler))
-<BR><BR>[Stack]<UL><LI>Max Depth = 4<LI>Call Chain = GPF_IRQHandler
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> startup_m480.o(RESET)
 </UL>
@@ -978,14 +978,14 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[ad]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LCD_SetWindow
 </UL>
-<BR>[Called By]<UL><LI><a href="#[106]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_draw_game_mode_menu
-<LI><a href="#[113]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_scoreboard
-<LI><a href="#[111]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_ready
-<LI><a href="#[109]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_ggwp
-<LI><a href="#[ef]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_display_high_scores
-<LI><a href="#[ed]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_board
-<LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_score_level
-<LI><a href="#[cb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_7
+<BR>[Called By]<UL><LI><a href="#[102]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_draw_game_mode_menu
+<LI><a href="#[110]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_scoreboard
+<LI><a href="#[10e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_ready
+<LI><a href="#[105]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_ggwp
+<LI><a href="#[e8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_display_high_scores
+<LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_board
+<LI><a href="#[de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_score_level
+<LI><a href="#[c3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_7
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> tetris_states.o(.text.tetris_states_handle_pause)
 </UL>
@@ -1002,12 +1002,12 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[ae]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LCD_PutChar8x16
 </UL>
-<BR>[Called By]<UL><LI><a href="#[106]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_draw_game_mode_menu
-<LI><a href="#[b3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_0
-<LI><a href="#[cd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_9
-<LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_game_status
-<LI><a href="#[c5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_5
-<LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_6
+<BR>[Called By]<UL><LI><a href="#[102]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_draw_game_mode_menu
+<LI><a href="#[b5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_1
+<LI><a href="#[c4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_7
+<LI><a href="#[dc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_game_status
+<LI><a href="#[c0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_5
+<LI><a href="#[c2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_6
 </UL>
 <BR>[Address Reference Count : 2]<UL><LI> tetris_display.o(.text.tetris_display_sidebar_ui)
 <LI> tetris_states.o(.text.tetris_states_draw_game_mode_menu)
@@ -1016,27 +1016,27 @@ Global Symbols
 <BR><BR>[Stack]<UL><LI>Max Depth = 20<LI>Call Chain = LCD_SetWindow
 </UL>
 <BR>[Called By]<UL><LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_filled_square
-<LI><a href="#[df]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_picture
+<LI><a href="#[d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_picture
 <LI><a href="#[73]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LCD_BlankArea
 <LI><a href="#[af]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_0
 </UL>
 
-<P><STRONG><a name="[e3]"></a>LCD_WR_DATA</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, ebi_lcd_module.o(.text.LCD_WR_DATA))
+<P><STRONG><a name="[db]"></a>LCD_WR_DATA</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, ebi_lcd_module.o(.text.LCD_WR_DATA))
 <BR><BR>[Called By]<UL><LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_filled_square
-<LI><a href="#[df]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_picture
+<LI><a href="#[d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_picture
 </UL>
 
 <P><STRONG><a name="[6c]"></a>ProcessHardFault</STRONG> (Thumb, 216 bytes, Stack size 40 bytes, retarget.o(.text.ProcessHardFault))
 <BR><BR>[Stack]<UL><LI>Max Depth = 184 + Unknown Stack Size
 <LI>Call Chain = ProcessHardFault &rArr; __2printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
 </UL>
-<BR>[Calls]<UL><LI><a href="#[ce]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_0
+<BR>[Calls]<UL><LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_0
 <LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;puts
 <LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> startup_m480.o(.text)
 </UL>
-<P><STRONG><a name="[cf]"></a>SW1_Interrupt_Setup</STRONG> (Thumb, 60 bytes, Stack size 8 bytes, main.o(.text.SW1_Interrupt_Setup))
+<P><STRONG><a name="[c8]"></a>SW1_Interrupt_Setup</STRONG> (Thumb, 60 bytes, Stack size 8 bytes, main.o(.text.SW1_Interrupt_Setup))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = SW1_Interrupt_Setup &rArr; SYS_UnlockReg
 </UL>
 <BR>[Calls]<UL><LI><a href="#[a8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_3
@@ -1045,28 +1045,19 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[d0]"></a>SW3_Interrupt_Setup</STRONG> (Thumb, 72 bytes, Stack size 8 bytes, main.o(.text.SW3_Interrupt_Setup))
-<BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = SW3_Interrupt_Setup &rArr; SYS_UnlockReg
-</UL>
-<BR>[Calls]<UL><LI><a href="#[a8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_3
-<LI><a href="#[a3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SYS_UnlockReg
-</UL>
-<BR>[Called By]<UL><LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[d1]"></a>SYS_Init</STRONG> (Thumb, 464 bytes, Stack size 24 bytes, main.o(.text.SYS_Init))
+<P><STRONG><a name="[c9]"></a>SYS_Init</STRONG> (Thumb, 464 bytes, Stack size 24 bytes, main.o(.text.SYS_Init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 32<LI>Call Chain = SYS_Init &rArr; SYS_UnlockReg
 </UL>
-<BR>[Calls]<UL><LI><a href="#[d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_1
-<LI><a href="#[d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_5
-<LI><a href="#[d3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_2
-<LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_6
+<BR>[Calls]<UL><LI><a href="#[cd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_1
+<LI><a href="#[cc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_5
+<LI><a href="#[cb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_2
+<LI><a href="#[ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_6
 <LI><a href="#[a3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SYS_UnlockReg
 </UL>
 <BR>[Called By]<UL><LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[dc]"></a>SendChar_ToUART</STRONG> (Thumb, 28 bytes, Stack size 0 bytes, retarget.o(.text.SendChar_ToUART))
+<P><STRONG><a name="[d4]"></a>SendChar_ToUART</STRONG> (Thumb, 28 bytes, Stack size 0 bytes, retarget.o(.text.SendChar_ToUART))
 <BR><BR>[Called By]<UL><LI><a href="#[6f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;fputc
 </UL>
 
@@ -1085,33 +1076,33 @@ Global Symbols
 <P><STRONG><a name="[2d]"></a>TMR3_IRQHandler</STRONG> (Thumb, 24 bytes, Stack size 0 bytes, ebi_lcd_module.o(.text.TMR3_IRQHandler))
 <BR>[Address Reference Count : 1]<UL><LI> startup_m480.o(RESET)
 </UL>
-<P><STRONG><a name="[d6]"></a>Timer0_Init</STRONG> (Thumb, 56 bytes, Stack size 8 bytes, main.o(.text.Timer0_Init))
+<P><STRONG><a name="[ce]"></a>Timer0_Init</STRONG> (Thumb, 56 bytes, Stack size 8 bytes, main.o(.text.Timer0_Init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = Timer0_Init &rArr; SYS_UnlockReg
 </UL>
-<BR>[Calls]<UL><LI><a href="#[d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_4
-<LI><a href="#[d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_0
+<BR>[Calls]<UL><LI><a href="#[d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_4
+<LI><a href="#[cf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_0
 <LI><a href="#[a3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SYS_UnlockReg
 </UL>
 <BR>[Called By]<UL><LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[d9]"></a>Timer1_Init</STRONG> (Thumb, 44 bytes, Stack size 8 bytes, main.o(.text.Timer1_Init))
+<P><STRONG><a name="[d1]"></a>Timer1_Init</STRONG> (Thumb, 44 bytes, Stack size 8 bytes, main.o(.text.Timer1_Init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = Timer1_Init &rArr; SYS_UnlockReg
 </UL>
-<BR>[Calls]<UL><LI><a href="#[da]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_8
-<LI><a href="#[d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_0
+<BR>[Calls]<UL><LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_8
+<LI><a href="#[cf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_0
 <LI><a href="#[a8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_3
 <LI><a href="#[a3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SYS_UnlockReg
 </UL>
 <BR>[Called By]<UL><LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[db]"></a>Timer2_Init</STRONG> (Thumb, 48 bytes, Stack size 8 bytes, main.o(.text.Timer2_Init))
+<P><STRONG><a name="[d3]"></a>Timer2_Init</STRONG> (Thumb, 48 bytes, Stack size 8 bytes, main.o(.text.Timer2_Init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = Timer2_Init &rArr; SYS_UnlockReg
 </UL>
-<BR>[Calls]<UL><LI><a href="#[da]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_8
-<LI><a href="#[d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_4
-<LI><a href="#[d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_0
+<BR>[Calls]<UL><LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_8
+<LI><a href="#[d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_4
+<LI><a href="#[cf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_0
 <LI><a href="#[a8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_3
 <LI><a href="#[a3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SYS_UnlockReg
 </UL>
@@ -1132,607 +1123,603 @@ Global Symbols
 <P><STRONG><a name="[6f]"></a>fputc</STRONG> (Thumb, 12 bytes, Stack size 8 bytes, retarget.o(.text.fputc))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = fputc
 </UL>
-<BR>[Calls]<UL><LI><a href="#[dc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SendChar_ToUART
+<BR>[Calls]<UL><LI><a href="#[d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SendChar_ToUART
 </UL>
 <BR>[Called By]<UL><LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;puts
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> _printf_char_file.o(.text)
 </UL>
-<P><STRONG><a name="[87]"></a>main</STRONG> (Thumb, 84 bytes, Stack size 0 bytes, main.o(.text.main))
+<P><STRONG><a name="[87]"></a>main</STRONG> (Thumb, 80 bytes, Stack size 0 bytes, main.o(.text.main))
 <BR><BR>[Stack]<UL><LI>Max Depth = 300 + Unknown Stack Size
-<LI>Call Chain = main &rArr; tetris_states_update &rArr; tetris_states_handle_playing &rArr; tetris_game_move_down &rArr; OUTLINED_FUNCTION_6 &rArr; tetris_game_draw_next_shape &rArr; tetris_game_draw_tetromino &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
+<LI>Call Chain = main &rArr; tetris_states_update &rArr; tetris_states_handle_playing &rArr; tetris_states_game_loop &rArr; tetris_game_draw_next_shape &rArr; tetris_game_draw_tetromino &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
 </UL>
-<BR>[Calls]<UL><LI><a href="#[dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_update
+<BR>[Calls]<UL><LI><a href="#[d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_update
 <LI><a href="#[ac]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Joystick_Interrupt_Setup
-<LI><a href="#[d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SW3_Interrupt_Setup
-<LI><a href="#[cf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SW1_Interrupt_Setup
-<LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer2_Init
-<LI><a href="#[d9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer1_Init
-<LI><a href="#[d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer0_Init
+<LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SW1_Interrupt_Setup
+<LI><a href="#[d3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer2_Init
+<LI><a href="#[d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer1_Init
+<LI><a href="#[ce]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer0_Init
 <LI><a href="#[a9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GPIO_Config
 <LI><a href="#[a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;EBI_Config
-<LI><a href="#[d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SYS_Init
+<LI><a href="#[c9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SYS_Init
 <LI><a href="#[a2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Debug_Pin_Setup
 <LI><a href="#[ab]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ILI9341_Initial
 </UL>
 <BR>[Called By]<UL><LI><a href="#[86]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__rt_entry_main
 </UL>
 
-<P><STRONG><a name="[de]"></a>tetris_display_border</STRONG> (Thumb, 88 bytes, Stack size 16 bytes, tetris_display.o(.text.tetris_display_border))
+<P><STRONG><a name="[d6]"></a>tetris_display_border</STRONG> (Thumb, 88 bytes, Stack size 16 bytes, tetris_display.o(.text.tetris_display_border))
 <BR><BR>[Stack]<UL><LI>Max Depth = 100<LI>Call Chain = tetris_display_border &rArr; tetris_display_square_border &rArr; OUTLINED_FUNCTION_0 &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
 </UL>
-<BR>[Calls]<UL><LI><a href="#[e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_sidebar_ui
-<LI><a href="#[e1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_square_column
-<LI><a href="#[e0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_square_border
-<LI><a href="#[df]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_picture
-<LI><a href="#[bf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_4
+<BR>[Calls]<UL><LI><a href="#[da]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_sidebar_ui
+<LI><a href="#[d9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_square_column
+<LI><a href="#[d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_square_border
+<LI><a href="#[d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_picture
+<LI><a href="#[bc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_4
 </UL>
-<BR>[Called By]<UL><LI><a href="#[10d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_pause
-<LI><a href="#[10f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
+<BR>[Called By]<UL><LI><a href="#[109]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_pause
+<LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
 </UL>
 
 <P><STRONG><a name="[b1]"></a>tetris_display_filled_square</STRONG> (Thumb, 92 bytes, Stack size 24 bytes, tetris_display.o(.text.tetris_display_filled_square))
 <BR><BR>[Stack]<UL><LI>Max Depth = 44<LI>Call Chain = tetris_display_filled_square &rArr; LCD_SetWindow
 </UL>
 <BR>[Calls]<UL><LI><a href="#[ad]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LCD_SetWindow
-<LI><a href="#[e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LCD_WR_DATA
+<LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LCD_WR_DATA
 </UL>
-<BR>[Called By]<UL><LI><a href="#[f0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_tetromino
-<LI><a href="#[b9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_12
+<BR>[Called By]<UL><LI><a href="#[e9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_tetromino
+<LI><a href="#[b8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_12
 <LI><a href="#[b2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_0
-<LI><a href="#[e1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_square_column
-<LI><a href="#[c0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_square_row
+<LI><a href="#[d9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_square_column
+<LI><a href="#[bd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_square_row
 <LI><a href="#[b0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_0
-<LI><a href="#[bb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_2
+<LI><a href="#[b9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_2
 </UL>
 
-<P><STRONG><a name="[e4]"></a>tetris_display_game_status</STRONG> (Thumb, 48 bytes, Stack size 24 bytes, tetris_display.o(.text.tetris_display_game_status))
+<P><STRONG><a name="[dc]"></a>tetris_display_game_status</STRONG> (Thumb, 48 bytes, Stack size 24 bytes, tetris_display.o(.text.tetris_display_game_status))
 <BR><BR>[Stack]<UL><LI>Max Depth = 116<LI>Call Chain = tetris_display_game_status &rArr; LCD_PutString &rArr; LCD_PutChar8x16 &rArr; OUTLINED_FUNCTION_0 &rArr; LCD_SetWindow
 </UL>
-<BR>[Calls]<UL><LI><a href="#[cb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_7
+<BR>[Calls]<UL><LI><a href="#[c3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_7
 <LI><a href="#[72]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LCD_PutString
 </UL>
-<BR>[Called By]<UL><LI><a href="#[10d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_pause
-<LI><a href="#[10f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
+<BR>[Called By]<UL><LI><a href="#[109]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_pause
+<LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
 </UL>
 
-<P><STRONG><a name="[e5]"></a>tetris_display_high_score</STRONG> (Thumb, 44 bytes, Stack size 40 bytes, tetris_display.o(.text.tetris_display_high_score))
+<P><STRONG><a name="[dd]"></a>tetris_display_high_score</STRONG> (Thumb, 44 bytes, Stack size 40 bytes, tetris_display.o(.text.tetris_display_high_score))
 <BR><BR>[Stack]<UL><LI>Max Depth = 176 + Unknown Stack Size
 <LI>Call Chain = tetris_display_high_score &rArr; __2sprintf &rArr; _printf_char_common &rArr; __printf
 </UL>
-<BR>[Calls]<UL><LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_6
-<LI><a href="#[cb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_7
+<BR>[Calls]<UL><LI><a href="#[c2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_6
+<LI><a href="#[c3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_7
 <LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2sprintf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[10d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_pause
-<LI><a href="#[10f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
-<LI><a href="#[107]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_game_loop
+<BR>[Called By]<UL><LI><a href="#[109]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_pause
+<LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
+<LI><a href="#[103]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_game_loop
 </UL>
 
-<P><STRONG><a name="[df]"></a>tetris_display_picture</STRONG> (Thumb, 44 bytes, Stack size 16 bytes, tetris_display.o(.text.tetris_display_picture))
+<P><STRONG><a name="[d7]"></a>tetris_display_picture</STRONG> (Thumb, 44 bytes, Stack size 16 bytes, tetris_display.o(.text.tetris_display_picture))
 <BR><BR>[Stack]<UL><LI>Max Depth = 36<LI>Call Chain = tetris_display_picture &rArr; LCD_SetWindow
 </UL>
 <BR>[Calls]<UL><LI><a href="#[ad]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LCD_SetWindow
-<LI><a href="#[e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LCD_WR_DATA
+<LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LCD_WR_DATA
 </UL>
-<BR>[Called By]<UL><LI><a href="#[115]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_welcome
-<LI><a href="#[de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_border
+<BR>[Called By]<UL><LI><a href="#[112]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_welcome
+<LI><a href="#[d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_border
 </UL>
 
-<P><STRONG><a name="[e6]"></a>tetris_display_score_level</STRONG> (Thumb, 80 bytes, Stack size 40 bytes, tetris_display.o(.text.tetris_display_score_level))
+<P><STRONG><a name="[de]"></a>tetris_display_score_level</STRONG> (Thumb, 80 bytes, Stack size 40 bytes, tetris_display.o(.text.tetris_display_score_level))
 <BR><BR>[Stack]<UL><LI>Max Depth = 176 + Unknown Stack Size
 <LI>Call Chain = tetris_display_score_level &rArr; __2sprintf &rArr; _printf_char_common &rArr; __printf
 </UL>
-<BR>[Calls]<UL><LI><a href="#[c5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_5
+<BR>[Calls]<UL><LI><a href="#[c0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_5
 <LI><a href="#[73]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LCD_BlankArea
 <LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2sprintf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[107]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_game_loop
+<BR>[Called By]<UL><LI><a href="#[103]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_game_loop
 </UL>
 
-<P><STRONG><a name="[e2]"></a>tetris_display_sidebar_ui</STRONG> (Thumb, 60 bytes, Stack size 24 bytes, tetris_display.o(.text.tetris_display_sidebar_ui))
+<P><STRONG><a name="[da]"></a>tetris_display_sidebar_ui</STRONG> (Thumb, 60 bytes, Stack size 24 bytes, tetris_display.o(.text.tetris_display_sidebar_ui))
 <BR><BR>[Stack]<UL><LI>Max Depth = 24<LI>Call Chain = tetris_display_sidebar_ui
 </UL>
-<BR>[Calls]<UL><LI><a href="#[e7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_1
+<BR>[Calls]<UL><LI><a href="#[df]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_1
 </UL>
-<BR>[Called By]<UL><LI><a href="#[de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_border
+<BR>[Called By]<UL><LI><a href="#[d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_border
 </UL>
 
-<P><STRONG><a name="[e0]"></a>tetris_display_square_border</STRONG> (Thumb, 124 bytes, Stack size 40 bytes, tetris_display.o(.text.tetris_display_square_border))
+<P><STRONG><a name="[d8]"></a>tetris_display_square_border</STRONG> (Thumb, 124 bytes, Stack size 40 bytes, tetris_display.o(.text.tetris_display_square_border))
 <BR><BR>[Stack]<UL><LI>Max Depth = 84<LI>Call Chain = tetris_display_square_border &rArr; OUTLINED_FUNCTION_0 &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
 </UL>
 <BR>[Calls]<UL><LI><a href="#[b0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_0
-<LI><a href="#[bb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_2
+<LI><a href="#[b9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_2
 </UL>
-<BR>[Called By]<UL><LI><a href="#[107]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_game_loop
-<LI><a href="#[de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_border
+<BR>[Called By]<UL><LI><a href="#[103]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_game_loop
+<LI><a href="#[d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_border
 </UL>
 
-<P><STRONG><a name="[e1]"></a>tetris_display_square_column</STRONG> (Thumb, 42 bytes, Stack size 32 bytes, tetris_display.o(.text.tetris_display_square_column))
+<P><STRONG><a name="[d9]"></a>tetris_display_square_column</STRONG> (Thumb, 42 bytes, Stack size 32 bytes, tetris_display.o(.text.tetris_display_square_column))
 <BR><BR>[Stack]<UL><LI>Max Depth = 76<LI>Call Chain = tetris_display_square_column &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
 </UL>
 <BR>[Calls]<UL><LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_filled_square
-<LI><a href="#[e8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_3
+<LI><a href="#[e0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_3
 </UL>
-<BR>[Called By]<UL><LI><a href="#[107]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_game_loop
-<LI><a href="#[de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_border
+<BR>[Called By]<UL><LI><a href="#[103]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_game_loop
+<LI><a href="#[d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_border
 </UL>
 
-<P><STRONG><a name="[c0]"></a>tetris_display_square_row</STRONG> (Thumb, 42 bytes, Stack size 32 bytes, tetris_display.o(.text.tetris_display_square_row))
+<P><STRONG><a name="[bd]"></a>tetris_display_square_row</STRONG> (Thumb, 42 bytes, Stack size 32 bytes, tetris_display.o(.text.tetris_display_square_row))
 <BR><BR>[Stack]<UL><LI>Max Depth = 76<LI>Call Chain = tetris_display_square_row &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
 </UL>
 <BR>[Calls]<UL><LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_filled_square
-<LI><a href="#[e8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_3
+<LI><a href="#[e0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_3
 </UL>
-<BR>[Called By]<UL><LI><a href="#[bf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_4
+<BR>[Called By]<UL><LI><a href="#[bc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_4
 </UL>
 
-<P><STRONG><a name="[c4]"></a>tetris_display_time</STRONG> (Thumb, 44 bytes, Stack size 32 bytes, tetris_display.o(.text.tetris_display_time))
+<P><STRONG><a name="[e1]"></a>tetris_display_time</STRONG> (Thumb, 44 bytes, Stack size 32 bytes, tetris_display.o(.text.tetris_display_time))
 <BR><BR>[Stack]<UL><LI>Max Depth = 168 + Unknown Stack Size
 <LI>Call Chain = tetris_display_time &rArr; __2sprintf &rArr; _printf_char_common &rArr; __printf
 </UL>
-<BR>[Calls]<UL><LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_6
-<LI><a href="#[cb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_7
+<BR>[Calls]<UL><LI><a href="#[c2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_6
+<LI><a href="#[c3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_7
 <LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2sprintf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[105]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_display_time
-<LI><a href="#[c3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_4
+<BR>[Called By]<UL><LI><a href="#[109]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_pause
+<LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
+<LI><a href="#[101]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_display_time
 </UL>
 
-<P><STRONG><a name="[e9]"></a>tetris_game_calculate_ghost_position</STRONG> (Thumb, 80 bytes, Stack size 56 bytes, tetris_game.o(.text.tetris_game_calculate_ghost_position))
+<P><STRONG><a name="[e2]"></a>tetris_game_calculate_ghost_position</STRONG> (Thumb, 80 bytes, Stack size 56 bytes, tetris_game.o(.text.tetris_game_calculate_ghost_position))
 <BR><BR>[Stack]<UL><LI>Max Depth = 72<LI>Call Chain = tetris_game_calculate_ghost_position &rArr; tetris_game_check_collision
 </UL>
-<BR>[Calls]<UL><LI><a href="#[ea]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_get_easy_mode_enabled
-<LI><a href="#[eb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_check_collision
-<LI><a href="#[b5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
+<BR>[Calls]<UL><LI><a href="#[e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_get_easy_mode_enabled
+<LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_check_collision
+<LI><a href="#[bb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
 </UL>
-<BR>[Called By]<UL><LI><a href="#[f4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_erase_ghost_piece
-<LI><a href="#[f1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_ghost_piece
+<BR>[Called By]<UL><LI><a href="#[ee]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_erase_ghost_piece
+<LI><a href="#[ea]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_ghost_piece
 </UL>
 
-<P><STRONG><a name="[ec]"></a>tetris_game_check_and_clear_lines</STRONG> (Thumb, 404 bytes, Stack size 64 bytes, tetris_game.o(.text.tetris_game_check_and_clear_lines))
+<P><STRONG><a name="[e5]"></a>tetris_game_check_and_clear_lines</STRONG> (Thumb, 404 bytes, Stack size 64 bytes, tetris_game.o(.text.tetris_game_check_and_clear_lines))
 <BR><BR>[Stack]<UL><LI>Max Depth = 132<LI>Call Chain = tetris_game_check_and_clear_lines &rArr; tetris_game_draw_board &rArr; OUTLINED_FUNCTION_0 &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
 </UL>
-<BR>[Calls]<UL><LI><a href="#[ed]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_board
+<BR>[Calls]<UL><LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_board
 <LI><a href="#[b2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_0
 </UL>
-<BR>[Called By]<UL><LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_hard_drop
-<LI><a href="#[100]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_down
+<BR>[Called By]<UL><LI><a href="#[f1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_hard_drop
+<LI><a href="#[fb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_down
 </UL>
 
-<P><STRONG><a name="[eb]"></a>tetris_game_check_collision</STRONG> (Thumb, 80 bytes, Stack size 16 bytes, tetris_game.o(.text.tetris_game_check_collision))
+<P><STRONG><a name="[e4]"></a>tetris_game_check_collision</STRONG> (Thumb, 80 bytes, Stack size 16 bytes, tetris_game.o(.text.tetris_game_check_collision))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = tetris_game_check_collision
 </UL>
-<BR>[Called By]<UL><LI><a href="#[e9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_calculate_ghost_position
-<LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_hard_drop
-<LI><a href="#[102]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_right
-<LI><a href="#[101]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_left
-<LI><a href="#[100]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_down
-<LI><a href="#[104]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_rotate_clockwise
+<BR>[Called By]<UL><LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
+<LI><a href="#[e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_calculate_ghost_position
+<LI><a href="#[f1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_hard_drop
+<LI><a href="#[fd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_right
+<LI><a href="#[fc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_left
+<LI><a href="#[fb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_down
+<LI><a href="#[100]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_rotate_clockwise
 </UL>
 
-<P><STRONG><a name="[b8]"></a>tetris_game_create_tetromino</STRONG> (Thumb, 184 bytes, Stack size 16 bytes, tetris_game.o(.text.tetris_game_create_tetromino))
+<P><STRONG><a name="[b7]"></a>tetris_game_create_tetromino</STRONG> (Thumb, 184 bytes, Stack size 16 bytes, tetris_game.o(.text.tetris_game_create_tetromino))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = tetris_game_create_tetromino
 </UL>
-<BR>[Calls]<UL><LI><a href="#[ee]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_13
+<BR>[Calls]<UL><LI><a href="#[e7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_13
 </UL>
-<BR>[Called By]<UL><LI><a href="#[f1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_ghost_piece
-<LI><a href="#[ff]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_spawn_new_tetromino
-<LI><a href="#[b7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_11
-<LI><a href="#[ba]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_14
-<LI><a href="#[cc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_8
+<BR>[Called By]<UL><LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
+<LI><a href="#[ea]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_ghost_piece
+<LI><a href="#[fa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_spawn_new_tetromino
+<LI><a href="#[b6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_10
+<LI><a href="#[c6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_9
 </UL>
 
-<P><STRONG><a name="[ef]"></a>tetris_game_display_high_scores</STRONG> (Thumb, 92 bytes, Stack size 64 bytes, tetris_game.o(.text.tetris_game_display_high_scores))
+<P><STRONG><a name="[e8]"></a>tetris_game_display_high_scores</STRONG> (Thumb, 92 bytes, Stack size 64 bytes, tetris_game.o(.text.tetris_game_display_high_scores))
 <BR><BR>[Stack]<UL><LI>Max Depth = 200 + Unknown Stack Size
 <LI>Call Chain = tetris_game_display_high_scores &rArr; __2sprintf &rArr; _printf_char_common &rArr; __printf
 </UL>
-<BR>[Calls]<UL><LI><a href="#[cd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_9
+<BR>[Calls]<UL><LI><a href="#[c4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_7
 <LI><a href="#[73]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LCD_BlankArea
 <LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2sprintf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[113]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_scoreboard
+<BR>[Called By]<UL><LI><a href="#[110]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_scoreboard
 </UL>
 
-<P><STRONG><a name="[ed]"></a>tetris_game_draw_board</STRONG> (Thumb, 80 bytes, Stack size 24 bytes, tetris_game.o(.text.tetris_game_draw_board))
+<P><STRONG><a name="[e6]"></a>tetris_game_draw_board</STRONG> (Thumb, 80 bytes, Stack size 24 bytes, tetris_game.o(.text.tetris_game_draw_board))
 <BR><BR>[Stack]<UL><LI>Max Depth = 68<LI>Call Chain = tetris_game_draw_board &rArr; OUTLINED_FUNCTION_0 &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
 </UL>
 <BR>[Calls]<UL><LI><a href="#[b2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_0
 <LI><a href="#[73]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LCD_BlankArea
 </UL>
-<BR>[Called By]<UL><LI><a href="#[107]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_game_loop
-<LI><a href="#[ec]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_check_and_clear_lines
+<BR>[Called By]<UL><LI><a href="#[103]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_game_loop
+<LI><a href="#[e5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_check_and_clear_lines
 </UL>
 
-<P><STRONG><a name="[be]"></a>tetris_game_draw_current_shape_rotate</STRONG> (Thumb, 42 bytes, Stack size 48 bytes, tetris_game.o(.text.tetris_game_draw_current_shape_rotate))
+<P><STRONG><a name="[b4]"></a>tetris_game_draw_current_shape_rotate</STRONG> (Thumb, 42 bytes, Stack size 48 bytes, tetris_game.o(.text.tetris_game_draw_current_shape_rotate))
 <BR><BR>[Stack]<UL><LI>Max Depth = 148<LI>Call Chain = tetris_game_draw_current_shape_rotate &rArr; tetris_game_draw_tetromino &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
 </UL>
-<BR>[Calls]<UL><LI><a href="#[f0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_tetromino
+<BR>[Calls]<UL><LI><a href="#[e9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_tetromino
 </UL>
-<BR>[Called By]<UL><LI><a href="#[100]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_down
-<LI><a href="#[bd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_3
+<BR>[Called By]<UL><LI><a href="#[b3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_1
 </UL>
 
-<P><STRONG><a name="[f1]"></a>tetris_game_draw_ghost_piece</STRONG> (Thumb, 120 bytes, Stack size 72 bytes, tetris_game.o(.text.tetris_game_draw_ghost_piece))
+<P><STRONG><a name="[ea]"></a>tetris_game_draw_ghost_piece</STRONG> (Thumb, 120 bytes, Stack size 72 bytes, tetris_game.o(.text.tetris_game_draw_ghost_piece))
 <BR><BR>[Stack]<UL><LI>Max Depth = 144<LI>Call Chain = tetris_game_draw_ghost_piece &rArr; tetris_game_calculate_ghost_position &rArr; tetris_game_check_collision
 </UL>
-<BR>[Calls]<UL><LI><a href="#[ea]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_get_easy_mode_enabled
-<LI><a href="#[e9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_calculate_ghost_position
-<LI><a href="#[b8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_create_tetromino
-<LI><a href="#[f2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_get_shape_color
-<LI><a href="#[b9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_12
-<LI><a href="#[f3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_7
-<LI><a href="#[b5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
+<BR>[Calls]<UL><LI><a href="#[e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_get_easy_mode_enabled
+<LI><a href="#[e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_calculate_ghost_position
+<LI><a href="#[b7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_create_tetromino
+<LI><a href="#[eb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_get_shape_color
+<LI><a href="#[b8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_12
+<LI><a href="#[ec]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_6
+<LI><a href="#[bb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
 </UL>
-<BR>[Called By]<UL><LI><a href="#[10f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
-<LI><a href="#[107]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_game_loop
+<BR>[Called By]<UL><LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
+<LI><a href="#[103]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_game_loop
 </UL>
 
-<P><STRONG><a name="[ca]"></a>tetris_game_draw_next_shape</STRONG> (Thumb, 64 bytes, Stack size 88 bytes, tetris_game.o(.text.tetris_game_draw_next_shape))
+<P><STRONG><a name="[ed]"></a>tetris_game_draw_next_shape</STRONG> (Thumb, 64 bytes, Stack size 88 bytes, tetris_game.o(.text.tetris_game_draw_next_shape))
 <BR><BR>[Stack]<UL><LI>Max Depth = 188<LI>Call Chain = tetris_game_draw_next_shape &rArr; tetris_game_draw_tetromino &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
 </UL>
-<BR>[Calls]<UL><LI><a href="#[f0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_tetromino
-<LI><a href="#[f2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_get_shape_color
-<LI><a href="#[b7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_11
-<LI><a href="#[b4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_1
+<BR>[Calls]<UL><LI><a href="#[e9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_tetromino
+<LI><a href="#[eb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_get_shape_color
+<LI><a href="#[ba]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_3
+<LI><a href="#[c6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_9
 </UL>
-<BR>[Called By]<UL><LI><a href="#[107]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_game_loop
-<LI><a href="#[c9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_6
+<BR>[Called By]<UL><LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
+<LI><a href="#[103]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_game_loop
 </UL>
 
-<P><STRONG><a name="[f0]"></a>tetris_game_draw_tetromino</STRONG> (Thumb, 64 bytes, Stack size 56 bytes, tetris_game.o(.text.tetris_game_draw_tetromino))
+<P><STRONG><a name="[e9]"></a>tetris_game_draw_tetromino</STRONG> (Thumb, 64 bytes, Stack size 56 bytes, tetris_game.o(.text.tetris_game_draw_tetromino))
 <BR><BR>[Stack]<UL><LI>Max Depth = 100<LI>Call Chain = tetris_game_draw_tetromino &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
 </UL>
 <BR>[Calls]<UL><LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_filled_square
 </UL>
-<BR>[Called By]<UL><LI><a href="#[107]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_game_loop
-<LI><a href="#[ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_next_shape
-<LI><a href="#[c2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_erase_next_shape
-<LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_erase_current_shape_rotate
-<LI><a href="#[be]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_current_shape_rotate
+<BR>[Called By]<UL><LI><a href="#[103]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_game_loop
+<LI><a href="#[ef]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_erase_next_shape
+<LI><a href="#[ed]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_next_shape
+<LI><a href="#[b4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_current_shape_rotate
+<LI><a href="#[bf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_erase_current_shape_rotate
 </UL>
 
-<P><STRONG><a name="[c7]"></a>tetris_game_erase_current_shape_rotate</STRONG> (Thumb, 60 bytes, Stack size 56 bytes, tetris_game.o(.text.tetris_game_erase_current_shape_rotate))
+<P><STRONG><a name="[bf]"></a>tetris_game_erase_current_shape_rotate</STRONG> (Thumb, 60 bytes, Stack size 56 bytes, tetris_game.o(.text.tetris_game_erase_current_shape_rotate))
 <BR><BR>[Stack]<UL><LI>Max Depth = 156<LI>Call Chain = tetris_game_erase_current_shape_rotate &rArr; tetris_game_draw_tetromino &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
 </UL>
-<BR>[Calls]<UL><LI><a href="#[f0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_tetromino
+<BR>[Calls]<UL><LI><a href="#[e9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_tetromino
 </UL>
-<BR>[Called By]<UL><LI><a href="#[c6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_5
+<BR>[Called By]<UL><LI><a href="#[be]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_4
 </UL>
 
-<P><STRONG><a name="[f4]"></a>tetris_game_erase_ghost_piece</STRONG> (Thumb, 84 bytes, Stack size 56 bytes, tetris_game.o(.text.tetris_game_erase_ghost_piece))
+<P><STRONG><a name="[ee]"></a>tetris_game_erase_ghost_piece</STRONG> (Thumb, 84 bytes, Stack size 56 bytes, tetris_game.o(.text.tetris_game_erase_ghost_piece))
 <BR><BR>[Stack]<UL><LI>Max Depth = 128<LI>Call Chain = tetris_game_erase_ghost_piece &rArr; tetris_game_calculate_ghost_position &rArr; tetris_game_check_collision
 </UL>
-<BR>[Calls]<UL><LI><a href="#[ea]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_get_easy_mode_enabled
-<LI><a href="#[e9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_calculate_ghost_position
-<LI><a href="#[b9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_12
-<LI><a href="#[f3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_7
-<LI><a href="#[b6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_10
+<BR>[Calls]<UL><LI><a href="#[e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_get_easy_mode_enabled
+<LI><a href="#[e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_calculate_ghost_position
+<LI><a href="#[b8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_12
+<LI><a href="#[ec]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_6
+<LI><a href="#[c5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_8
 </UL>
-<BR>[Called By]<UL><LI><a href="#[10f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
+<BR>[Called By]<UL><LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
 </UL>
 
-<P><STRONG><a name="[c2]"></a>tetris_game_erase_next_shape</STRONG> (Thumb, 52 bytes, Stack size 88 bytes, tetris_game.o(.text.tetris_game_erase_next_shape))
+<P><STRONG><a name="[ef]"></a>tetris_game_erase_next_shape</STRONG> (Thumb, 52 bytes, Stack size 88 bytes, tetris_game.o(.text.tetris_game_erase_next_shape))
 <BR><BR>[Stack]<UL><LI>Max Depth = 188<LI>Call Chain = tetris_game_erase_next_shape &rArr; tetris_game_draw_tetromino &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
 </UL>
-<BR>[Calls]<UL><LI><a href="#[f0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_tetromino
-<LI><a href="#[ba]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_14
-<LI><a href="#[f5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_15
-<LI><a href="#[b4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_1
-</UL>
-<BR>[Called By]<UL><LI><a href="#[c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_4
-</UL>
-
-<P><STRONG><a name="[108]"></a>tetris_game_get_highest_score</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, tetris_game.o(.text.tetris_game_get_highest_score))
-<BR><BR>[Called By]<UL><LI><a href="#[10d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_pause
-<LI><a href="#[10f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
-<LI><a href="#[107]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_game_loop
-</UL>
-
-<P><STRONG><a name="[f2]"></a>tetris_game_get_shape_color</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, tetris_game.o(.text.tetris_game_get_shape_color))
-<BR><BR>[Called By]<UL><LI><a href="#[f1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_ghost_piece
-<LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_hard_drop
-<LI><a href="#[ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_next_shape
-<LI><a href="#[100]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_down
-<LI><a href="#[ff]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_spawn_new_tetromino
-</UL>
-
-<P><STRONG><a name="[f6]"></a>tetris_game_hard_drop</STRONG> (Thumb, 136 bytes, Stack size 64 bytes, tetris_game.o(.text.tetris_game_hard_drop))
-<BR><BR>[Stack]<UL><LI>Max Depth = 252<LI>Call Chain = tetris_game_hard_drop &rArr; OUTLINED_FUNCTION_6 &rArr; tetris_game_draw_next_shape &rArr; tetris_game_draw_tetromino &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
-</UL>
-<BR>[Calls]<UL><LI><a href="#[f8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_update_score
-<LI><a href="#[ec]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_check_and_clear_lines
-<LI><a href="#[f7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_lock_tetromino_to_board
-<LI><a href="#[eb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_check_collision
-<LI><a href="#[f9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_promote_next_shape
-<LI><a href="#[f2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_get_shape_color
-<LI><a href="#[bd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_3
+<BR>[Calls]<UL><LI><a href="#[e9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_tetromino
 <LI><a href="#[b6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_10
-<LI><a href="#[c6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_5
-<LI><a href="#[b4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_1
-<LI><a href="#[cc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_8
-<LI><a href="#[c9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_6
-<LI><a href="#[c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_4
-<LI><a href="#[b5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
+<LI><a href="#[f0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_11
+<LI><a href="#[ba]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_3
 </UL>
-<BR>[Called By]<UL><LI><a href="#[10f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
+<BR>[Called By]<UL><LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
 </UL>
 
-<P><STRONG><a name="[fa]"></a>tetris_game_init</STRONG> (Thumb, 104 bytes, Stack size 8 bytes, tetris_game.o(.text.tetris_game_init))
+<P><STRONG><a name="[104]"></a>tetris_game_get_highest_score</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, tetris_game.o(.text.tetris_game_get_highest_score))
+<BR><BR>[Called By]<UL><LI><a href="#[109]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_pause
+<LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
+<LI><a href="#[103]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_game_loop
+</UL>
+
+<P><STRONG><a name="[eb]"></a>tetris_game_get_shape_color</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, tetris_game.o(.text.tetris_game_get_shape_color))
+<BR><BR>[Called By]<UL><LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
+<LI><a href="#[ea]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_ghost_piece
+<LI><a href="#[ed]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_next_shape
+<LI><a href="#[fa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_spawn_new_tetromino
+</UL>
+
+<P><STRONG><a name="[f1]"></a>tetris_game_hard_drop</STRONG> (Thumb, 148 bytes, Stack size 56 bytes, tetris_game.o(.text.tetris_game_hard_drop))
+<BR><BR>[Stack]<UL><LI>Max Depth = 212<LI>Call Chain = tetris_game_hard_drop &rArr; OUTLINED_FUNCTION_4 &rArr; tetris_game_erase_current_shape_rotate &rArr; tetris_game_draw_tetromino &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
+</UL>
+<BR>[Calls]<UL><LI><a href="#[f3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_update_score
+<LI><a href="#[e5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_check_and_clear_lines
+<LI><a href="#[f2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_lock_tetromino_to_board
+<LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_check_collision
+<LI><a href="#[b3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_1
+<LI><a href="#[c5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_8
+<LI><a href="#[be]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_4
+<LI><a href="#[f4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_2
+<LI><a href="#[bb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
+</UL>
+<BR>[Called By]<UL><LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
+</UL>
+
+<P><STRONG><a name="[f5]"></a>tetris_game_init</STRONG> (Thumb, 104 bytes, Stack size 8 bytes, tetris_game.o(.text.tetris_game_init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 80 + Unknown Stack Size
 <LI>Call Chain = tetris_game_init &rArr; tetris_game_spawn_new_tetromino &rArr; tetris_game_create_tetromino
 </UL>
-<BR>[Calls]<UL><LI><a href="#[ff]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_spawn_new_tetromino
-<LI><a href="#[fe]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_prepare_next_shape
-<LI><a href="#[fc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;EADC_Open
-<LI><a href="#[fb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;CLK_EnableModuleClock
+<BR>[Calls]<UL><LI><a href="#[fa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_spawn_new_tetromino
+<LI><a href="#[f9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_prepare_next_shape
+<LI><a href="#[f7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;EADC_Open
+<LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;CLK_EnableModuleClock
 <LI><a href="#[a5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;EADC_ConfigSampleModule
-<LI><a href="#[fd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4
+<LI><a href="#[f8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4
 <LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;srand
 </UL>
-<BR>[Called By]<UL><LI><a href="#[111]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_ready
+<BR>[Called By]<UL><LI><a href="#[10e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_ready
 </UL>
 
-<P><STRONG><a name="[f7]"></a>tetris_game_lock_tetromino_to_board</STRONG> (Thumb, 72 bytes, Stack size 20 bytes, tetris_game.o(.text.tetris_game_lock_tetromino_to_board))
+<P><STRONG><a name="[f2]"></a>tetris_game_lock_tetromino_to_board</STRONG> (Thumb, 72 bytes, Stack size 20 bytes, tetris_game.o(.text.tetris_game_lock_tetromino_to_board))
 <BR><BR>[Stack]<UL><LI>Max Depth = 20<LI>Call Chain = tetris_game_lock_tetromino_to_board
 </UL>
-<BR>[Called By]<UL><LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_hard_drop
-<LI><a href="#[100]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_down
+<BR>[Called By]<UL><LI><a href="#[f1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_hard_drop
+<LI><a href="#[fb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_down
 </UL>
 
-<P><STRONG><a name="[100]"></a>tetris_game_move_down</STRONG> (Thumb, 176 bytes, Stack size 96 bytes, tetris_game.o(.text.tetris_game_move_down))
-<BR><BR>[Stack]<UL><LI>Max Depth = 284<LI>Call Chain = tetris_game_move_down &rArr; OUTLINED_FUNCTION_6 &rArr; tetris_game_draw_next_shape &rArr; tetris_game_draw_tetromino &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
+<P><STRONG><a name="[fb]"></a>tetris_game_move_down</STRONG> (Thumb, 148 bytes, Stack size 56 bytes, tetris_game.o(.text.tetris_game_move_down))
+<BR><BR>[Stack]<UL><LI>Max Depth = 212<LI>Call Chain = tetris_game_move_down &rArr; OUTLINED_FUNCTION_4 &rArr; tetris_game_erase_current_shape_rotate &rArr; tetris_game_draw_tetromino &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
 </UL>
-<BR>[Calls]<UL><LI><a href="#[be]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_current_shape_rotate
-<LI><a href="#[f8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_update_score
-<LI><a href="#[ec]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_check_and_clear_lines
-<LI><a href="#[f7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_lock_tetromino_to_board
-<LI><a href="#[eb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_check_collision
-<LI><a href="#[f9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_promote_next_shape
-<LI><a href="#[f2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_get_shape_color
-<LI><a href="#[b6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_10
-<LI><a href="#[c6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_5
-<LI><a href="#[b4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_1
-<LI><a href="#[cc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_8
-<LI><a href="#[c9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_6
-<LI><a href="#[c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_4
-<LI><a href="#[bc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_2
+<BR>[Calls]<UL><LI><a href="#[f3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_update_score
+<LI><a href="#[e5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_check_and_clear_lines
+<LI><a href="#[f2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_lock_tetromino_to_board
+<LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_check_collision
+<LI><a href="#[b3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_1
+<LI><a href="#[c5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_8
+<LI><a href="#[be]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_4
+<LI><a href="#[f4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_2
+<LI><a href="#[bb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
 </UL>
-<BR>[Called By]<UL><LI><a href="#[10f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
+<BR>[Called By]<UL><LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
 </UL>
 
-<P><STRONG><a name="[101]"></a>tetris_game_move_left</STRONG> (Thumb, 72 bytes, Stack size 56 bytes, tetris_game.o(.text.tetris_game_move_left))
-<BR><BR>[Stack]<UL><LI>Max Depth = 212<LI>Call Chain = tetris_game_move_left &rArr; OUTLINED_FUNCTION_5 &rArr; tetris_game_erase_current_shape_rotate &rArr; tetris_game_draw_tetromino &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
+<P><STRONG><a name="[fc]"></a>tetris_game_move_left</STRONG> (Thumb, 72 bytes, Stack size 56 bytes, tetris_game.o(.text.tetris_game_move_left))
+<BR><BR>[Stack]<UL><LI>Max Depth = 212<LI>Call Chain = tetris_game_move_left &rArr; OUTLINED_FUNCTION_4 &rArr; tetris_game_erase_current_shape_rotate &rArr; tetris_game_draw_tetromino &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
 </UL>
-<BR>[Calls]<UL><LI><a href="#[eb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_check_collision
-<LI><a href="#[bd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_3
-<LI><a href="#[b6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_10
-<LI><a href="#[c6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_5
-<LI><a href="#[bc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_2
+<BR>[Calls]<UL><LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_check_collision
+<LI><a href="#[c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_5
+<LI><a href="#[b3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_1
+<LI><a href="#[c5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_8
+<LI><a href="#[be]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_4
 </UL>
-<BR>[Called By]<UL><LI><a href="#[10f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
-</UL>
-
-<P><STRONG><a name="[102]"></a>tetris_game_move_right</STRONG> (Thumb, 72 bytes, Stack size 56 bytes, tetris_game.o(.text.tetris_game_move_right))
-<BR><BR>[Stack]<UL><LI>Max Depth = 212<LI>Call Chain = tetris_game_move_right &rArr; OUTLINED_FUNCTION_5 &rArr; tetris_game_erase_current_shape_rotate &rArr; tetris_game_draw_tetromino &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
-</UL>
-<BR>[Calls]<UL><LI><a href="#[eb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_check_collision
-<LI><a href="#[bd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_3
-<LI><a href="#[b6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_10
-<LI><a href="#[c6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_5
-<LI><a href="#[bc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_2
-</UL>
-<BR>[Called By]<UL><LI><a href="#[10f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
+<BR>[Called By]<UL><LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
 </UL>
 
-<P><STRONG><a name="[fe]"></a>tetris_game_prepare_next_shape</STRONG> (Thumb, 24 bytes, Stack size 8 bytes, tetris_game.o(.text.tetris_game_prepare_next_shape))
+<P><STRONG><a name="[fd]"></a>tetris_game_move_right</STRONG> (Thumb, 72 bytes, Stack size 56 bytes, tetris_game.o(.text.tetris_game_move_right))
+<BR><BR>[Stack]<UL><LI>Max Depth = 212<LI>Call Chain = tetris_game_move_right &rArr; OUTLINED_FUNCTION_4 &rArr; tetris_game_erase_current_shape_rotate &rArr; tetris_game_draw_tetromino &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
+</UL>
+<BR>[Calls]<UL><LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_check_collision
+<LI><a href="#[c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_5
+<LI><a href="#[b3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_1
+<LI><a href="#[c5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_8
+<LI><a href="#[be]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_4
+</UL>
+<BR>[Called By]<UL><LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
+</UL>
+
+<P><STRONG><a name="[f9]"></a>tetris_game_prepare_next_shape</STRONG> (Thumb, 24 bytes, Stack size 8 bytes, tetris_game.o(.text.tetris_game_prepare_next_shape))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = tetris_game_prepare_next_shape
 </UL>
-<BR>[Calls]<UL><LI><a href="#[103]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rand
+<BR>[Calls]<UL><LI><a href="#[fe]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rand
 </UL>
-<BR>[Called By]<UL><LI><a href="#[f9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_promote_next_shape
-<LI><a href="#[ff]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_spawn_new_tetromino
-<LI><a href="#[fa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_init
+<BR>[Called By]<UL><LI><a href="#[ff]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_promote_next_shape
+<LI><a href="#[fa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_spawn_new_tetromino
+<LI><a href="#[f5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_init
 </UL>
 
-<P><STRONG><a name="[f9]"></a>tetris_game_promote_next_shape</STRONG> (Thumb, 12 bytes, Stack size 0 bytes, tetris_game.o(.text.tetris_game_promote_next_shape))
+<P><STRONG><a name="[ff]"></a>tetris_game_promote_next_shape</STRONG> (Thumb, 12 bytes, Stack size 0 bytes, tetris_game.o(.text.tetris_game_promote_next_shape))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = tetris_game_promote_next_shape &rArr; tetris_game_prepare_next_shape
 </UL>
-<BR>[Calls]<UL><LI><a href="#[fe]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_prepare_next_shape
+<BR>[Calls]<UL><LI><a href="#[f9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_prepare_next_shape
 </UL>
-<BR>[Called By]<UL><LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_hard_drop
-<LI><a href="#[100]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_down
+<BR>[Called By]<UL><LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
 </UL>
 
-<P><STRONG><a name="[104]"></a>tetris_game_rotate_clockwise</STRONG> (Thumb, 124 bytes, Stack size 64 bytes, tetris_game.o(.text.tetris_game_rotate_clockwise))
+<P><STRONG><a name="[100]"></a>tetris_game_rotate_clockwise</STRONG> (Thumb, 124 bytes, Stack size 64 bytes, tetris_game.o(.text.tetris_game_rotate_clockwise))
 <BR><BR>[Stack]<UL><LI>Max Depth = 80<LI>Call Chain = tetris_game_rotate_clockwise &rArr; tetris_game_check_collision
 </UL>
-<BR>[Calls]<UL><LI><a href="#[eb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_check_collision
+<BR>[Calls]<UL><LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_check_collision
 </UL>
-<BR>[Called By]<UL><LI><a href="#[10f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
+<BR>[Called By]<UL><LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
 </UL>
 
-<P><STRONG><a name="[10c]"></a>tetris_game_save_high_score</STRONG> (Thumb, 52 bytes, Stack size 16 bytes, tetris_game.o(.text.tetris_game_save_high_score))
+<P><STRONG><a name="[108]"></a>tetris_game_save_high_score</STRONG> (Thumb, 52 bytes, Stack size 16 bytes, tetris_game.o(.text.tetris_game_save_high_score))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = tetris_game_save_high_score
 </UL>
-<BR>[Called By]<UL><LI><a href="#[109]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_ggwp
+<BR>[Called By]<UL><LI><a href="#[105]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_ggwp
 </UL>
 
-<P><STRONG><a name="[ff]"></a>tetris_game_spawn_new_tetromino</STRONG> (Thumb, 56 bytes, Stack size 56 bytes, tetris_game.o(.text.tetris_game_spawn_new_tetromino))
+<P><STRONG><a name="[fa]"></a>tetris_game_spawn_new_tetromino</STRONG> (Thumb, 56 bytes, Stack size 56 bytes, tetris_game.o(.text.tetris_game_spawn_new_tetromino))
 <BR><BR>[Stack]<UL><LI>Max Depth = 72<LI>Call Chain = tetris_game_spawn_new_tetromino &rArr; tetris_game_create_tetromino
 </UL>
-<BR>[Calls]<UL><LI><a href="#[b8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_create_tetromino
-<LI><a href="#[f2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_get_shape_color
-<LI><a href="#[fe]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_prepare_next_shape
-<LI><a href="#[b5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
+<BR>[Calls]<UL><LI><a href="#[b7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_create_tetromino
+<LI><a href="#[eb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_get_shape_color
+<LI><a href="#[f9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_prepare_next_shape
+<LI><a href="#[bb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
 </UL>
-<BR>[Called By]<UL><LI><a href="#[fa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_init
-</UL>
-
-<P><STRONG><a name="[110]"></a>tetris_game_timer1_set_interval_by_level</STRONG> (Thumb, 24 bytes, Stack size 0 bytes, tetris_game.o(.text.tetris_game_timer1_set_interval_by_level))
-<BR><BR>[Called By]<UL><LI><a href="#[10f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
+<BR>[Called By]<UL><LI><a href="#[f5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_init
 </UL>
 
-<P><STRONG><a name="[f8]"></a>tetris_game_update_score</STRONG> (Thumb, 56 bytes, Stack size 0 bytes, tetris_game.o(.text.tetris_game_update_score))
-<BR><BR>[Called By]<UL><LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_hard_drop
-<LI><a href="#[100]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_down
+<P><STRONG><a name="[10c]"></a>tetris_game_timer1_set_interval_by_level</STRONG> (Thumb, 24 bytes, Stack size 0 bytes, tetris_game.o(.text.tetris_game_timer1_set_interval_by_level))
+<BR><BR>[Called By]<UL><LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
 </UL>
 
-<P><STRONG><a name="[10b]"></a>tetris_input_get_action</STRONG> (Thumb, 88 bytes, Stack size 16 bytes, tetris_input.o(.text.tetris_input_get_action))
+<P><STRONG><a name="[f3]"></a>tetris_game_update_score</STRONG> (Thumb, 56 bytes, Stack size 0 bytes, tetris_game.o(.text.tetris_game_update_score))
+<BR><BR>[Called By]<UL><LI><a href="#[f1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_hard_drop
+<LI><a href="#[fb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_down
+</UL>
+
+<P><STRONG><a name="[107]"></a>tetris_input_get_action</STRONG> (Thumb, 88 bytes, Stack size 16 bytes, tetris_input.o(.text.tetris_input_get_action))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = tetris_input_get_action
 </UL>
-<BR>[Called By]<UL><LI><a href="#[113]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_scoreboard
-<LI><a href="#[111]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_ready
-<LI><a href="#[10d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_pause
-<LI><a href="#[10f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
-<LI><a href="#[109]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_ggwp
-<LI><a href="#[115]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_welcome
+<BR>[Called By]<UL><LI><a href="#[110]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_scoreboard
+<LI><a href="#[10e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_ready
+<LI><a href="#[109]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_pause
+<LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
+<LI><a href="#[105]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_ggwp
+<LI><a href="#[112]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_welcome
 </UL>
 
-<P><STRONG><a name="[105]"></a>tetris_states_display_time</STRONG> (Thumb, 56 bytes, Stack size 0 bytes, tetris_states.o(.text.tetris_states_display_time))
+<P><STRONG><a name="[101]"></a>tetris_states_display_time</STRONG> (Thumb, 56 bytes, Stack size 0 bytes, tetris_states.o(.text.tetris_states_display_time))
 <BR><BR>[Stack]<UL><LI>Max Depth = 168 + Unknown Stack Size
 <LI>Call Chain = tetris_states_display_time &rArr; tetris_display_time &rArr; __2sprintf &rArr; _printf_char_common &rArr; __printf
 </UL>
-<BR>[Calls]<UL><LI><a href="#[c4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_time
+<BR>[Calls]<UL><LI><a href="#[e1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_time
 </UL>
-<BR>[Called By]<UL><LI><a href="#[107]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_game_loop
+<BR>[Called By]<UL><LI><a href="#[103]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_game_loop
 </UL>
 
-<P><STRONG><a name="[106]"></a>tetris_states_draw_game_mode_menu</STRONG> (Thumb, 148 bytes, Stack size 24 bytes, tetris_states.o(.text.tetris_states_draw_game_mode_menu))
+<P><STRONG><a name="[102]"></a>tetris_states_draw_game_mode_menu</STRONG> (Thumb, 148 bytes, Stack size 24 bytes, tetris_states.o(.text.tetris_states_draw_game_mode_menu))
 <BR><BR>[Stack]<UL><LI>Max Depth = 116<LI>Call Chain = tetris_states_draw_game_mode_menu &rArr; LCD_PutString &rArr; LCD_PutChar8x16 &rArr; OUTLINED_FUNCTION_0 &rArr; LCD_SetWindow
 </UL>
 <BR>[Calls]<UL><LI><a href="#[73]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LCD_BlankArea
 <LI><a href="#[72]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LCD_PutString
 </UL>
-<BR>[Called By]<UL><LI><a href="#[111]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_ready
+<BR>[Called By]<UL><LI><a href="#[10e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_ready
 </UL>
 
-<P><STRONG><a name="[107]"></a>tetris_states_game_loop</STRONG> (Thumb, 168 bytes, Stack size 48 bytes, tetris_states.o(.text.tetris_states_game_loop))
+<P><STRONG><a name="[103]"></a>tetris_states_game_loop</STRONG> (Thumb, 176 bytes, Stack size 48 bytes, tetris_states.o(.text.tetris_states_game_loop))
 <BR><BR>[Stack]<UL><LI>Max Depth = 236 + Unknown Stack Size
 <LI>Call Chain = tetris_states_game_loop &rArr; tetris_game_draw_next_shape &rArr; tetris_game_draw_tetromino &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
 </UL>
-<BR>[Calls]<UL><LI><a href="#[105]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_display_time
-<LI><a href="#[108]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_get_highest_score
-<LI><a href="#[f1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_ghost_piece
-<LI><a href="#[ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_next_shape
-<LI><a href="#[ed]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_board
-<LI><a href="#[f0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_tetromino
-<LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_score_level
-<LI><a href="#[e5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_high_score
-<LI><a href="#[e1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_square_column
-<LI><a href="#[e0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_square_border
+<BR>[Calls]<UL><LI><a href="#[101]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_display_time
+<LI><a href="#[104]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_get_highest_score
+<LI><a href="#[ea]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_ghost_piece
+<LI><a href="#[ed]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_next_shape
+<LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_board
+<LI><a href="#[e9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_tetromino
+<LI><a href="#[de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_score_level
+<LI><a href="#[dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_high_score
+<LI><a href="#[d9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_square_column
+<LI><a href="#[d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_square_border
 </UL>
-<BR>[Called By]<UL><LI><a href="#[10f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
-</UL>
-
-<P><STRONG><a name="[ea]"></a>tetris_states_get_easy_mode_enabled</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, tetris_states.o(.text.tetris_states_get_easy_mode_enabled))
-<BR><BR>[Called By]<UL><LI><a href="#[f4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_erase_ghost_piece
-<LI><a href="#[f1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_ghost_piece
-<LI><a href="#[e9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_calculate_ghost_position
+<BR>[Called By]<UL><LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
 </UL>
 
-<P><STRONG><a name="[109]"></a>tetris_states_handle_ggwp</STRONG> (Thumb, 76 bytes, Stack size 24 bytes, tetris_states.o(.text.tetris_states_handle_ggwp))
-<BR><BR>[Stack]<UL><LI>Max Depth = 116<LI>Call Chain = tetris_states_handle_ggwp &rArr; OUTLINED_FUNCTION_0 &rArr; LCD_PutString &rArr; LCD_PutChar8x16 &rArr; OUTLINED_FUNCTION_0 &rArr; LCD_SetWindow
+<P><STRONG><a name="[e3]"></a>tetris_states_get_easy_mode_enabled</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, tetris_states.o(.text.tetris_states_get_easy_mode_enabled))
+<BR><BR>[Called By]<UL><LI><a href="#[ee]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_erase_ghost_piece
+<LI><a href="#[ea]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_ghost_piece
+<LI><a href="#[e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_calculate_ghost_position
 </UL>
-<BR>[Calls]<UL><LI><a href="#[10a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_1
-<LI><a href="#[b3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_0
-<LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_input_get_action
-<LI><a href="#[10c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_save_high_score
+
+<P><STRONG><a name="[105]"></a>tetris_states_handle_ggwp</STRONG> (Thumb, 76 bytes, Stack size 24 bytes, tetris_states.o(.text.tetris_states_handle_ggwp))
+<BR><BR>[Stack]<UL><LI>Max Depth = 116<LI>Call Chain = tetris_states_handle_ggwp &rArr; OUTLINED_FUNCTION_1 &rArr; LCD_PutString &rArr; LCD_PutChar8x16 &rArr; OUTLINED_FUNCTION_0 &rArr; LCD_SetWindow
+</UL>
+<BR>[Calls]<UL><LI><a href="#[106]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_2
+<LI><a href="#[b5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_1
+<LI><a href="#[107]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_input_get_action
+<LI><a href="#[108]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_save_high_score
 <LI><a href="#[73]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LCD_BlankArea
 </UL>
-<BR>[Called By]<UL><LI><a href="#[dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_update
+<BR>[Called By]<UL><LI><a href="#[d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_update
 </UL>
 
-<P><STRONG><a name="[10d]"></a>tetris_states_handle_pause</STRONG> (Thumb, 152 bytes, Stack size 24 bytes, tetris_states.o(.text.tetris_states_handle_pause))
+<P><STRONG><a name="[109]"></a>tetris_states_handle_pause</STRONG> (Thumb, 160 bytes, Stack size 24 bytes, tetris_states.o(.text.tetris_states_handle_pause))
 <BR><BR>[Stack]<UL><LI>Max Depth = 200 + Unknown Stack Size
 <LI>Call Chain = tetris_states_handle_pause &rArr; tetris_display_high_score &rArr; __2sprintf &rArr; _printf_char_common &rArr; __printf
 </UL>
-<BR>[Calls]<UL><LI><a href="#[10a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_1
-<LI><a href="#[c3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_4
-<LI><a href="#[10e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_3
-<LI><a href="#[b3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_0
-<LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_input_get_action
-<LI><a href="#[108]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_get_highest_score
-<LI><a href="#[de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_border
-<LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_game_status
-<LI><a href="#[e5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_high_score
+<BR>[Calls]<UL><LI><a href="#[106]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_2
+<LI><a href="#[10a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_3
+<LI><a href="#[b5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_1
+<LI><a href="#[107]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_input_get_action
+<LI><a href="#[104]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_get_highest_score
+<LI><a href="#[e1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_time
+<LI><a href="#[d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_border
+<LI><a href="#[dc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_game_status
+<LI><a href="#[dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_high_score
 </UL>
-<BR>[Called By]<UL><LI><a href="#[dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_update
+<BR>[Called By]<UL><LI><a href="#[d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_update
 </UL>
 
-<P><STRONG><a name="[10f]"></a>tetris_states_handle_playing</STRONG> (Thumb, 204 bytes, Stack size 16 bytes, tetris_states.o(.text.tetris_states_handle_playing))
+<P><STRONG><a name="[10b]"></a>tetris_states_handle_playing</STRONG> (Thumb, 348 bytes, Stack size 64 bytes, tetris_states.o(.text.tetris_states_handle_playing))
 <BR><BR>[Stack]<UL><LI>Max Depth = 300 + Unknown Stack Size
-<LI>Call Chain = tetris_states_handle_playing &rArr; tetris_game_move_down &rArr; OUTLINED_FUNCTION_6 &rArr; tetris_game_draw_next_shape &rArr; tetris_game_draw_tetromino &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
+<LI>Call Chain = tetris_states_handle_playing &rArr; tetris_states_game_loop &rArr; tetris_game_draw_next_shape &rArr; tetris_game_draw_tetromino &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
 </UL>
-<BR>[Calls]<UL><LI><a href="#[107]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_game_loop
-<LI><a href="#[c3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_4
-<LI><a href="#[10e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_3
-<LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_input_get_action
-<LI><a href="#[108]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_get_highest_score
-<LI><a href="#[f4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_erase_ghost_piece
-<LI><a href="#[f1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_ghost_piece
-<LI><a href="#[110]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_timer1_set_interval_by_level
-<LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_hard_drop
-<LI><a href="#[102]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_right
-<LI><a href="#[101]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_left
-<LI><a href="#[100]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_down
-<LI><a href="#[104]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_rotate_clockwise
-<LI><a href="#[de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_border
-<LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_game_status
-<LI><a href="#[e5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_high_score
+<BR>[Calls]<UL><LI><a href="#[103]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_game_loop
+<LI><a href="#[10a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_3
+<LI><a href="#[10d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_0
+<LI><a href="#[107]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_input_get_action
+<LI><a href="#[104]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_get_highest_score
+<LI><a href="#[ee]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_erase_ghost_piece
+<LI><a href="#[ea]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_ghost_piece
+<LI><a href="#[ef]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_erase_next_shape
+<LI><a href="#[ed]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_next_shape
+<LI><a href="#[10c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_timer1_set_interval_by_level
+<LI><a href="#[f1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_hard_drop
+<LI><a href="#[fd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_right
+<LI><a href="#[fc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_left
+<LI><a href="#[fb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_down
+<LI><a href="#[100]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_rotate_clockwise
+<LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_check_collision
+<LI><a href="#[ff]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_promote_next_shape
+<LI><a href="#[b7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_create_tetromino
+<LI><a href="#[eb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_get_shape_color
+<LI><a href="#[e1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_time
+<LI><a href="#[d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_border
+<LI><a href="#[dc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_game_status
+<LI><a href="#[dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_high_score
+<LI><a href="#[bb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
 </UL>
-<BR>[Called By]<UL><LI><a href="#[dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_update
+<BR>[Called By]<UL><LI><a href="#[d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_update
 </UL>
 
-<P><STRONG><a name="[111]"></a>tetris_states_handle_ready</STRONG> (Thumb, 104 bytes, Stack size 24 bytes, tetris_states.o(.text.tetris_states_handle_ready))
+<P><STRONG><a name="[10e]"></a>tetris_states_handle_ready</STRONG> (Thumb, 104 bytes, Stack size 24 bytes, tetris_states.o(.text.tetris_states_handle_ready))
 <BR><BR>[Stack]<UL><LI>Max Depth = 140 + Unknown Stack Size
 <LI>Call Chain = tetris_states_handle_ready &rArr; tetris_states_draw_game_mode_menu &rArr; LCD_PutString &rArr; LCD_PutChar8x16 &rArr; OUTLINED_FUNCTION_0 &rArr; LCD_SetWindow
 </UL>
-<BR>[Calls]<UL><LI><a href="#[106]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_draw_game_mode_menu
-<LI><a href="#[b3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_0
-<LI><a href="#[112]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_5
-<LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_input_get_action
-<LI><a href="#[fa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_init
+<BR>[Calls]<UL><LI><a href="#[102]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_draw_game_mode_menu
+<LI><a href="#[b5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_1
+<LI><a href="#[10f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_4
+<LI><a href="#[107]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_input_get_action
+<LI><a href="#[f5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_init
 <LI><a href="#[73]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LCD_BlankArea
 </UL>
-<BR>[Called By]<UL><LI><a href="#[dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_update
+<BR>[Called By]<UL><LI><a href="#[d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_update
 </UL>
 
-<P><STRONG><a name="[113]"></a>tetris_states_handle_scoreboard</STRONG> (Thumb, 68 bytes, Stack size 24 bytes, tetris_states.o(.text.tetris_states_handle_scoreboard))
+<P><STRONG><a name="[110]"></a>tetris_states_handle_scoreboard</STRONG> (Thumb, 68 bytes, Stack size 24 bytes, tetris_states.o(.text.tetris_states_handle_scoreboard))
 <BR><BR>[Stack]<UL><LI>Max Depth = 224 + Unknown Stack Size
 <LI>Call Chain = tetris_states_handle_scoreboard &rArr; tetris_game_display_high_scores &rArr; __2sprintf &rArr; _printf_char_common &rArr; __printf
 </UL>
-<BR>[Calls]<UL><LI><a href="#[b3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_0
-<LI><a href="#[112]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_5
-<LI><a href="#[114]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_6
-<LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_input_get_action
-<LI><a href="#[ef]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_display_high_scores
+<BR>[Calls]<UL><LI><a href="#[b5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_1
+<LI><a href="#[10f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_4
+<LI><a href="#[111]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_5
+<LI><a href="#[107]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_input_get_action
+<LI><a href="#[e8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_display_high_scores
 <LI><a href="#[73]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LCD_BlankArea
 </UL>
-<BR>[Called By]<UL><LI><a href="#[dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_update
+<BR>[Called By]<UL><LI><a href="#[d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_update
 </UL>
 
-<P><STRONG><a name="[115]"></a>tetris_states_handle_welcome</STRONG> (Thumb, 52 bytes, Stack size 24 bytes, tetris_states.o(.text.tetris_states_handle_welcome))
+<P><STRONG><a name="[112]"></a>tetris_states_handle_welcome</STRONG> (Thumb, 52 bytes, Stack size 24 bytes, tetris_states.o(.text.tetris_states_handle_welcome))
 <BR><BR>[Stack]<UL><LI>Max Depth = 60<LI>Call Chain = tetris_states_handle_welcome &rArr; tetris_display_picture &rArr; LCD_SetWindow
 </UL>
-<BR>[Calls]<UL><LI><a href="#[114]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_6
-<LI><a href="#[116]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_2
-<LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_input_get_action
-<LI><a href="#[df]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_picture
+<BR>[Calls]<UL><LI><a href="#[111]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_5
+<LI><a href="#[10d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OUTLINED_FUNCTION_0
+<LI><a href="#[107]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_input_get_action
+<LI><a href="#[d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_picture
 </UL>
-<BR>[Called By]<UL><LI><a href="#[dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_update
+<BR>[Called By]<UL><LI><a href="#[d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_update
 </UL>
 
-<P><STRONG><a name="[dd]"></a>tetris_states_update</STRONG> (Thumb, 48 bytes, Stack size 0 bytes, tetris_states.o(.text.tetris_states_update))
+<P><STRONG><a name="[d5]"></a>tetris_states_update</STRONG> (Thumb, 48 bytes, Stack size 0 bytes, tetris_states.o(.text.tetris_states_update))
 <BR><BR>[Stack]<UL><LI>Max Depth = 300 + Unknown Stack Size
-<LI>Call Chain = tetris_states_update &rArr; tetris_states_handle_playing &rArr; tetris_game_move_down &rArr; OUTLINED_FUNCTION_6 &rArr; tetris_game_draw_next_shape &rArr; tetris_game_draw_tetromino &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
+<LI>Call Chain = tetris_states_update &rArr; tetris_states_handle_playing &rArr; tetris_states_game_loop &rArr; tetris_game_draw_next_shape &rArr; tetris_game_draw_tetromino &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
 </UL>
-<BR>[Calls]<UL><LI><a href="#[113]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_scoreboard
-<LI><a href="#[111]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_ready
-<LI><a href="#[10d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_pause
-<LI><a href="#[10f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
-<LI><a href="#[109]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_ggwp
-<LI><a href="#[115]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_welcome
+<BR>[Calls]<UL><LI><a href="#[110]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_scoreboard
+<LI><a href="#[10e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_ready
+<LI><a href="#[109]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_pause
+<LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
+<LI><a href="#[105]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_ggwp
+<LI><a href="#[112]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_welcome
 </UL>
 <BR>[Called By]<UL><LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
@@ -1745,9 +1732,9 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[7e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__rt_lib_init_fp_1
 </UL>
 
-<P><STRONG><a name="[14e]"></a>__fplib_config_fpu_vfp</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, fpinit.o(x$fpl$fpinit), UNUSED)
+<P><STRONG><a name="[14a]"></a>__fplib_config_fpu_vfp</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, fpinit.o(x$fpl$fpinit), UNUSED)
 
-<P><STRONG><a name="[14f]"></a>__fplib_config_pureend_doubles</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, fpinit.o(x$fpl$fpinit), UNUSED)
+<P><STRONG><a name="[14b]"></a>__fplib_config_pureend_doubles</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, fpinit.o(x$fpl$fpinit), UNUSED)
 <P>
 <H3>
 Local Symbols
@@ -1774,14 +1761,13 @@ Local Symbols
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = SYS_UnlockReg
 </UL>
 <BR>[Called By]<UL><LI><a href="#[ac]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Joystick_Interrupt_Setup
-<LI><a href="#[d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SW3_Interrupt_Setup
-<LI><a href="#[cf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SW1_Interrupt_Setup
-<LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer2_Init
-<LI><a href="#[d9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer1_Init
-<LI><a href="#[d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer0_Init
+<LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SW1_Interrupt_Setup
+<LI><a href="#[d3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer2_Init
+<LI><a href="#[d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer1_Init
+<LI><a href="#[ce]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer0_Init
 <LI><a href="#[a9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GPIO_Config
 <LI><a href="#[a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;EBI_Config
-<LI><a href="#[d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SYS_Init
+<LI><a href="#[c9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SYS_Init
 <LI><a href="#[a2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Debug_Pin_Setup
 </UL>
 
@@ -1789,54 +1775,53 @@ Local Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[a2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Debug_Pin_Setup
 </UL>
 
-<P><STRONG><a name="[d2]"></a>OUTLINED_FUNCTION_6</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, main.o(.text.OUTLINED_FUNCTION_6))
-<BR><BR>[Called By]<UL><LI><a href="#[d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SYS_Init
+<P><STRONG><a name="[ca]"></a>OUTLINED_FUNCTION_6</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, main.o(.text.OUTLINED_FUNCTION_6))
+<BR><BR>[Called By]<UL><LI><a href="#[c9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SYS_Init
 </UL>
 
-<P><STRONG><a name="[d3]"></a>OUTLINED_FUNCTION_2</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, main.o(.text.OUTLINED_FUNCTION_2))
-<BR><BR>[Called By]<UL><LI><a href="#[d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SYS_Init
+<P><STRONG><a name="[cb]"></a>OUTLINED_FUNCTION_2</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, main.o(.text.OUTLINED_FUNCTION_2))
+<BR><BR>[Called By]<UL><LI><a href="#[c9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SYS_Init
 </UL>
 
-<P><STRONG><a name="[d4]"></a>OUTLINED_FUNCTION_5</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, main.o(.text.OUTLINED_FUNCTION_5))
-<BR><BR>[Called By]<UL><LI><a href="#[d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SYS_Init
+<P><STRONG><a name="[cc]"></a>OUTLINED_FUNCTION_5</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, main.o(.text.OUTLINED_FUNCTION_5))
+<BR><BR>[Called By]<UL><LI><a href="#[c9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SYS_Init
 </UL>
 
-<P><STRONG><a name="[d5]"></a>OUTLINED_FUNCTION_1</STRONG> (Thumb, 18 bytes, Stack size 0 bytes, main.o(.text.OUTLINED_FUNCTION_1))
-<BR><BR>[Called By]<UL><LI><a href="#[d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SYS_Init
+<P><STRONG><a name="[cd]"></a>OUTLINED_FUNCTION_1</STRONG> (Thumb, 18 bytes, Stack size 0 bytes, main.o(.text.OUTLINED_FUNCTION_1))
+<BR><BR>[Called By]<UL><LI><a href="#[c9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SYS_Init
 </UL>
 
 <P><STRONG><a name="[a8]"></a>OUTLINED_FUNCTION_3</STRONG> (Thumb, 6 bytes, Stack size 0 bytes, main.o(.text.OUTLINED_FUNCTION_3))
 <BR><BR>[Called By]<UL><LI><a href="#[ac]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Joystick_Interrupt_Setup
-<LI><a href="#[d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SW3_Interrupt_Setup
-<LI><a href="#[cf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SW1_Interrupt_Setup
-<LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer2_Init
-<LI><a href="#[d9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer1_Init
+<LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SW1_Interrupt_Setup
+<LI><a href="#[d3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer2_Init
+<LI><a href="#[d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer1_Init
 <LI><a href="#[a9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GPIO_Config
 <LI><a href="#[a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;EBI_Config
 </UL>
 
-<P><STRONG><a name="[d7]"></a>OUTLINED_FUNCTION_0</STRONG> (Thumb, 36 bytes, Stack size 0 bytes, main.o(.text.OUTLINED_FUNCTION_0))
-<BR><BR>[Called By]<UL><LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer2_Init
-<LI><a href="#[d9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer1_Init
-<LI><a href="#[d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer0_Init
+<P><STRONG><a name="[cf]"></a>OUTLINED_FUNCTION_0</STRONG> (Thumb, 36 bytes, Stack size 0 bytes, main.o(.text.OUTLINED_FUNCTION_0))
+<BR><BR>[Called By]<UL><LI><a href="#[d3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer2_Init
+<LI><a href="#[d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer1_Init
+<LI><a href="#[ce]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer0_Init
 </UL>
 
-<P><STRONG><a name="[d8]"></a>OUTLINED_FUNCTION_4</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, main.o(.text.OUTLINED_FUNCTION_4))
-<BR><BR>[Called By]<UL><LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer2_Init
-<LI><a href="#[d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer0_Init
+<P><STRONG><a name="[d0]"></a>OUTLINED_FUNCTION_4</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, main.o(.text.OUTLINED_FUNCTION_4))
+<BR><BR>[Called By]<UL><LI><a href="#[d3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer2_Init
+<LI><a href="#[ce]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer0_Init
 </UL>
 
-<P><STRONG><a name="[da]"></a>OUTLINED_FUNCTION_8</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, main.o(.text.OUTLINED_FUNCTION_8))
-<BR><BR>[Called By]<UL><LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer2_Init
-<LI><a href="#[d9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer1_Init
+<P><STRONG><a name="[d2]"></a>OUTLINED_FUNCTION_8</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, main.o(.text.OUTLINED_FUNCTION_8))
+<BR><BR>[Called By]<UL><LI><a href="#[d3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer2_Init
+<LI><a href="#[d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer1_Init
 </UL>
 
-<P><STRONG><a name="[bb]"></a>OUTLINED_FUNCTION_2</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, tetris_display.o(.text.OUTLINED_FUNCTION_2))
+<P><STRONG><a name="[b9]"></a>OUTLINED_FUNCTION_2</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, tetris_display.o(.text.OUTLINED_FUNCTION_2))
 <BR><BR>[Stack]<UL><LI>Max Depth = 44<LI>Call Chain = OUTLINED_FUNCTION_2 &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
 </UL>
 <BR>[Calls]<UL><LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_filled_square
 </UL>
-<BR>[Called By]<UL><LI><a href="#[e0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_square_border
+<BR>[Called By]<UL><LI><a href="#[d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_square_border
 </UL>
 
 <P><STRONG><a name="[b0]"></a>OUTLINED_FUNCTION_0</STRONG> (Thumb, 20 bytes, Stack size 0 bytes, tetris_display.o(.text.OUTLINED_FUNCTION_0))
@@ -1844,120 +1829,92 @@ Local Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_filled_square
 </UL>
-<BR>[Called By]<UL><LI><a href="#[e0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_square_border
+<BR>[Called By]<UL><LI><a href="#[d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_square_border
 </UL>
 
-<P><STRONG><a name="[e8]"></a>OUTLINED_FUNCTION_3</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, tetris_display.o(.text.OUTLINED_FUNCTION_3))
-<BR><BR>[Called By]<UL><LI><a href="#[e1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_square_column
-<LI><a href="#[c0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_square_row
+<P><STRONG><a name="[e0]"></a>OUTLINED_FUNCTION_3</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, tetris_display.o(.text.OUTLINED_FUNCTION_3))
+<BR><BR>[Called By]<UL><LI><a href="#[d9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_square_column
+<LI><a href="#[bd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_square_row
 </UL>
 
-<P><STRONG><a name="[e7]"></a>OUTLINED_FUNCTION_1</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, tetris_display.o(.text.OUTLINED_FUNCTION_1))
-<BR><BR>[Called By]<UL><LI><a href="#[e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_sidebar_ui
+<P><STRONG><a name="[df]"></a>OUTLINED_FUNCTION_1</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, tetris_display.o(.text.OUTLINED_FUNCTION_1))
+<BR><BR>[Called By]<UL><LI><a href="#[da]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_sidebar_ui
 </UL>
 
-<P><STRONG><a name="[cb]"></a>OUTLINED_FUNCTION_7</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, tetris_display.o(.text.OUTLINED_FUNCTION_7))
+<P><STRONG><a name="[c3]"></a>OUTLINED_FUNCTION_7</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, tetris_display.o(.text.OUTLINED_FUNCTION_7))
 <BR><BR>[Stack]<UL><LI>Max Depth = 36<LI>Call Chain = OUTLINED_FUNCTION_7 &rArr; LCD_BlankArea &rArr; LCD_SetWindow
 </UL>
 <BR>[Calls]<UL><LI><a href="#[73]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LCD_BlankArea
 </UL>
-<BR>[Called By]<UL><LI><a href="#[c4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_time
-<LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_game_status
-<LI><a href="#[e5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_high_score
+<BR>[Called By]<UL><LI><a href="#[e1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_time
+<LI><a href="#[dc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_game_status
+<LI><a href="#[dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_high_score
 </UL>
 
-<P><STRONG><a name="[c8]"></a>OUTLINED_FUNCTION_6</STRONG> (Thumb, 12 bytes, Stack size 0 bytes, tetris_display.o(.text.OUTLINED_FUNCTION_6))
+<P><STRONG><a name="[c2]"></a>OUTLINED_FUNCTION_6</STRONG> (Thumb, 12 bytes, Stack size 0 bytes, tetris_display.o(.text.OUTLINED_FUNCTION_6))
 <BR><BR>[Stack]<UL><LI>Max Depth = 92<LI>Call Chain = OUTLINED_FUNCTION_6 &rArr; LCD_PutString &rArr; LCD_PutChar8x16 &rArr; OUTLINED_FUNCTION_0 &rArr; LCD_SetWindow
 </UL>
 <BR>[Calls]<UL><LI><a href="#[72]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LCD_PutString
 </UL>
-<BR>[Called By]<UL><LI><a href="#[c4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_time
-<LI><a href="#[e5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_high_score
+<BR>[Called By]<UL><LI><a href="#[e1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_time
+<LI><a href="#[dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_high_score
 </UL>
 
-<P><STRONG><a name="[bf]"></a>OUTLINED_FUNCTION_4</STRONG> (Thumb, 12 bytes, Stack size 0 bytes, tetris_display.o(.text.OUTLINED_FUNCTION_4))
+<P><STRONG><a name="[bc]"></a>OUTLINED_FUNCTION_4</STRONG> (Thumb, 12 bytes, Stack size 0 bytes, tetris_display.o(.text.OUTLINED_FUNCTION_4))
 <BR><BR>[Stack]<UL><LI>Max Depth = 76<LI>Call Chain = OUTLINED_FUNCTION_4 &rArr; tetris_display_square_row &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
 </UL>
-<BR>[Calls]<UL><LI><a href="#[c0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_square_row
+<BR>[Calls]<UL><LI><a href="#[bd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_square_row
 </UL>
-<BR>[Called By]<UL><LI><a href="#[de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_border
+<BR>[Called By]<UL><LI><a href="#[d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_border
 </UL>
 
-<P><STRONG><a name="[c5]"></a>OUTLINED_FUNCTION_5</STRONG> (Thumb, 12 bytes, Stack size 0 bytes, tetris_display.o(.text.OUTLINED_FUNCTION_5))
+<P><STRONG><a name="[c0]"></a>OUTLINED_FUNCTION_5</STRONG> (Thumb, 12 bytes, Stack size 0 bytes, tetris_display.o(.text.OUTLINED_FUNCTION_5))
 <BR><BR>[Stack]<UL><LI>Max Depth = 92<LI>Call Chain = OUTLINED_FUNCTION_5 &rArr; LCD_PutString &rArr; LCD_PutChar8x16 &rArr; OUTLINED_FUNCTION_0 &rArr; LCD_SetWindow
 </UL>
 <BR>[Calls]<UL><LI><a href="#[72]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LCD_PutString
 </UL>
-<BR>[Called By]<UL><LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_score_level
+<BR>[Called By]<UL><LI><a href="#[de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_score_level
 </UL>
 
-<P><STRONG><a name="[ee]"></a>OUTLINED_FUNCTION_13</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, tetris_game.o(.text.OUTLINED_FUNCTION_13))
-<BR><BR>[Called By]<UL><LI><a href="#[b8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_create_tetromino
+<P><STRONG><a name="[e7]"></a>OUTLINED_FUNCTION_13</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, tetris_game.o(.text.OUTLINED_FUNCTION_13))
+<BR><BR>[Called By]<UL><LI><a href="#[b7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_create_tetromino
 </UL>
 
-<P><STRONG><a name="[bc]"></a>OUTLINED_FUNCTION_2</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, tetris_game.o(.text.OUTLINED_FUNCTION_2))
-<BR><BR>[Calls]<UL><LI><a href="#[b5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
-</UL>
-<BR>[Called By]<UL><LI><a href="#[102]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_right
-<LI><a href="#[101]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_left
-<LI><a href="#[100]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_down
+<P><STRONG><a name="[f4]"></a>OUTLINED_FUNCTION_2</STRONG> (Thumb, 22 bytes, Stack size 0 bytes, tetris_game.o(.text.OUTLINED_FUNCTION_2))
+<BR><BR>[Called By]<UL><LI><a href="#[f1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_hard_drop
+<LI><a href="#[fb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_down
 </UL>
 
-<P><STRONG><a name="[c1]"></a>OUTLINED_FUNCTION_4</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, tetris_game.o(.text.OUTLINED_FUNCTION_4))
-<BR><BR>[Stack]<UL><LI>Max Depth = 188<LI>Call Chain = OUTLINED_FUNCTION_4 &rArr; tetris_game_erase_next_shape &rArr; tetris_game_draw_tetromino &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
+<P><STRONG><a name="[be]"></a>OUTLINED_FUNCTION_4</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, tetris_game.o(.text.OUTLINED_FUNCTION_4))
+<BR><BR>[Stack]<UL><LI>Max Depth = 156<LI>Call Chain = OUTLINED_FUNCTION_4 &rArr; tetris_game_erase_current_shape_rotate &rArr; tetris_game_draw_tetromino &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
 </UL>
-<BR>[Calls]<UL><LI><a href="#[c2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_erase_next_shape
+<BR>[Calls]<UL><LI><a href="#[bf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_erase_current_shape_rotate
 </UL>
-<BR>[Called By]<UL><LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_hard_drop
-<LI><a href="#[100]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_down
-</UL>
-
-<P><STRONG><a name="[c9]"></a>OUTLINED_FUNCTION_6</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, tetris_game.o(.text.OUTLINED_FUNCTION_6))
-<BR><BR>[Stack]<UL><LI>Max Depth = 188<LI>Call Chain = OUTLINED_FUNCTION_6 &rArr; tetris_game_draw_next_shape &rArr; tetris_game_draw_tetromino &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
-</UL>
-<BR>[Calls]<UL><LI><a href="#[ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_next_shape
-</UL>
-<BR>[Called By]<UL><LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_hard_drop
-<LI><a href="#[100]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_down
+<BR>[Called By]<UL><LI><a href="#[f1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_hard_drop
+<LI><a href="#[fd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_right
+<LI><a href="#[fc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_left
+<LI><a href="#[fb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_down
 </UL>
 
-<P><STRONG><a name="[cc]"></a>OUTLINED_FUNCTION_8</STRONG> (Thumb, 12 bytes, Stack size 0 bytes, tetris_game.o(.text.OUTLINED_FUNCTION_8))
-<BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = OUTLINED_FUNCTION_8 &rArr; tetris_game_create_tetromino
+<P><STRONG><a name="[c5]"></a>OUTLINED_FUNCTION_8</STRONG> (Thumb, 6 bytes, Stack size 0 bytes, tetris_game.o(.text.OUTLINED_FUNCTION_8))
+<BR><BR>[Calls]<UL><LI><a href="#[bb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
 </UL>
-<BR>[Calls]<UL><LI><a href="#[b8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_create_tetromino
-</UL>
-<BR>[Called By]<UL><LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_hard_drop
-<LI><a href="#[100]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_down
-</UL>
-
-<P><STRONG><a name="[b4]"></a>OUTLINED_FUNCTION_1</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, tetris_game.o(.text.OUTLINED_FUNCTION_1))
-<BR><BR>[Calls]<UL><LI><a href="#[b5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
-</UL>
-<BR>[Called By]<UL><LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_hard_drop
-<LI><a href="#[ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_next_shape
-<LI><a href="#[c2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_erase_next_shape
-<LI><a href="#[100]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_down
+<BR>[Called By]<UL><LI><a href="#[ee]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_erase_ghost_piece
+<LI><a href="#[f1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_hard_drop
+<LI><a href="#[fd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_right
+<LI><a href="#[fc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_left
+<LI><a href="#[fb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_down
 </UL>
 
-<P><STRONG><a name="[c6]"></a>OUTLINED_FUNCTION_5</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, tetris_game.o(.text.OUTLINED_FUNCTION_5))
-<BR><BR>[Stack]<UL><LI>Max Depth = 156<LI>Call Chain = OUTLINED_FUNCTION_5 &rArr; tetris_game_erase_current_shape_rotate &rArr; tetris_game_draw_tetromino &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
+<P><STRONG><a name="[b3]"></a>OUTLINED_FUNCTION_1</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, tetris_game.o(.text.OUTLINED_FUNCTION_1))
+<BR><BR>[Stack]<UL><LI>Max Depth = 148<LI>Call Chain = OUTLINED_FUNCTION_1 &rArr; tetris_game_draw_current_shape_rotate &rArr; tetris_game_draw_tetromino &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
 </UL>
-<BR>[Calls]<UL><LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_erase_current_shape_rotate
+<BR>[Calls]<UL><LI><a href="#[b4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_current_shape_rotate
 </UL>
-<BR>[Called By]<UL><LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_hard_drop
-<LI><a href="#[102]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_right
-<LI><a href="#[101]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_left
-<LI><a href="#[100]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_down
-</UL>
-
-<P><STRONG><a name="[b6]"></a>OUTLINED_FUNCTION_10</STRONG> (Thumb, 6 bytes, Stack size 0 bytes, tetris_game.o(.text.OUTLINED_FUNCTION_10))
-<BR><BR>[Calls]<UL><LI><a href="#[b5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
-</UL>
-<BR>[Called By]<UL><LI><a href="#[f4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_erase_ghost_piece
-<LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_hard_drop
-<LI><a href="#[102]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_right
-<LI><a href="#[101]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_left
-<LI><a href="#[100]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_down
+<BR>[Called By]<UL><LI><a href="#[f1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_hard_drop
+<LI><a href="#[fd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_right
+<LI><a href="#[fc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_left
+<LI><a href="#[fb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_down
 </UL>
 
 <P><STRONG><a name="[b2]"></a>OUTLINED_FUNCTION_0</STRONG> (Thumb, 12 bytes, Stack size 0 bytes, tetris_game.o(.text.OUTLINED_FUNCTION_0))
@@ -1965,105 +1922,100 @@ Local Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_filled_square
 </UL>
-<BR>[Called By]<UL><LI><a href="#[ed]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_board
-<LI><a href="#[ec]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_check_and_clear_lines
+<BR>[Called By]<UL><LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_board
+<LI><a href="#[e5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_check_and_clear_lines
 </UL>
 
-<P><STRONG><a name="[f5]"></a>OUTLINED_FUNCTION_15</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, tetris_game.o(.text.OUTLINED_FUNCTION_15))
-<BR><BR>[Called By]<UL><LI><a href="#[c2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_erase_next_shape
+<P><STRONG><a name="[c1]"></a>OUTLINED_FUNCTION_5</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, tetris_game.o(.text.OUTLINED_FUNCTION_5))
+<BR><BR>[Calls]<UL><LI><a href="#[bb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
+</UL>
+<BR>[Called By]<UL><LI><a href="#[fd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_right
+<LI><a href="#[fc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_left
 </UL>
 
-<P><STRONG><a name="[ba]"></a>OUTLINED_FUNCTION_14</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, tetris_game.o(.text.OUTLINED_FUNCTION_14))
-<BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = OUTLINED_FUNCTION_14 &rArr; tetris_game_create_tetromino
-</UL>
-<BR>[Calls]<UL><LI><a href="#[b8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_create_tetromino
-</UL>
-<BR>[Called By]<UL><LI><a href="#[c2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_erase_next_shape
-</UL>
-
-<P><STRONG><a name="[b7]"></a>OUTLINED_FUNCTION_11</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, tetris_game.o(.text.OUTLINED_FUNCTION_11))
-<BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = OUTLINED_FUNCTION_11 &rArr; tetris_game_create_tetromino
-</UL>
-<BR>[Calls]<UL><LI><a href="#[b8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_create_tetromino
-</UL>
-<BR>[Called By]<UL><LI><a href="#[ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_next_shape
-</UL>
-
-<P><STRONG><a name="[bd]"></a>OUTLINED_FUNCTION_3</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, tetris_game.o(.text.OUTLINED_FUNCTION_3))
-<BR><BR>[Stack]<UL><LI>Max Depth = 148<LI>Call Chain = OUTLINED_FUNCTION_3 &rArr; tetris_game_draw_current_shape_rotate &rArr; tetris_game_draw_tetromino &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
-</UL>
-<BR>[Calls]<UL><LI><a href="#[be]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_current_shape_rotate
-</UL>
-<BR>[Called By]<UL><LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_hard_drop
-<LI><a href="#[102]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_right
-<LI><a href="#[101]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_move_left
-</UL>
-
-<P><STRONG><a name="[cd]"></a>OUTLINED_FUNCTION_9</STRONG> (Thumb, 12 bytes, Stack size 0 bytes, tetris_game.o(.text.OUTLINED_FUNCTION_9))
-<BR><BR>[Stack]<UL><LI>Max Depth = 92<LI>Call Chain = OUTLINED_FUNCTION_9 &rArr; LCD_PutString &rArr; LCD_PutChar8x16 &rArr; OUTLINED_FUNCTION_0 &rArr; LCD_SetWindow
+<P><STRONG><a name="[c4]"></a>OUTLINED_FUNCTION_7</STRONG> (Thumb, 12 bytes, Stack size 0 bytes, tetris_game.o(.text.OUTLINED_FUNCTION_7))
+<BR><BR>[Stack]<UL><LI>Max Depth = 92<LI>Call Chain = OUTLINED_FUNCTION_7 &rArr; LCD_PutString &rArr; LCD_PutChar8x16 &rArr; OUTLINED_FUNCTION_0 &rArr; LCD_SetWindow
 </UL>
 <BR>[Calls]<UL><LI><a href="#[72]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LCD_PutString
 </UL>
-<BR>[Called By]<UL><LI><a href="#[ef]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_display_high_scores
+<BR>[Called By]<UL><LI><a href="#[e8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_display_high_scores
 </UL>
 
-<P><STRONG><a name="[f3]"></a>OUTLINED_FUNCTION_7</STRONG> (Thumb, 18 bytes, Stack size 0 bytes, tetris_game.o(.text.OUTLINED_FUNCTION_7))
-<BR><BR>[Called By]<UL><LI><a href="#[f4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_erase_ghost_piece
-<LI><a href="#[f1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_ghost_piece
+<P><STRONG><a name="[c6]"></a>OUTLINED_FUNCTION_9</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, tetris_game.o(.text.OUTLINED_FUNCTION_9))
+<BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = OUTLINED_FUNCTION_9 &rArr; tetris_game_create_tetromino
+</UL>
+<BR>[Calls]<UL><LI><a href="#[b7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_create_tetromino
+</UL>
+<BR>[Called By]<UL><LI><a href="#[ed]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_next_shape
 </UL>
 
-<P><STRONG><a name="[b9]"></a>OUTLINED_FUNCTION_12</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, tetris_game.o(.text.OUTLINED_FUNCTION_12))
+<P><STRONG><a name="[ba]"></a>OUTLINED_FUNCTION_3</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, tetris_game.o(.text.OUTLINED_FUNCTION_3))
+<BR><BR>[Calls]<UL><LI><a href="#[bb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
+</UL>
+<BR>[Called By]<UL><LI><a href="#[ef]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_erase_next_shape
+<LI><a href="#[ed]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_next_shape
+</UL>
+
+<P><STRONG><a name="[f0]"></a>OUTLINED_FUNCTION_11</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, tetris_game.o(.text.OUTLINED_FUNCTION_11))
+<BR><BR>[Called By]<UL><LI><a href="#[ef]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_erase_next_shape
+</UL>
+
+<P><STRONG><a name="[b6]"></a>OUTLINED_FUNCTION_10</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, tetris_game.o(.text.OUTLINED_FUNCTION_10))
+<BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = OUTLINED_FUNCTION_10 &rArr; tetris_game_create_tetromino
+</UL>
+<BR>[Calls]<UL><LI><a href="#[b7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_create_tetromino
+</UL>
+<BR>[Called By]<UL><LI><a href="#[ef]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_erase_next_shape
+</UL>
+
+<P><STRONG><a name="[ec]"></a>OUTLINED_FUNCTION_6</STRONG> (Thumb, 18 bytes, Stack size 0 bytes, tetris_game.o(.text.OUTLINED_FUNCTION_6))
+<BR><BR>[Called By]<UL><LI><a href="#[ee]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_erase_ghost_piece
+<LI><a href="#[ea]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_ghost_piece
+</UL>
+
+<P><STRONG><a name="[b8]"></a>OUTLINED_FUNCTION_12</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, tetris_game.o(.text.OUTLINED_FUNCTION_12))
 <BR><BR>[Stack]<UL><LI>Max Depth = 44<LI>Call Chain = OUTLINED_FUNCTION_12 &rArr; tetris_display_filled_square &rArr; LCD_SetWindow
 </UL>
 <BR>[Calls]<UL><LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_filled_square
 </UL>
-<BR>[Called By]<UL><LI><a href="#[f4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_erase_ghost_piece
-<LI><a href="#[f1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_ghost_piece
+<BR>[Called By]<UL><LI><a href="#[ee]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_erase_ghost_piece
+<LI><a href="#[ea]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_game_draw_ghost_piece
 </UL>
 
-<P><STRONG><a name="[116]"></a>OUTLINED_FUNCTION_2</STRONG> (Thumb, 22 bytes, Stack size 0 bytes, tetris_states.o(.text.OUTLINED_FUNCTION_2))
-<BR><BR>[Called By]<UL><LI><a href="#[115]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_welcome
+<P><STRONG><a name="[10d]"></a>OUTLINED_FUNCTION_0</STRONG> (Thumb, 22 bytes, Stack size 0 bytes, tetris_states.o(.text.OUTLINED_FUNCTION_0))
+<BR><BR>[Called By]<UL><LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
+<LI><a href="#[112]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_welcome
 </UL>
 
-<P><STRONG><a name="[114]"></a>OUTLINED_FUNCTION_6</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, tetris_states.o(.text.OUTLINED_FUNCTION_6))
-<BR><BR>[Called By]<UL><LI><a href="#[113]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_scoreboard
-<LI><a href="#[115]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_welcome
+<P><STRONG><a name="[111]"></a>OUTLINED_FUNCTION_5</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, tetris_states.o(.text.OUTLINED_FUNCTION_5))
+<BR><BR>[Called By]<UL><LI><a href="#[110]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_scoreboard
+<LI><a href="#[112]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_welcome
 </UL>
 
-<P><STRONG><a name="[112]"></a>OUTLINED_FUNCTION_5</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, tetris_states.o(.text.OUTLINED_FUNCTION_5))
-<BR><BR>[Called By]<UL><LI><a href="#[113]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_scoreboard
-<LI><a href="#[111]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_ready
+<P><STRONG><a name="[10f]"></a>OUTLINED_FUNCTION_4</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, tetris_states.o(.text.OUTLINED_FUNCTION_4))
+<BR><BR>[Called By]<UL><LI><a href="#[110]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_scoreboard
+<LI><a href="#[10e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_ready
 </UL>
 
-<P><STRONG><a name="[b3]"></a>OUTLINED_FUNCTION_0</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, tetris_states.o(.text.OUTLINED_FUNCTION_0))
-<BR><BR>[Stack]<UL><LI>Max Depth = 92<LI>Call Chain = OUTLINED_FUNCTION_0 &rArr; LCD_PutString &rArr; LCD_PutChar8x16 &rArr; OUTLINED_FUNCTION_0 &rArr; LCD_SetWindow
+<P><STRONG><a name="[b5]"></a>OUTLINED_FUNCTION_1</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, tetris_states.o(.text.OUTLINED_FUNCTION_1))
+<BR><BR>[Stack]<UL><LI>Max Depth = 92<LI>Call Chain = OUTLINED_FUNCTION_1 &rArr; LCD_PutString &rArr; LCD_PutChar8x16 &rArr; OUTLINED_FUNCTION_0 &rArr; LCD_SetWindow
 </UL>
 <BR>[Calls]<UL><LI><a href="#[72]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LCD_PutString
 </UL>
-<BR>[Called By]<UL><LI><a href="#[113]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_scoreboard
-<LI><a href="#[111]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_ready
-<LI><a href="#[10d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_pause
-<LI><a href="#[109]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_ggwp
+<BR>[Called By]<UL><LI><a href="#[110]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_scoreboard
+<LI><a href="#[10e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_ready
+<LI><a href="#[109]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_pause
+<LI><a href="#[105]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_ggwp
 </UL>
 
-<P><STRONG><a name="[10e]"></a>OUTLINED_FUNCTION_3</STRONG> (Thumb, 22 bytes, Stack size 0 bytes, tetris_states.o(.text.OUTLINED_FUNCTION_3))
-<BR><BR>[Called By]<UL><LI><a href="#[10d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_pause
-<LI><a href="#[10f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
+<P><STRONG><a name="[10a]"></a>OUTLINED_FUNCTION_3</STRONG> (Thumb, 22 bytes, Stack size 0 bytes, tetris_states.o(.text.OUTLINED_FUNCTION_3))
+<BR><BR>[Called By]<UL><LI><a href="#[109]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_pause
+<LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
 </UL>
 
-<P><STRONG><a name="[c3]"></a>OUTLINED_FUNCTION_4</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, tetris_states.o(.text.OUTLINED_FUNCTION_4))
-<BR><BR>[Stack]<UL><LI>Max Depth = 168 + Unknown Stack Size
-<LI>Call Chain = OUTLINED_FUNCTION_4 &rArr; tetris_display_time &rArr; __2sprintf &rArr; _printf_char_common &rArr; __printf
-</UL>
-<BR>[Calls]<UL><LI><a href="#[c4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_display_time
-</UL>
-<BR>[Called By]<UL><LI><a href="#[10d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_pause
-<LI><a href="#[10f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_playing
-</UL>
-
-<P><STRONG><a name="[10a]"></a>OUTLINED_FUNCTION_1</STRONG> (Thumb, 24 bytes, Stack size 0 bytes, tetris_states.o(.text.OUTLINED_FUNCTION_1))
-<BR><BR>[Called By]<UL><LI><a href="#[10d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_pause
-<LI><a href="#[109]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_ggwp
+<P><STRONG><a name="[106]"></a>OUTLINED_FUNCTION_2</STRONG> (Thumb, 24 bytes, Stack size 0 bytes, tetris_states.o(.text.OUTLINED_FUNCTION_2))
+<BR><BR>[Called By]<UL><LI><a href="#[109]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_pause
+<LI><a href="#[105]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tetris_states_handle_ggwp
 </UL>
 
 <P><STRONG><a name="[a6]"></a>OUTLINED_FUNCTION_0</STRONG> (Thumb, 12 bytes, Stack size 0 bytes, eadc.o(.text.OUTLINED_FUNCTION_0))
@@ -2074,7 +2026,7 @@ Local Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[71]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GPIO_SetMode
 </UL>
 
-<P><STRONG><a name="[ce]"></a>OUTLINED_FUNCTION_0</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, retarget.o(.text.OUTLINED_FUNCTION_0))
+<P><STRONG><a name="[c7]"></a>OUTLINED_FUNCTION_0</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, retarget.o(.text.OUTLINED_FUNCTION_0))
 <BR><BR>[Called By]<UL><LI><a href="#[6c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ProcessHardFault
 </UL>
 

@@ -47,6 +47,12 @@
  */
 extern volatile Game_State current_state;
 
+/**
+ * @brief External millisecond counter from main.c (Timer2)
+ * @details Used for precise timing control and spawn delay mechanisms
+ */
+extern volatile uint32_t millis;
+
 /*==============================================================================
  * GAME STATE VARIABLES
  *============================================================================*/
@@ -78,6 +84,15 @@ int currentX, currentY;
 
 /* Rendering Control */
 int needsRedraw = 1;
+
+/**
+ * @brief Spawn Delay Control System
+ * @details Implements a brief delay between piece locking and next piece spawn
+ *          to allow players to see the locked piece before continuation
+ */
+#define SPAWN_DELAY_MS 300
+volatile uint8_t spawn_pending = 0;
+volatile uint32_t spawn_release_time = 0;
 
 /**
  * @brief Level-Based Timing Configuration
@@ -532,33 +547,30 @@ void tetris_game_rotate_clockwise(Tetromino *shape) {
 }
 
 /**
- * @brief Downward Movement System
+ * @brief Downward Movement System with Spawn Delay
  * @details Handles automatic and manual downward movement of the active
- *          tetromino. Includes collision detection, piece locking, line
- *          clearing, and game over detection.
+ *          tetromino. When a piece lands, implements a 300ms delay before
+ *          spawning the next piece to allow players to see the locked piece.
  *
  * @par Movement Process:
  * 1. Create temporary tetromino moved down by one grid unit
  * 2. Test temporary position for collisions
  * 3. If valid: Update position and redraw piece
- * 4. If collision: Lock piece, clear lines, spawn new piece
+ * 4. If collision: Lock piece, clear lines, set spawn delay
  *
- * @par Collision Handling:
- * - Lock current piece to board array
- * - Check for and clear completed lines
- * - Update score based on lines cleared
- * - Spawn new piece at top of playfield
- * - Test new piece for immediate collision (game over)
+ * @par Spawn Delay System:
+ * - When piece lands, set spawn_pending flag and release time
+ * - Locked piece remains visible for SPAWN_DELAY_MS (300ms)
+ * - Next piece spawning handled by game state loop
+ * - Prevents immediate spawning for better visual feedback
  *
- * @par Game Over Detection:
- * - Improved algorithm tests newly spawned piece
- * - Immediate collision indicates playfield overflow
- * - Triggers game over state transition
- * - Stops game timers for clean state management
- *
- * @note Enhanced from Sample/KEIL/gameLogic.c with improved game over detection
+ * @note Enhanced from original with spawn delay mechanism for improved UX
  */
 void tetris_game_move_down() {
+    // If a spawn is pending, ignore further automatic drops to avoid re-locking
+    // the same tetromino and repeatedly extending the spawn delay
+    if (spawn_pending) return;
+
     // Create a temporary tetromino by copying the CURRENT (possibly rotated) tetromino
     Tetromino temp = currentTetromino;
     int i;
@@ -587,23 +599,26 @@ void tetris_game_move_down() {
         int linesCleared = tetris_game_check_and_clear_lines();
         tetris_game_update_score(linesCleared);
 
-        // Spawn new piece first
-        tetris_game_erase_next_shape(175, 45, COLOR_BACKGROUND, &nextTetromino);
-        tetris_game_promote_next_shape();
-        tetris_game_draw_next_shape(175, 45, COLOR_BACKGROUND, &nextTetromino);
-        currentX = SPAWN_X;
-        currentY = SPAWN_Y;
-        currentTetromino = tetris_game_create_tetromino(currentShapeIndex, currentX, currentY,
-                                                        tetris_game_get_shape_color(currentShapeIndex));
-
-        // IMPROVED Game Over Check - Test if the newly spawned piece can actually be placed
-        if (tetris_game_check_collision(&currentTetromino)) {
-            // The new piece immediately collides, so game is over
+        // Game Over Check (top 2 rows)
+        int gameOver = 0;
+        int col;
+        for (col = 1; col <= BOARD_WIDTH_2D; col++) {
+            if (board[1][col] != 0) {
+                gameOver = 1;
+                break;
+            }
+        }
+        if (gameOver) {
+            // Transition to game-over state
             current_state = GGWP;
             TIMER0->CTL &= ~(1 << 30); // Stop timers
             TIMER1->CTL &= ~(1 << 30);
         } else {
-            needsRedraw = 1; // Ensure UI updates including next shape
+            // Request a delayed spawn so the locked piece remains visible briefly
+            spawn_pending = 1;
+            spawn_release_time = millis + SPAWN_DELAY_MS;
+            // Ensure UI updates (board shows locked piece and next shape remains visible)
+            needsRedraw = 1;
         }
     }
 }
@@ -670,22 +685,24 @@ void tetris_game_move_right() {
 
 /**************************************************************************/ /**
  * @brief    Execute hard drop - instantly move tetromino to lowest valid position
- * @details  Implements instant drop mechanic with complete game state update.
- *           Handles piece locking, line clearing, scoring, and next piece generation.
+ * @details  Implements instant drop mechanic with spawn delay system.
+ *           When piece lands, implements 300ms delay before spawning next piece.
  *
  * @par Algorithm Complexity: O(h) where h is drop height
- * @par Critical Path: Drop → Lock → Clear Lines → Score → Generate Next
+ * @par Critical Path: Drop → Lock → Clear Lines → Score → Set Spawn Delay
  *
- * @par Enhanced Features vs Sample:
- * - Added missing line clearing logic from original Sample project
- * - Integrated scoring system with level progression
- * - Immediate next piece generation and rendering
- * - Comprehensive game state management
+ * @par Spawn Delay Integration:
+ * - Locks piece immediately but delays next piece spawn
+ * - Allows player to see locked piece for 300ms
+ * - Maintains visual feedback consistency with normal drops
  *
  * @warning This function performs multiple state changes atomically.
  *          Interruption could leave game in inconsistent state.
  ******************************************************************************/
 void tetris_game_hard_drop() {
+    // If a spawn is pending, ignore hard drop to prevent interference
+    if (spawn_pending) return;
+
     while (1) {
         // Create a temporary copy of the CURRENT (rotated) tetromino
         Tetromino temp = currentTetromino;
@@ -703,21 +720,34 @@ void tetris_game_hard_drop() {
         // Draw using rotated state
         tetris_game_draw_current_shape_rotate(currentX, currentY, COLOR_ERASE, &currentTetromino);
     }
+
+    // Lock the piece to the board
     tetris_game_lock_tetromino_to_board(&currentTetromino);
 
-    // Add line clearing logic that was missing from Sample project
+    // Clear lines and update score
     int linesCleared = tetris_game_check_and_clear_lines();
     tetris_game_update_score(linesCleared);
 
-    tetris_game_erase_next_shape(175, 45, COLOR_BACKGROUND, &nextTetromino);
-    tetris_game_promote_next_shape();
-    tetris_game_draw_next_shape(175, 45, COLOR_BACKGROUND, &nextTetromino);
-    // Immediately draw new next shape with unified border
-    currentX = SPAWN_X;
-    currentY = SPAWN_Y;
-    currentTetromino = tetris_game_create_tetromino(currentShapeIndex, currentX, currentY,
-                                                    tetris_game_get_shape_color(currentShapeIndex));
-    needsRedraw = 1;
+    // Game Over Check (top 2 rows)
+    int gameOver = 0;
+    int col;
+    for (col = 1; col <= BOARD_WIDTH_2D; col++) {
+        if (board[1][col] != 0) {
+            gameOver = 1;
+            break;
+        }
+    }
+    if (gameOver) {
+        // Transition to game-over state
+        current_state = GGWP;
+        TIMER0->CTL &= ~(1 << 30); // Stop timers
+        TIMER1->CTL &= ~(1 << 30);
+    } else {
+        // Request a delayed spawn so the locked piece remains visible briefly
+        spawn_pending = 1;
+        spawn_release_time = millis + SPAWN_DELAY_MS;
+        needsRedraw = 1;
+    }
 }
 
 /*==============================================================================

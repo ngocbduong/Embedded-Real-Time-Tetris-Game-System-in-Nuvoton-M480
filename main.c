@@ -661,41 +661,6 @@ void SW1_Interrupt_Setup(void) {
 }
 
 /**
- * @brief SW3 Button Interrupt Configuration
- * @details Configures PF.11 (SW3) for interrupt-driven input processing.
- *          SW3 serves as a secondary action button for game pause/resume
- *          and menu navigation functions.
- *
- * @par Pin Configuration:
- * - Pin: PF.11 (SW3 button)
- * - Mode: Input with internal pull-up enabled
- * - Trigger: Falling edge (button press)
- * - Pull-up: Internal pull-up resistor enabled
- *
- * @par Interrupt Configuration:
- * - NVIC IRQ: GPF_IRQn (Vector 21)
- * - Handler: GPF_IRQHandler()
- * - Debouncing: Software-based in ISR
- *
- * @note Internal pull-up ensures reliable button state detection
- */
-void SW3_Interrupt_Setup(void) {
-    SYS_UnlockReg();
-    // Configure PF.11 (SW3) as input mode with pull-up
-    PF->MODE &= ~(0x3 << 22); // Clear bits [23:22] for PF.11
-    PF->PUSEL &= ~(0x3 << 22); // Clear PUSEL11
-    PF->PUSEL |= (0x1 << 22); // Set 01 = pull-up
-
-    PF->INTTYPE &= ~(1 << 11); // Edge trigger interrupt for PF.11
-    PF->INTEN |= (1 << 11); // Falling edge interrupt enable
-    PF->INTSRC |= (1 << 11); // Clear any pending interrupt flag for PF.11
-
-    // NVIC interrupt configuration
-    NVIC->ISER[0] |= (1 << 21); // Enable NVIC for the GPIO interrupt on Port F
-    SYS_LockReg();
-}
-
-/**
  * @brief Joystick Multi-Direction Interrupt Configuration
  * @details Configures all four joystick direction inputs for interrupt-driven
  *          processing. This provides responsive directional control for
@@ -784,31 +749,6 @@ void GPA_IRQHandler(void) {
     }
 }
 
-/**
- * @brief Port F GPIO Interrupt Handler - SW3 Button Processing
- * @details Handles SW3 button press interrupts with identical debouncing
- *          strategy as SW1. Provides secondary button functionality for
- *          game control and menu navigation.
- *
- * @par Processing Flow:
- * - Immediate interrupt flag clearing
- * - Software debouncing delay
- * - Button state validation
- * - Application flag setting
- *
- * @note Consistent debouncing across all button inputs ensures uniform response
- */
-void GPF_IRQHandler(void) {
-    if (PF->INTSRC & (1 << 11)) {
-        PF->INTSRC |= (1 << 11); // Clear interrupt flag
-        // Simple debounce
-        volatile uint32_t i;
-        for (i = 0; i < 100000; i++);
-        if (!(PF->PIN & (1 << 11))) {
-            switch3Pressed = 1;
-        }
-    }
-}
 
 /**
  * @brief Port G GPIO Interrupt Handler - Joystick UP/RIGHT Processing
@@ -945,7 +885,6 @@ int32_t main(void) {
     Timer2_Init();
     /*=== Input Subsystem Initialization ===*/
     SW1_Interrupt_Setup();
-    SW3_Interrupt_Setup();
     Joystick_Interrupt_Setup();
 
     //Ensure timer 0 and 1 do not counting before game, timer 2 should always counting
